@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Polish Phrase Master v50.1</title>
+    <title>Polish Phrase Master v50.2</title>
 
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f0f2f5">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a1a">
@@ -2261,7 +2261,7 @@
                 </details>
 
                 <div style="text-align:center; font-size:0.75rem; color: var(--muted); margin-top:20px;">Polish Phrase Master
-                    <span id="app-version">v45.1</span></div>
+                    <span id="app-version">v50.2</span></div>
             </div>
         </div>
     </div>
@@ -2345,14 +2345,6 @@
                     <div style="display:flex;gap:10px;">
                         <button class="settings-btn" onclick="saveKeyFromSettings()">💾 Save Key</button>
                         <button class="settings-btn" onclick="clearOpenAIKey()" style="border-color:#ffcccc;color: var(--danger-text);">🗑 Remove</button>
-                    </div>
-                    <div class="setting-row" style="margin-top:8px;">
-                        <span class="setting-label" style="font-size:0.9rem;">Model</span>
-                        <select id="set-model" aria-label="Transcription model" onchange="saveOpenAIModel(this.value)" style="padding:6px;border-radius:6px;background:var(--bg);color:var(--text);border:1px solid #ccc;">
-                            <option value="gpt-4o-mini-transcribe">mini (cheapest)</option>
-                            <option value="gpt-4o-transcribe">4o (most accurate)</option>
-                            <option value="whisper-1">whisper-1</option>
-                        </select>
                     </div>
                     <div class="setting-row">
                         <span class="setting-label" style="font-size:0.9rem;">🎓 AI pronunciation tips</span>
@@ -3904,8 +3896,8 @@
             refreshVoiceStatusUI();
             const i = document.getElementById('set-key-input'); if (i) i.value = '';
         }
-        function getOpenAIModel() { return localStorage.getItem('pl_openai_model') || 'gpt-4o-mini-transcribe'; }
-        function saveOpenAIModel(m) { localStorage.setItem('pl_openai_model', m); }
+        // OpenAI retires gpt-4o-*-transcribe and whisper-1 on 26 Feb 2027; this replaces any older saved choice
+        const TRANSCRIBE_MODEL = 'gpt-transcribe';
 
         function getVoiceEngine() {
             const stored = localStorage.getItem('pl_voice_engine');
@@ -3938,7 +3930,6 @@
             if (eb) eb.classList.toggle('active', engine === 'browser');
             if (eo) eo.classList.toggle('active', engine === 'openai');
 
-            const sel = document.getElementById('set-model'); if (sel) sel.value = getOpenAIModel();
             const ki = document.getElementById('set-key-input'); if (ki && hasKey) ki.placeholder = 'Key saved (hidden) — paste to replace';
             // Header mic-status dot (on the ☰ menu button) + menu voice label
             const dot = document.getElementById('vb-dot');
@@ -4132,8 +4123,8 @@
             if (!key) { fb().innerText = "No OpenAI key set."; voicePracticeMode = false; return; }
             const form = new FormData();
             form.append('file', blob, 'speech.webm');
-            form.append('model', getOpenAIModel());
-            form.append('language', sayingPolish() ? 'pl' : 'en');
+            form.append('model', TRANSCRIBE_MODEL);
+            form.append('languages[]', sayingPolish() ? 'pl' : 'en');
             form.append('response_format', 'json');
             try {
                 const res = await fetch('https://api.openai.com/v1/audio/transcriptions', {
@@ -4167,7 +4158,7 @@
         }
 
         // ----- AI pronunciation coach -----
-        const TIP_MODEL = 'gpt-4o-mini';
+        const TIP_MODEL = 'gpt-6-luna'; // gpt-4o-mini is switched off on 14 Jan 2027
 
         function escHtml(s) {
             return (s == null ? '' : String(s)).replace(/[&<>"']/g, c =>
@@ -4364,8 +4355,7 @@
                     body: JSON.stringify({
                         model: TIP_MODEL,
                         messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }],
-                        max_tokens: 60,
-                        temperature: 0.4
+                        reasoning_effort: 'none'
                     })
                 });
                 if (!res.ok) { return; }
@@ -5905,7 +5895,7 @@
                 if (status) { status.className = 'ob-status err'; status.innerText = "That key should start with 'sk-'."; }
                 return;
             }
-            setOpenAIKey(raw); saveOpenAIModel(getOpenAIModel());
+            setOpenAIKey(raw);
             if (status) { status.className = 'ob-status ok'; status.innerText = "Key saved \u2713"; }
             refreshVoiceStatusUI();
         }
