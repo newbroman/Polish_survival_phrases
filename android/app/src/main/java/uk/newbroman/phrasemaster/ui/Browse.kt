@@ -95,8 +95,12 @@ fun HomeScreen(model: AppModel, book: Book) {
         item("sos") {
             val s = LocalSigns.current
             val call = stringResource(R.string.call_112)
-            Row(Modifier.height(IntrinsicSize.Min).padding(bottom = 10.dp), Arrangement.spacedBy(10.dp)) {
-                Board(s.red, Modifier.weight(1f).fillMaxHeight().heightIn(min = 72.dp), click = { model.open("s/emergency") }) { SignLine(R.drawable.ic_siren, stringResource(R.string.sit_emergency)) }
+            val open = { model.open("s/emergency") }
+            if (across == 1) Column(Modifier.padding(bottom = 10.dp), Arrangement.spacedBy(10.dp)) { // large letters: one under the other
+                Board(s.red, Modifier.fillMaxWidth().heightIn(min = 72.dp), click = open) { SignLine(R.drawable.ic_siren, stringResource(R.string.sit_emergency)) }
+                Board(s.red, Modifier.fillMaxWidth().heightIn(min = 72.dp), describe = call, click = dial) { SignLine(R.drawable.ic_phone, "112") }
+            } else Row(Modifier.height(IntrinsicSize.Min).padding(bottom = 10.dp), Arrangement.spacedBy(10.dp)) {
+                Board(s.red, Modifier.weight(1f).fillMaxHeight().heightIn(min = 72.dp), click = open) { SignLine(R.drawable.ic_siren, stringResource(R.string.sit_emergency)) }
                 Board(s.red, Modifier.fillMaxHeight().heightIn(min = 72.dp), describe = call, click = dial) { SignLine(R.drawable.ic_phone, "112") }
             }
         }
