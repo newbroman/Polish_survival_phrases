@@ -40,7 +40,7 @@ private val Overpass = FontFamily(Font(R.font.overpass_regular, FontWeight.Norma
     Font(R.font.overpass_bold, FontWeight.Bold), Font(R.font.overpass_extrabold, FontWeight.ExtraBold))
 
 /** even lines; strict, so that no Japanese or Chinese line starts with a question mark */
-private val HEADING = LineBreak(LineBreak.Strategy.Balanced, LineBreak.Strictness.Strict, LineBreak.WordBreak.Phrase)
+private val HEADING = LineBreak(LineBreak.Strategy.Balanced, LineBreak.Strictness.Strict, LineBreak.WordBreak.Default)
 
 object Type {
     val body = TextStyle(fontFamily = Overpass, fontSize = 17.sp, lineHeight = 1.42.em)

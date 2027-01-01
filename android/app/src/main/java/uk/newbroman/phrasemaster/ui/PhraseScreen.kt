@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
@@ -68,8 +69,12 @@ fun meChoices() = listOf(Me.MAN to stringResource(R.string.a_man), Me.WOMAN to s
 /** "Say it like: jen DOH-brih", the stressed part bold */
 fun sounds(text: String, lang: String) = buildAnnotatedString {
     val r = Respell.phrase(text, lang)
-    append(r.text)
-    r.loud.forEach { addStyle(SpanStyle(fontWeight = FontWeight.ExtraBold), it.first, it.last + 1) }
+    val bold = SpanStyle(fontWeight = FontWeight.ExtraBold)
+    if (lang != "ja") { append(r.text); r.loud.forEach { addStyle(bold, it.first, it.last + 1) } }
+    else r.text.forEachIndexed { i, c -> // a word joiner between kana, so that lines break only between words
+        if (r.loud.any { i in it }) withStyle(bold) { append(c) } else append(c)
+        if (c != ' ' && r.text.getOrElse(i + 1) { ' ' } != ' ') append('\u2060')
+    }
 }
 @Composable
 fun SayLike(texts: List<String>, modifier: Modifier = Modifier, intro: Boolean = true) {
