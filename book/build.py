@@ -307,6 +307,11 @@ def main():
         html = html.replace(mark, text)
     with open(os.path.join(HERE, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
+    # the Android app carries the same data; its English titles, icons and colours come from here too
+    if os.path.isdir(os.path.join(ROOT, "android")):
+        out = os.path.join(ROOT, "android/app/src/main/assets/book.json")
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(json.dumps({k: v for k, v in data.items() if k != "version"}, ensure_ascii=False, separators=(",", ":")) + "\n")
     if len(sys.argv) == 3 and sys.argv[1] == "--review":
         review(data, sys.argv[2])
     print(f"{len(data['phrases'])} different entries, {len(data['situations'])} situations, "

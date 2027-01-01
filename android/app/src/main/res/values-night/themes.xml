@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bars done properly (BASELINE item 4): transparent bars up to Android 14, no bar colours from Android 15 (values-v35). -->
+<resources>
+    <style name="Base.Phrases" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/window_bg</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+    </style>
+</resources>
