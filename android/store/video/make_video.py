@@ -21,13 +21,13 @@ ease = lambda t: 0 if t <= 0 else 1 if t >= 1 else t * t * (3 - 2 * t)
 # colour, headline, small line, [(picture, seconds, pan 0 top to 1 bottom, tap at the end, badge)]
 SCENES = [
     (GREEN, ["Find the phrase", "you need"], "English or Polish, with or without accents", [("home", 1.7, 0, True), ("search", .6, 0, False), ("search:1", 2.3, 0, True)]),
-    (BLUE, ["See it. Hear it.", "Say it."], "Tap Listen twice for slower, three times for slowest", [("phrase", 2.6, 0, True), ("slower", 2.4, .6, False)]),
+    (BLUE, ["See it. Hear it.", "Say it."], "Three speeds, from normal to half", [("phrase", 2.6, 0, True), ("slower", 2.4, 1, False)]),
     (BLUE, ["Or just", "hold it up"], "The Polish, as large as your phone", [("slower", .8, 0, True), ("show", 3.0, .5, False)]),
     (RED, ["Polish changes", "with who you are"], "Choose once, and the whole book follows", [("forms", 2.6, 0, False), ("woman", 2.4, 0, False)]),
-    (GREEN, ["Rehearse", "the real thing"], "Short scenes, and it's your turn to speak", [("talk", 2.2, .0, True), ("talk-open", 2.2, .0, True), ("talk-next", 2.4, .0, False)]),
+    (GREEN, ["Rehearse", "the real thing"], "Short scenes, and it's your turn to speak", [("talk", 2.2, .0, True), ("talk-open", 2.4, 1, True), ("talk-next", 2.6, .75, False)]),
     (BROWN, ["Ten phrases", "at a time"], "The ones you miss come back first", [("practise", 1.9, 0, True), ("quiz", 2.0, 0, True), ("right", 2.0, 0, False)]),
     (RED, ["Help is one", "tap away"], "Emergency phrases, and 112", [("emergency", 3.2, 0, False)]),
-    (INK, ["Light or dark,", "in 14 languages"], "Menus in 14 languages; phrases explained in English", [("dark", 3.0, 0, False)]),
+    (INK, ["Light or dark,", "in 14 languages"], "The phrases are explained in English", [("dark", 3.0, 0, False)]),
 ]
 LEAD, TAIL, FADE = 3.0, 5.0, .3
 pick = lambda s: name(s.split(":")[0], int((s.split(":") + ["0"])[1]))
@@ -35,7 +35,9 @@ pick = lambda s: name(s.split(":")[0], int((s.split(":") + ["0"])[1]))
 cache = {}
 def screen(n):
     if n not in cache:
-        im = Image.open(shots[n]).convert("RGB"); cache[n] = (im.resize((PW, round(im.height * PW / im.width)), Image.LANCZOS), PW / im.width)
+        im = Image.open(shots[n]).convert("RGB")
+        ImageDraw.Draw(im).rectangle((0, 0, im.width, 71), fill=im.getpixel((4, 90)))  # the clock and the icons of the phone itself
+        cache[n] = (im.resize((PW, round(im.height * PW / im.width)), Image.LANCZOS), PW / im.width)
     return cache[n]
 def mask(size, r):
     m = Image.new("L", (size[0] * 3, size[1] * 3), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, size[0] * 3 - 1, size[1] * 3 - 1), r * 3, 255); return m.resize(size, Image.LANCZOS)
@@ -71,7 +73,7 @@ def phone(im, now, before, mix, tap):
     def put(n, pan): s = screen(n)[0]; off = round(pan * max(0, s.height - PH)); v = Image.new("RGB", (PW, PH)); v.paste(s, (0, -off)); return v, off
     view, off = put(n, pan)
     if before and mix < 1: view = Image.blend(put(*before)[0], view, mix)
-    im.paste((12, 15, 13), (X0 - 12, Y0 - 12), CASE); im.paste(view, (X0, Y0), MASK)
+    im.paste((62, 72, 66) if im.getpixel((300, 200)) == INK else (12, 15, 13), (X0 - 12, Y0 - 12), CASE); im.paste(view, (X0, Y0), MASK)
     if tap is not None and n in taps:
         k = screen(n)[1]; tx, ty = X0 + taps[n][0] * k, Y0 + taps[n][1] * k - off
         ty = min(ty, Y0 + PH - 40); go = ease(tap / .55); finger(im, tx + 130 * (1 - go), ty + 190 * (1 - go), max(0, min(1, (tap - .62) / .3)), min(1, tap / .2))
