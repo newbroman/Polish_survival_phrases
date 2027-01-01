@@ -87,7 +87,7 @@
       "id": "23-09",
       "category": "Documents",
       "pl": "Prawo jazdy",
-      "en": "Driver's license",
+      "en": "Driving licence",
       "level": 23,
       "gender": null,
       "emoji": "🚗",
@@ -437,7 +437,7 @@
       "id": "23-44",
       "category": "Offices",
       "pl": "Kolejka",
-      "en": "Queue / Line",
+      "en": "Queue",
       "level": 23,
       "gender": null,
       "emoji": "🧍‍♂️🧍‍♀️",
@@ -491,7 +491,7 @@
       "level": 23,
       "gender": null,
       "emoji": "🖋️",
-      "note": "Requires a special license in Poland; heavily involved in property purchases."
+      "note": "Requires a special licence in Poland; heavily involved in property purchases."
     },
     {
       "id": "23-50",

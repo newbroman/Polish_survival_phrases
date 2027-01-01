@@ -27,7 +27,7 @@
       "id": "10.1-03",
       "category": "Walking & Parks",
       "pl": "Chodnik",
-      "en": "Sidewalk / Pavement",
+      "en": "Pavement",
       "level": 10.1,
       "gender": null,
       "emoji": "🛣️",
@@ -227,11 +227,11 @@
       "id": "10.1-23",
       "category": "Cycling & Scooters",
       "pl": "Przebita opona",
-      "en": "Flat tire",
+      "en": "Flat tyre",
       "level": 10.1,
       "gender": null,
       "emoji": "🛞",
-      "note": "Literally 'pierced tire'."
+      "note": "Literally 'pierced tyre'."
     },
     {
       "id": "10.1-24",

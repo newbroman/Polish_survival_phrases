@@ -12,6 +12,7 @@ import base64
 import json
 import os
 import re
+import sys
 import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -241,19 +242,65 @@ def icon_sprite():
     return "".join(out)
 
 
+LIMIT = 30000  # bytes: a reviewer that cuts long files off at about 44,000 characters still gets all of each
+
+
+def review(data, out):
+    """Write the app as small readable text files, for reviewers that can't take the whole page."""
+    os.makedirs(out, exist_ok=True)
+    first = ["emergency", "health", "food", "transport", "basics"]
+    order = sorted(data["situations"], key=lambda s: first.index(s["id"]) if s["id"] in first else 99)
+    seen, blocks = set(), []
+    for s in order:
+        for name, ids in s["s"]:
+            lines = []
+            for i in ids:
+                if i in seen:
+                    continue
+                seen.add(i)
+                p = data["phrases"][i]
+                pl = f'{p["v"][0]} [m] / {p["v"][1]} [f, by {p["g"]}]' if "v" in p else p["p"]
+                lines.append(f'{i} | {pl} | {p["e"]}' + (f' | {p["n"]}' if "n" in p else ""))
+            if lines:
+                blocks.append(f'## {s["t"]}: {name}\n' + "\n".join(lines) + "\n\n")
+    talks = [f'## {d["id"]}: {d["t"]} ({d["w"]})\n' + "\n".join(
+        ("You: " if me else "Them: ") + (" [m] / ".join(pl) + " [f]" if isinstance(pl, list) else pl) + f" | {en}" for me, pl, en in d["l"]) + "\n\n"
+        for d in data["dialogues"]]
+    js = [x + "\n" for x in re.split(r"\n(?=// -{10} )", read("app.js"))]
+    files = [("phrases", "Polish Phrase Master: phrases. Each line is: id | Polish | English | note.\n\n", blocks, "txt"),
+             ("dialogues", "Polish Phrase Master: dialogues. You is the learner. Each line is: Polish | English.\n\n", talks, "txt"),
+             ("page", "", ["<!-- The page shell. Data, script and font are in other files. -->\n", read("index.html"), "\n/* ===== app.css ===== */\n", read("app.css")], "txt"),
+             ("script", "", js, "txt")]
+    n = 0
+    for name, top, parts, ext in files:
+        pages = [top]
+        for part in parts:
+            if len((pages[-1] + part).encode()) > LIMIT and pages[-1] != top:
+                pages.append(top)
+            pages[-1] += part
+        for k, text in enumerate(pages):
+            n += 1
+            tail = f"-{k + 1}-of-{len(pages)}" if len(pages) > 1 else ""
+            with open(os.path.join(out, f"{n:02d}-{name}{tail}.{ext}"), "w", encoding="utf-8") as f:
+                f.write(text.rstrip() + f"\n\nEND OF FILE {n}\n")
+            print(f"{n:02d}-{name}{tail}: {len(text.encode())} bytes")
+
+
 def main():
     data = build_data()
-    css = read("app.css")
+    fonts = read("fonts.css")
     for s in ("latin", "latin-ext"):
         b = open(os.path.join(SRC, f"fonts/overpass-{s}.woff2"), "rb").read()
-        css = css.replace(f"url({s})", "url(data:font/woff2;base64," + base64.b64encode(b).decode() + ")")
+        fonts = fonts.replace(f"url({s})", "url(data:font/woff2;base64," + base64.b64encode(b).decode() + ")")
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = read("index.html")
-    for mark, text in (("/*CSS*/", css), ("<!--ICONS-->", icon_sprite()), ("/*DATA*/", blob), ("/*JS*/", read("app.js"))):
+    for mark, text in (("/*CSS*/", read("app.css")), ("/*FONTS*/", fonts), ("<!--ICONS-->", icon_sprite()), ("/*DATA*/", blob), ("/*JS*/", read("app.js"))):
         assert html.count(mark) == 1, mark
         html = html.replace(mark, text)
     with open(os.path.join(HERE, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
+    if len(sys.argv) == 3 and sys.argv[1] == "--review":
+        review(data, sys.argv[2])
     print(f"{len(data['phrases'])} different entries, {len(data['situations'])} situations, "
           f"{len(data['dialogues'])} dialogues, {len(html.encode()) // 1024} KB")
 

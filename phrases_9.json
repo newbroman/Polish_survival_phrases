@@ -67,7 +67,7 @@
       "id": "9-07",
       "category": "Symptoms & Pain",
       "pl": "Jestem chory / chora",
-      "en": "I'm sick",
+      "en": "I'm ill",
       "level": 9,
       "gender": "both",
       "variants": {
@@ -185,7 +185,7 @@
       "id": "9-18",
       "category": "Symptoms & Pain",
       "pl": "Jestem chory / chora od wczoraj",
-      "en": "I've been sick since yesterday",
+      "en": "I've been ill since yesterday",
       "level": 9,
       "gender": "both",
       "variants": {
@@ -359,7 +359,7 @@
       "id": "9-35",
       "category": "Doctor & Pharmacy",
       "pl": "Plaster",
-      "en": "Band-aid / Plaster",
+      "en": "Plaster",
       "level": 9,
       "gender": null,
       "emoji": "🩹",

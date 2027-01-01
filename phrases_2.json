@@ -265,7 +265,7 @@
       "id": "2-26",
       "category": "Basic Needs",
       "pl": "Gdzie jest toaleta publiczna?",
-      "en": "Where is a public restroom?",
+      "en": "Where is a public toilet?",
       "level": 2,
       "gender": null,
       "emoji": "🚻",
@@ -275,7 +275,7 @@
       "id": "2-27",
       "category": "Basic Needs",
       "pl": "Toaleta płatna",
-      "en": "Paid restroom",
+      "en": "Paid toilet",
       "level": 2,
       "gender": null,
       "emoji": "🪙",
@@ -669,7 +669,7 @@
       "level": 2,
       "gender": null,
       "emoji": "🛠️",
-      "note": "Seen on broken elevators, ATMs, or ticket machines."
+      "note": "Seen on broken lifts, cash machines, or ticket machines."
     },
     {
       "id": "2-67",

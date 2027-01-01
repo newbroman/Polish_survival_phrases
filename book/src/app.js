@@ -122,7 +122,7 @@ function respell(text) {
 
 // ---------- search ----------
 const SAME = ["toilet restroom bathroom loo wc lavatory washroom", "bill check cheque", "pharmacy chemist drugstore", "train railway", "tram streetcar",
-  "metro subway underground", "petrol gas fuel gasoline", "lift elevator", "phone mobile cell cellphone", "rubbish trash garbage bin", "luggage baggage suitcase bag",
+  "metro subway underground", "petrol gas fuel gasoline", "lift elevator", "phone mobile cell cellphone", "rubbish trash garbage bin", "chips fries", "pavement sidewalk", "tyre tire", "boot trunk", "windscreen windshield", "licence license permit", "diversion detour", "autumn fall", "mum mom mother", "biscuit cookie", "wardrobe closet", "hire rent rental", "plaster bandaid", "neighbour neighbor", "humour humor", "honour honor", "letterbox mailbox", "fridge refrigerator", "crossing crosswalk", "screenwash washer", "mark grade", "break recess", "shop store", "luggage baggage suitcase bag",
   "sick ill unwell", "cash atm cashpoint", "hello hi", "goodbye bye", "thank thanks", "sorry apologise apologize", "flat apartment", "film movie cinema", "holiday vacation",
   "colour color", "allergic allergy allergies", "hurts hurt pain ache aches", "stolen robbed thief theft stole", "wifi internet", "car vehicle", "motorway highway", "theatre theater",
   "ambulance paramedic", "supper dinner", "starter appetizer", "queue line", "speak talk", "expensive pricey", "breakdown broke broken", "nappy diaper"].map(x => x.split(" "));

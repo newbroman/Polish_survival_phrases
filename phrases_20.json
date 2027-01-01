@@ -536,7 +536,7 @@
                 "f": "Nudna"
             },
             "emoji": "🥱",
-            "note": "Can be used for people or movies."
+            "note": "Can be used for people or films."
         },
         {
             "id": "20-44",
@@ -607,7 +607,7 @@
             "id": "20-49",
             "category": "Describing Others",
             "pl": "On ma dobre poczucie humoru",
-            "en": "He has a good sense of humor",
+            "en": "He has a good sense of humour",
             "level": 20,
             "gender": null,
             "emoji": "🤣",
@@ -907,7 +907,7 @@
             "id": "20-74",
             "category": "States of Being",
             "pl": "Chory / Chora",
-            "en": "Sick",
+            "en": "Ill",
             "level": 20,
             "gender": "both",
             "genderOf": "word",
