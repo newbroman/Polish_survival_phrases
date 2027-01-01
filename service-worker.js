@@ -1,4 +1,4 @@
-const CACHE_NAME = 'polish-master-v80';
+const CACHE_NAME = 'polish-master-v81';
 const CORE_ASSETS = [
     './',
     './index.html',
