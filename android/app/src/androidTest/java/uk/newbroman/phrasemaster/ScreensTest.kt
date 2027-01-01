@@ -2,6 +2,7 @@ package uk.newbroman.phrasemaster
 
 import android.os.ParcelFileDescriptor
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -9,6 +10,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.espresso.Espresso
@@ -53,7 +55,7 @@ class ScreensTest {
     }
 
     @Test fun formsShowAndBack() {
-        val id = model.book!!.phrases.values.first { it.of == uk.newbroman.phrasemaster.core.FormOf.SPEAKER && it.pl.length > 50 }.id
+        val id = model.book!!.phrases.values.first { it.of == uk.newbroman.phrasemaster.core.FormOf.SPEAKER && it.man.length > 22 }.id
         ui { model.openPhrase(id, listOf("2-01", id, "2-02")) }
         picture("04-forms")
         compose.onAllNodesWithText("Show").onFirst().performClick(); picture("05-show")
@@ -78,7 +80,7 @@ class ScreensTest {
         var turns = 0
         while (model.scene!!.at < d.lines.size) { ui { model.nextLine(d) }; turns++ }
         assertEquals(d.lines.count { it.mine }, turns)
-        compose.onNode(hasText("That's the whole scene.")).assertExists()
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("That's the whole scene."))
     }
 
     @Test fun quizKeepsScore() {

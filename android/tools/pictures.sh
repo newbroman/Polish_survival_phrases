@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Screen tests with pictures on an Android 13 emulator the size of Martin's narrower phone (1080x2408 at 480 dpi: 360 dp
-# wide) with its text size of 1.15, or FONT_SCALE and APP_LANG. Run from android/ by android.yml ("pictures"). Pictures go to pictures/ and to the log
+# wide) with its text size of 1.15; then a short tour in other languages and with very large text. Run from android/ by android.yml ("pictures"). Pictures go to pictures/ and to the log
 # as base64 in pieces (PICTURE name piece), because a cloud session can read a run's log but not its artifacts.
 set -euo pipefail
 command -v convert > /dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq imagemagick > /dev/null; }
@@ -34,11 +34,14 @@ adb shell wm size; adb shell wm density
 adb shell settings put global hide_error_dialogs 1   # a slow emulator puts "isn't responding" boxes over the app
 for s in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $s 0; done
 adb shell 'mkdir -p /data/local/tmp/pictures; input keyevent 82'
-adb shell settings put system font_scale "${FONT_SCALE:-1.15}"
+adb shell settings put system font_scale "1.15"
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk
-[ -z "${APP_LANG:-}" ] || adb shell cmd locale set-app-locales uk.newbroman.phrasemaster.debug --user current --locales "$APP_LANG"
 adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell am instrument -w uk.newbroman.phrasemaster.debug.test/androidx.test.runner.AndroidJUnitRunner | tee tests.log
+APP=uk.newbroman.phrasemaster.debug
+tour() { adb shell am instrument -w -e class uk.newbroman.phrasemaster.TourTest -e tag "$1" $APP.test/androidx.test.runner.AndroidJUnitRunner | tail -3; }
+for l in de bg ja vi; do adb shell cmd locale set-app-locales $APP --user current --locales $l; tour $l; done
+adb shell cmd locale set-app-locales $APP --user current --locales en-GB; adb shell settings put system font_scale 2.0; tour large
 adb pull /data/local/tmp/pictures . || true
 for f in pictures/*.png; do
   [ -e "$f" ] || continue

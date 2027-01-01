@@ -84,7 +84,7 @@ fun Screen(title: String, back: (() -> Unit)? = null, big: Boolean = back == nul
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
             if (back != null) IconButton(back, Modifier.offset(x = (-12).dp)) { Icon(painterResource(R.drawable.ic_arrow_left), stringResource(R.string.back)) }
-            Text(title, Modifier.weight(1f).padding(vertical = 6.dp).semantics { heading() }, style = if (big) Type.h1 else Type.title)
+            Text(title, Modifier.weight(1f).offset(x = if (back != null) (-8).dp else 0.dp).padding(vertical = 6.dp).semantics { heading() }, style = if (big) Type.h1 else Type.title)
             if (settings != null) IconButton(settings, Modifier.offset(x = 12.dp)) { Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.settings)) }
         }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 4.dp, bottom = 32.dp), content = content)
@@ -151,7 +151,7 @@ fun <T> Choices(title: String?, all: List<Pair<T, String>>, chosen: T, modifier:
 @Composable
 fun NavRow(name: AnnotatedString, click: () -> Unit, @DrawableRes icon: Int? = null, remark: AnnotatedString? = null, arrow: Boolean = true) {
     Column {
-        Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = click).heightIn(min = 56.dp).padding(horizontal = 4.dp, vertical = 12.dp),
+        Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = click).heightIn(min = 56.dp).padding(vertical = 12.dp),
             Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
             if (icon != null) Ico(icon)
             Column(Modifier.weight(1f)) {
@@ -174,7 +174,7 @@ fun PhraseRow(id: String, list: List<String>, model: AppModel, polishFirst: Bool
     val playing = model.player?.let { it.ids[it.at] == id } == true
     Column(if (playing) Modifier.background(s.panel) else Modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f).clickable(role = Role.Button) { model.openPhrase(id, list) }.heightIn(min = 56.dp).padding(horizontal = 4.dp, vertical = 12.dp), Arrangement.Center) {
+            Column(Modifier.weight(1f).clickable(role = Role.Button) { model.openPhrase(id, list) }.heightIn(min = 56.dp).padding(vertical = 12.dp), Arrangement.Center) {
                 Text(if (polishFirst) shown else meaning, style = Type.row)
                 Text(if (polishFirst) meaning else shown, color = s.soft, style = Type.small)
             }

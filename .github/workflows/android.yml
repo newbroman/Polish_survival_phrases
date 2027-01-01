@@ -12,12 +12,6 @@ on:
         description: "Screen tests with pictures on an emulator, instead of the build"
         type: boolean
         default: false
-      font_scale:
-        description: "Text size for the pictures"
-        default: "1.15"
-      lang:
-        description: "Menu language for the pictures, e.g. de (the tests themselves need English)"
-        default: ""
 permissions:
   contents: read
 concurrency:
@@ -39,9 +33,6 @@ jobs:
           java-version: 17
           cache: gradle
       - run: tools/pictures.sh
-        env:
-          FONT_SCALE: ${{ inputs.font_scale || '1.15' }}
-          APP_LANG: ${{ inputs.lang }}
   test:
     if: ${{ !inputs.pictures }}
     runs-on: ubuntu-24.04

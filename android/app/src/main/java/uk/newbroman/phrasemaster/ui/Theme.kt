@@ -15,7 +15,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -49,7 +48,7 @@ object Type {
     val row = body.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold, lineHeight = 1.25.em)
     val label = body.copy(fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 1.15.em)
     val button = body.copy(fontWeight = FontWeight.Bold, lineHeight = 1.2.em)
-    val sign = body.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold, lineHeight = 1.15.em, lineBreak = LineBreak.Heading, hyphens = Hyphens.Auto)
+    val sign = body.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold, lineHeight = 1.15.em, lineBreak = LineBreak.Heading)
     val say = body.copy(fontSize = 19.sp)
     val polish = body.copy(fontWeight = FontWeight.ExtraBold, lineHeight = 1.14.em, lineBreak = LineBreak.Heading)
 }

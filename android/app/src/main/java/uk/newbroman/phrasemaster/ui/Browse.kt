@@ -69,6 +69,14 @@ fun HomeScreen(model: AppModel, book: Book) {
         found = if (q.isBlank() || search == null) null else withContext(Dispatchers.Default) { search.find(q) to search.situations(q, titles) }
     }
     val across = boardsAcross()
+    // one size for all the boards, so that the longest word in any language fits without being broken
+    val density = LocalDensity.current
+    val measure = rememberMeasurer()
+    val wide = with(density) { ((minOf(LocalConfiguration.current.screenWidthDp, 736) - 32 - 10 * (across - 1)) / across - 38).dp.roundToPx() }
+    val names = book.situations.filter { it.group == "travel" }.map { title(it) }
+    val sign = remember(names, wide, density.fontScale) {
+        names.map { fitted(measure, AnnotatedString(it), Type.sign, wide, Int.MAX_VALUE, 11, (18 * density.fontScale).toInt(), density.fontScale) }.minBy { it.fontSize.value }
+    }
     val dial = dial112()
     val living = stringResource(R.string.group_living); val more = stringResource(R.string.group_more); val recent = stringResource(R.string.recent)
     Screen(stringResource(R.string.home_title), settings = { model.open("settings") }) {
@@ -96,7 +104,7 @@ fun HomeScreen(model: AppModel, book: Book) {
             Row(Modifier.height(IntrinsicSize.Min).padding(bottom = 10.dp), Arrangement.spacedBy(10.dp)) {
                 for (x in row) Board(LocalSigns.current.board(x.colour), Modifier.weight(1f).fillMaxHeight().heightIn(min = 108.dp), click = { model.open("s/${x.id}") }) {
                     Ico(icon(x.icon), 32.dp)
-                    Text(title(x), Modifier.align(Alignment.BottomStart).padding(top = 44.dp), style = Type.sign)
+                    Text(title(x), Modifier.align(Alignment.BottomStart).padding(top = 44.dp), style = sign)
                 }
                 repeat(across - row.size) { Spacer(Modifier.weight(1f)) }
             }
