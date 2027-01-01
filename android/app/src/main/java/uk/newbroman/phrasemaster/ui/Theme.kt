@@ -39,18 +39,21 @@ val LocalSigns = staticCompositionLocalOf { Light }
 private val Overpass = FontFamily(Font(R.font.overpass_regular, FontWeight.Normal), Font(R.font.overpass_semibold, FontWeight.SemiBold),
     Font(R.font.overpass_bold, FontWeight.Bold), Font(R.font.overpass_extrabold, FontWeight.ExtraBold))
 
+/** even lines; strict, so that no Japanese or Chinese line starts with a question mark */
+private val HEADING = LineBreak(LineBreak.Strategy.Balanced, LineBreak.Strictness.Strict, LineBreak.WordBreak.Phrase)
+
 object Type {
     val body = TextStyle(fontFamily = Overpass, fontSize = 17.sp, lineHeight = 1.42.em)
     val small = body.copy(fontSize = 16.sp, lineHeight = 1.3.em)
-    val h1 = body.copy(fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 1.12.em, lineBreak = LineBreak.Heading)
+    val h1 = body.copy(fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 1.12.em, lineBreak = HEADING)
     val title = h1.copy(fontSize = 22.sp)
-    val h2 = body.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold, lineHeight = 1.2.em, lineBreak = LineBreak.Heading)
+    val h2 = body.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold, lineHeight = 1.2.em, lineBreak = HEADING)
     val row = body.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold, lineHeight = 1.25.em)
     val label = body.copy(fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 1.15.em)
     val button = body.copy(fontWeight = FontWeight.Bold, lineHeight = 1.2.em)
-    val sign = body.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold, lineHeight = 1.15.em, lineBreak = LineBreak.Heading)
+    val sign = body.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold, lineHeight = 1.15.em, lineBreak = HEADING)
     val say = body.copy(fontSize = 19.sp)
-    val polish = body.copy(fontWeight = FontWeight.ExtraBold, lineHeight = 1.14.em, lineBreak = LineBreak.Heading)
+    val polish = body.copy(fontWeight = FontWeight.ExtraBold, lineHeight = 1.14.em, lineBreak = HEADING)
 }
 
 @Composable
