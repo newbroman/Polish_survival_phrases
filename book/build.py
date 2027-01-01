@@ -19,8 +19,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SRC = os.path.join(HERE, "src")
 # Where the old alphabet list spells a sound differently from "Say it like"
+def note_for_page(note):
+    """Drop a note's own sound spelling: the page shows "Say it like" for every phrase."""
+    short = re.sub(r"\s*\b(?:Pronounced(?: roughly)?|Roughly) '[^']*'\.", "", note).strip()
+    return short
+
+
 LETTER_SOUNDS = {"Ą": "on", "Y": "ih", "CH": "h", "DŹ": "j"}
-VERSION = "51.0-preview.2"
+VERSION = "51.0-preview.3"
 
 ALL = "*"  # every category of a level, in file order, each as its own section
 
@@ -170,7 +176,7 @@ def build_data():
         if k in by_key:
             kept = phrases[by_key[k]]
             if not kept.get("n") and p.get("note"):
-                kept["n"] = p["note"]
+                kept["n"] = note_for_page(p["note"])
             # keep the other English wording searchable
             if p["en"].lower() != kept["e"].lower():
                 kept.setdefault("a", [])
@@ -179,7 +185,7 @@ def build_data():
             return by_key[k]
         out = {"p": re.sub(r"\s*/\s*", " / ", p["pl"]), "e": p["en"]}
         if p.get("note"):
-            out["n"] = p["note"]
+            out["n"] = note_for_page(p["note"])
         if p.get("variants"):
             out["v"] = [p["variants"]["m"], p["variants"]["f"]]
             out["g"] = p.get("genderOf", "speaker")

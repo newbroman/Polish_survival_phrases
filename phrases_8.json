@@ -11,7 +11,7 @@
       "level": 8,
       "gender": null,
       "emoji": "🏢",
-      "note": "A long word! Pronounced 'Vi-po-zhi-chal-nya sa-mo-ho-doof'. Means 'place of renting cars'."
+      "note": "A long word! Pronounced 'vih-poh-zhih-CHAHL-nyah sah-moh-HOH-doof'. Means 'place of renting cars'."
     },
     {
       "id": "8-02",
@@ -225,7 +225,7 @@
       "level": 8,
       "gender": null,
       "emoji": "🏢",
-      "note": "Common under malls and modern office buildings."
+      "note": "Common under shopping centres and modern office buildings."
     },
     {
       "id": "8-23",
@@ -245,7 +245,7 @@
       "level": 8,
       "gender": null,
       "emoji": "🪙",
-      "note": "Street parking in Polish city centres is almost always paid from 8 AM to 8 PM."
+      "note": "Street parking in Polish city centres is almost always paid from 8:00 to 20:00."
     },
     {
       "id": "8-25",
@@ -295,7 +295,7 @@
       "level": 8,
       "gender": null,
       "emoji": "👮",
-      "note": "The terrifying piece of paper left under your wiper if you didn't pay for the parkomat."
+      "note": "A fine from the police or the city guard. Not paying at a parking meter brings a separate charge, an 'opłata dodatkowa', left under your wiper."
     },
     {
       "id": "8-30",
@@ -371,11 +371,11 @@
       "id": "8-37",
       "category": "Road Rules",
       "pl": "Skrzyżowanie",
-      "en": "Intersection",
+      "en": "Junction",
       "level": 8,
       "gender": null,
       "emoji": "🔀",
-      "note": "Pronounced 'Sk-shi-zho-va-nyeh'."
+      "note": "Pronounced 'skshih-zhoh-VAH-nyeh'."
     },
     {
       "id": "8-38",
@@ -401,7 +401,7 @@
       "id": "8-40",
       "category": "Road Rules",
       "pl": "Zakaz wjazdu",
-      "en": "No entry",
+      "en": "No entry (vehicles)",
       "level": 8,
       "gender": null,
       "emoji": "⛔",
@@ -411,7 +411,7 @@
       "id": "8-41",
       "category": "Road Rules",
       "pl": "Droga jednokierunkowa",
-      "en": "One way street",
+      "en": "One-way street",
       "level": 8,
       "gender": null,
       "emoji": "⬆️",
@@ -585,7 +585,7 @@
       "level": 8,
       "gender": null,
       "emoji": "🛻",
-      "note": "'Laweta' (tow truck) takes the genitive case 'lawety'."
+      "note": "'Laweta' (recovery truck) takes the genitive case 'lawety'."
     },
     {
       "id": "8-59",

@@ -11,7 +11,7 @@
       "level": 4,
       "gender": null,
       "emoji": "0️⃣",
-      "note": "Pronounced exactly as it looks: 'Ze-ro'."
+      "note": "Pronounced 'ZEH-roh'."
     },
     {
       "id": "4-02",
@@ -41,7 +41,7 @@
       "level": 4,
       "gender": null,
       "emoji": "3️⃣",
-      "note": "Pronounced 'Tshy'. The 'trz' cluster makes a voiceless 'ch' sound."
+      "note": "Pronounced 'tshih'. The 'trz' cluster makes a voiceless 'ch' sound."
     },
     {
       "id": "4-05",
@@ -81,7 +81,7 @@
       "level": 4,
       "gender": null,
       "emoji": "7️⃣",
-      "note": "Pronounced 'Shyeh-dem'. The 'si' makes a soft 'ś' sound."
+      "note": "Pronounced 'SHEH-dehm'. The 'si' makes a soft 'ś' sound."
     },
     {
       "id": "4-09",
@@ -91,7 +91,7 @@
       "level": 4,
       "gender": null,
       "emoji": "8️⃣",
-      "note": "Pronounced 'O-shyem'."
+      "note": "Pronounced 'OH-shehm'."
     },
     {
       "id": "4-10",
@@ -111,7 +111,7 @@
       "level": 4,
       "gender": null,
       "emoji": "🔟",
-      "note": "Contains the soft 'dzi' sound and the nasal 'ę' sound. Pronounced 'Jyeh-shientch'."
+      "note": "Contains the soft 'dzi' sound and the nasal 'ę' sound. Pronounced 'JEH-shench'."
     },
     {
       "id": "4-12",
@@ -221,7 +221,7 @@
       "level": 4,
       "gender": null,
       "emoji": "💎",
-      "note": "Pronounced 'Tih-shonts'. Contains the nasal 'ą' sound."
+      "note": "Pronounced 'TIH-shonts'. Contains the nasal 'ą' sound."
     },
     {
       "id": "4-23",
@@ -237,7 +237,7 @@
       "id": "4-24",
       "category": "Measuring Time",
       "pl": "Sekunda",
-      "en": "Second",
+      "en": "Second (of time)",
       "level": 4,
       "gender": null,
       "emoji": "⏱️",
@@ -361,7 +361,7 @@
       "level": 4,
       "gender": null,
       "emoji": "🌅",
-      "note": "Generally used for times roughly from 6 AM to 11 AM."
+      "note": "Generally used for times roughly from 6:00 to 11:00."
     },
     {
       "id": "4-37",
@@ -371,7 +371,7 @@
       "level": 4,
       "gender": null,
       "emoji": "🕛",
-      "note": "Literally 'half-day'."
+      "note": "Literally 'half-day'. Also means 'South'."
     },
     {
       "id": "4-38",
@@ -441,7 +441,7 @@
       "level": 4,
       "gender": null,
       "emoji": "📈",
-      "note": "Pronounced 'Chen-sto'."
+      "note": "Pronounced 'CHEN-stoh'."
     },
     {
       "id": "4-45",
@@ -581,7 +581,7 @@
       "level": 4,
       "gender": null,
       "emoji": "🏖️",
-      "note": "Borrowed directly from English! Pronounced 'vee-kend'."
+      "note": "Borrowed directly from English! Pronounced 'v WEE-kent'."
     },
     {
       "id": "4-59",
@@ -631,7 +631,7 @@
       "level": 4,
       "gender": null,
       "emoji": "🍂",
-      "note": "Feminine noun (ends in a consonant, which is rare for feminine words!)."
+      "note": "Feminine noun, although it ends in a consonant."
     },
     {
       "id": "4-64",
@@ -651,7 +651,7 @@
       "level": 4,
       "gender": null,
       "emoji": "⛄",
-      "note": "Months in Polish are not capitalized unless they start a sentence."
+      "note": "Months in Polish are not capitalised unless they start a sentence."
     },
     {
       "id": "4-66",
@@ -711,7 +711,7 @@
       "level": 4,
       "gender": null,
       "emoji": "🥉",
-      "note": "Pronounced 'Tshe-tsee'. Masculine form."
+      "note": "Pronounced 'TSHEH-chee'. Masculine form."
     },
     {
       "id": "4-72",

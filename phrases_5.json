@@ -51,7 +51,7 @@
       "level": 5,
       "gender": null,
       "emoji": "🧾",
-      "note": "A crucial word! To ask for the check at the end of the meal."
+      "note": "The phrase for asking to pay at the end of the meal."
     },
     {
       "id": "5-06",
@@ -77,7 +77,7 @@
       "id": "5-08",
       "category": "Ordering Basics",
       "pl": "Co Pan/Pani poleca?",
-      "en": "What do you recommend?",
+      "en": "What do you recommend? (formal)",
       "level": 5,
       "gender": "both",
       "genderOf": "listener",
@@ -176,7 +176,7 @@
       "level": 5,
       "gender": null,
       "emoji": "🍲",
-      "note": "In Poland, the main meal of the day ('Obiad') is usually eaten in the mid-afternoon, around 2-4 PM."
+      "note": "In Poland, the main meal of the day ('obiad') is usually eaten in the mid-afternoon, around 14:00 to 16:00."
     },
     {
       "id": "5-18",
@@ -412,7 +412,7 @@
       "id": "5-41",
       "category": "Drinks",
       "pl": "Piwo z nalewaka",
-      "en": "Draft beer",
+      "en": "Draught beer",
       "level": 5,
       "gender": null,
       "emoji": "🍺",
@@ -600,7 +600,7 @@
       "id": "5-59",
       "category": "Issues & Requests",
       "pl": "Jest zimne",
-      "en": "It's cold",
+      "en": "It's cold (food)",
       "level": 5,
       "gender": null,
       "emoji": "🧊",
@@ -690,11 +690,11 @@
       "id": "5-68",
       "category": "Polish Dishes",
       "pl": "Naleśniki",
-      "en": "Pancakes / Crepes",
+      "en": "Pancakes / Crêpes",
       "level": 5,
       "gender": null,
       "emoji": "🥞",
-      "note": "Thin Polish crepes, often served sweet with sweet cheese or fruit preserves."
+      "note": "Thin Polish crêpes, often served sweet with sweet cheese or fruit preserves."
     },
     {
       "id": "5-69",

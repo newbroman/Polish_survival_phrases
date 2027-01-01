@@ -37,7 +37,7 @@
       "en": "Four",
       "level": 5.1,
       "emoji": "4️⃣",
-      "note": "Say 'CHTE-rih'; 'cz' is like English 'ch'. Takes plural nouns: cztery kawy."
+      "note": "Say 'CHTEH-rih'; 'cz' is like English 'ch'. Takes plural nouns: cztery kawy."
     },
     {
       "id": "5.1-05",
@@ -55,7 +55,7 @@
       "en": "Ten",
       "level": 5.1,
       "emoji": "🔟",
-      "note": "Pronounced roughly 'dzhye-shownch'; same genitive plural rule: dziesięć euro, dziesięć minut."
+      "note": "Pronounced roughly 'JEH-shench'; same genitive plural rule: dziesięć euro, dziesięć minut."
     },
     {
       "id": "5.1-07",
@@ -115,7 +115,7 @@
       "id": "5.1-13",
       "category": "Counting",
       "pl": "Drugi",
-      "en": "Second",
+      "en": "Second (in order)",
       "level": 5.1,
       "emoji": "🥈",
       "note": "Ordinal, so it changes gender: drugi, druga, drugie; also used for clock times."
@@ -244,7 +244,7 @@
       "en": "Receipt",
       "level": 5.1,
       "emoji": "🧾",
-      "note": "Say 'Poproszę paragon' to ask for one; 'faktura' is a full VAT invoice."
+      "note": "Say 'pah-RAH-gohn' to ask for one; 'faktura' is a full VAT invoice."
     },
     {
       "id": "5.1-28",
@@ -316,7 +316,7 @@
       "en": "It's five o'clock",
       "level": 5.1,
       "emoji": "🕔",
-      "note": "From 5 to 12 the ordinal ends -ta: piąta, szósta, siódma, ósma, dziewiąta."
+      "note": "Hours are feminine ordinals: piąta, szósta, siódma, ósma, dziewiąta."
     },
     {
       "id": "5.1-36",
@@ -325,7 +325,7 @@
       "en": "It's ten o'clock",
       "level": 5.1,
       "emoji": "🕙",
-      "note": "Dziesiąta has a nasal 'ą'. On 24-hour timetables 8 pm is 'dwudziesta'."
+      "note": "Dziesiąta has a nasal 'ą'. On 24-hour timetables 20:00 is 'dwudziesta'."
     },
     {
       "id": "5.1-37",
@@ -457,7 +457,7 @@
       "id": "5.1-51",
       "category": "Dates",
       "pl": "Dziś",
-      "en": "Today",
+      "en": "Today (short form)",
       "level": 5.1,
       "emoji": "📅",
       "note": "Also written 'dzisiaj'; both mean today and are equally common."
@@ -478,7 +478,7 @@
       "en": "Yesterday",
       "level": 5.1,
       "emoji": "🔙",
-      "note": "Pronounced roughly 'FCHO-rye'; 'wczoraj wieczorem' = yesterday evening."
+      "note": "Pronounced roughly 'FCHOH-rahy'; 'wczoraj wieczorem' = yesterday evening."
     },
     {
       "id": "5.1-54",
@@ -532,7 +532,7 @@
       "en": "This month",
       "level": 5.1,
       "emoji": "🗓️",
-      "note": "Locative of 'miesiąc' after 'w'; the ą is nasal, 'mie-SHOWNTS'."
+      "note": "Locative of 'miesiąc' after 'w'."
     },
     {
       "id": "5.1-60",

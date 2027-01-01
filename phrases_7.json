@@ -121,7 +121,7 @@
       "level": 7,
       "gender": null,
       "emoji": "🧾",
-      "note": "Stress on 'ra': pa-RA-gon. Keep it for returns (zwrot). Ask for a 'faktura' if you need a VAT invoice."
+      "note": "Stress on 'ra': pah-RAH-gohn. Keep it for returns (zwrot). Ask for a 'faktura' if you need a VAT invoice."
     },
     {
       "id": "7-13",
@@ -271,7 +271,7 @@
       "level": 7,
       "gender": null,
       "emoji": "🧥",
-      "note": "Masculine form. Feminine 'duża', neuter 'duże'. Stress on the first syllable: DOO-zhee."
+      "note": "Masculine form. Feminine 'duża', neuter 'duże'. Stress on the first syllable: DOO-zhih."
     },
     {
       "id": "7-28",
@@ -391,7 +391,7 @@
       "level": 7,
       "gender": null,
       "emoji": "🛒",
-      "note": "Stress is on the second-to-last syllable: su-per-MAR-ket. Chains include Biedronka and Lidl."
+      "note": "Stress is on the second-to-last syllable: soo-pehr-MAHR-keht. Chains include Biedronka and Lidl."
     },
     {
       "id": "7-40",
@@ -451,7 +451,7 @@
       "level": 7,
       "gender": null,
       "emoji": "💵",
-      "note": "Hard to say: dvah-JEHSH-chah. Pattern: 'dwadzieścia jeden' (21) puts the units second."
+      "note": "Hard to say: dvah-JEH-shchah. Pattern: 'dwadzieścia jeden' (21) puts the units second."
     },
     {
       "id": "7-46",
@@ -501,7 +501,7 @@
       "level": 7,
       "gender": null,
       "emoji": "3️⃣",
-      "note": "'Trzy' starts with 'trz', said roughly 'tshy'. 'Trzy kawy', 'trzy piwa'."
+      "note": "'Trzy' starts with 'trz', said roughly 'tshih'. 'Trzy kawy', 'trzy piwa'."
     },
     {
       "id": "7-51",
@@ -531,7 +531,7 @@
       "level": 7,
       "gender": null,
       "emoji": "🔟",
-      "note": "Sounds like JEH-shench. Takes the genitive plural: 'dziesięć złotych'."
+      "note": "Pronounced 'JEH-shench'. Takes the genitive plural: 'dziesięć złotych'."
     },
     {
       "id": "7-54",
@@ -571,7 +571,7 @@
       "level": 7,
       "gender": null,
       "emoji": "⚪",
-      "note": "Masculine form. Feminine 'biała', neuter 'białe'. Say BYAH-wy."
+      "note": "Masculine form. Feminine 'biała', neuter 'białe'. Pronounced 'BYAH-wih'."
     },
     {
       "id": "7-58",
@@ -646,12 +646,17 @@
     {
       "id": "7-65",
       "category": "Colors & Descriptions",
-      "pl": "Stary",
+      "pl": "Stary / Stara",
       "en": "Old",
       "level": 7,
-      "gender": null,
+      "gender": "both",
       "emoji": "🕰️",
-      "note": "Masculine form. Feminine 'stara', neuter 'stare'. Opposite of 'nowy'."
+      "note": "Masculine form. Feminine 'stara', neuter 'stare'. Opposite of 'nowy'.",
+      "variants": {
+        "m": "Stary",
+        "f": "Stara"
+      },
+      "genderOf": "word"
     },
     {
       "id": "7-66",

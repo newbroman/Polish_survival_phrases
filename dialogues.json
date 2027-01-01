@@ -26,8 +26,8 @@
       "setting": "🚆 At the station ticket office",
       "lines": [
         { "who": "you", "pl": "Dzień dobry. Poproszę bilet do Krakowa.", "en": "Hello. A ticket to Kraków, please." },
-        { "who": "them", "pl": "W jedną stronę czy powrotny?", "en": "One way or return?" },
-        { "who": "you", "pl": "W jedną stronę.", "en": "One way." },
+        { "who": "them", "pl": "W jedną stronę czy powrotny?", "en": "Single or return?" },
+        { "who": "you", "pl": "W jedną stronę.", "en": "Single." },
         { "who": "them", "pl": "Normalny czy ulgowy?", "en": "Standard or reduced fare?" },
         { "who": "you", "pl": "Normalny.", "en": "Standard." },
         { "who": "them", "pl": "Na który pociąg?", "en": "For which train?" },
@@ -534,7 +534,7 @@
       "id": "32-asking-out",
       "level": "32",
       "title": "Asking someone out",
-      "setting": "🍸 In a bar",
+      "setting": "🍸 In a bar, talking to a woman",
       "lines": [
         { "who": "you", "pl": "Cześć! Często tu bywasz?", "en": "Hi! Do you come here often?" },
         { "who": "them", "pl": "Czasami, w piątki. A ty? Chyba cię tu jeszcze nie widziałam.", "en": "Sometimes, on Fridays. And you? I don't think I've seen you here before." },
@@ -563,7 +563,7 @@
         { "who": "them", "pl": "Ale musisz przyznać, że rama jest w idealnym stanie. Co proponujesz?", "en": "But you have to admit the frame is in perfect condition. What do you suggest?" },
         { "who": "you", "pl": "Mogę zaoferować osiemset złotych.", "en": "I can offer eight hundred złoty." },
         { "who": "them", "pl": "Nie ma mowy. Mogę zejść do tysiąca stu.", "en": "No way. I can come down to eleven hundred." },
-        { "who": "you", "pl": "Spotkajmy się w połowie drogi. Dziewięćset pięćdziesiąt?", "en": "Let's meet in the middle. Nine hundred and fifty?" },
+        { "who": "you", "pl": "Spotkajmy się w połowie drogi. Dziewięćset pięćdziesiąt?", "en": "Let's meet halfway. Nine hundred and fifty?" },
         { "who": "them", "pl": "Tysiąc i dorzucę ci zapięcie. To moja ostateczna oferta.", "en": "A thousand, and I'll throw in a lock. That's my final offer." },
         { "who": "you", "pl": "Zgoda. To uczciwa propozycja.", "en": "Agreed. That's a fair offer." },
         { "who": "them", "pl": "Umowa stoi! Podajmy sobie ręce.", "en": "It's a deal! Let's shake hands." }

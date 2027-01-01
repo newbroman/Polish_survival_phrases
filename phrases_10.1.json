@@ -51,7 +51,7 @@
       "level": 10.1,
       "gender": null,
       "emoji": "🌲",
-      "note": "Pronounced exactly as in English, but with a rolled 'r'."
+      "note": "Almost as in English, but with a rolled 'r'."
     },
     {
       "id": "10.1-06",
@@ -281,7 +281,7 @@
       "level": 10.1,
       "gender": null,
       "emoji": "🚩",
-      "note": "Pronounced 'Sh-chit'."
+      "note": "Pronounced 'shchiht'."
     },
     {
       "id": "10.1-29",
@@ -317,7 +317,7 @@
       "id": "10.1-32",
       "category": "Hiking & Mountains",
       "pl": "Schronisko",
-      "en": "Mountain shelter / Refuge",
+      "en": "Mountain hut",
       "level": 10.1,
       "gender": null,
       "emoji": "🏡",
@@ -347,7 +347,7 @@
       "id": "10.1-35",
       "category": "Hiking & Mountains",
       "pl": "Plecak",
-      "en": "Backpack",
+      "en": "Rucksack / Backpack",
       "level": 10.1,
       "gender": null,
       "emoji": "🎒",
@@ -521,7 +521,7 @@
       "level": 10.1,
       "gender": null,
       "emoji": "🏂",
-      "note": "Pronounced just like in English."
+      "note": "Pronounced almost as in English."
     },
     {
       "id": "10.1-53",
@@ -657,7 +657,7 @@
       "id": "10.1-66",
       "category": "Weather",
       "pl": "Jest zimno",
-      "en": "It's cold",
+      "en": "It's cold (weather)",
       "level": 10.1,
       "gender": null,
       "emoji": "🥶",

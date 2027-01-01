@@ -31,7 +31,7 @@
       "level": 2,
       "gender": null,
       "emoji": "🦹",
-      "note": "Yell this if someone pickpockets you. Pronounced 'Zwo-jay'."
+      "note": "Yell this if someone pickpockets you. Pronounced 'ZWOH-jehy'."
     },
     {
       "id": "2-04",
@@ -284,8 +284,8 @@
     {
       "id": "2-28",
       "category": "Basic Needs",
-      "pl": "Szukam darmowego WiFi",
-      "en": "I'm looking for free WiFi",
+      "pl": "Szukam darmowego Wi-Fi",
+      "en": "I'm looking for free Wi-Fi",
       "level": 2,
       "gender": null,
       "emoji": "📶",
@@ -369,7 +369,7 @@
       "level": 2,
       "gender": null,
       "emoji": "☀️",
-      "note": "The most common formal greeting. Used from morning until about 5:00 PM."
+      "note": "The most common formal greeting. Used from morning until about 18:00."
     },
     {
       "id": "2-37",
@@ -635,7 +635,7 @@
       "id": "2-63",
       "category": "Reading Signs",
       "pl": "Zakaz wstępu",
-      "en": "No entry",
+      "en": "No entry (on foot)",
       "level": 2,
       "gender": null,
       "emoji": "⛔",
@@ -735,7 +735,7 @@
       "id": "2-73",
       "category": "Core Communication",
       "pl": "Czy mówi Pan / Pani po angielsku?",
-      "en": "Do you speak English?",
+      "en": "Do you speak English? (formal)",
       "level": 2,
       "gender": "both",
       "variants": {

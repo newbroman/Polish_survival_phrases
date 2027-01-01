@@ -141,7 +141,7 @@
       "level": 6,
       "gender": null,
       "emoji": "🕰️",
-      "note": "Literally 'The hotel day'. It defines the official hours you can occupy the room (e.g., 3 PM to 11 AM)."
+      "note": "Literally 'The hotel day'. It defines the official hours you can occupy the room (e.g., 15:00 to 11:00)."
     },
     {
       "id": "6-15",
@@ -271,7 +271,7 @@
       "level": 6,
       "gender": null,
       "emoji": "👔",
-      "note": "Pronounced 'Zhe-laz-ko'."
+      "note": "Pronounced 'zheh-LAH-skoh'."
     },
     {
       "id": "6-28",
@@ -306,8 +306,8 @@
     {
       "id": "6-31",
       "category": "Hotel Services",
-      "pl": "Hasło do WiFi",
-      "en": "WiFi password",
+      "pl": "Hasło do Wi-Fi",
+      "en": "Wi-Fi password",
       "level": 6,
       "gender": null,
       "emoji": "📶",

@@ -47,11 +47,11 @@
       "id": "3-05",
       "category": "Directions",
       "pl": "Na skrzyżowaniu",
-      "en": "At the intersection",
+      "en": "At the junction",
       "level": 3,
       "gender": null,
       "emoji": "🔀",
-      "note": "A mouthful! Pronounced 'Sk-shi-zho-va-nyu'. Uses the locative case."
+      "note": "A mouthful! Pronounced 'nah skshih-zhoh-VAH-nyoo'. Uses the locative case."
     },
     {
       "id": "3-06",
@@ -365,7 +365,7 @@
       "level": 3,
       "gender": null,
       "emoji": "🚊",
-      "note": "Pronounced 'Tram-vai'."
+      "note": "Pronounced 'TRAHM-vahy'."
     },
     {
       "id": "3-37",
@@ -375,7 +375,7 @@
       "level": 3,
       "gender": null,
       "emoji": "🚍",
-      "note": "Similar to English, but pronounced 'Ow-to-boos'."
+      "note": "Similar to English, but pronounced 'ow-TOH-boos'."
     },
     {
       "id": "3-38",
@@ -455,7 +455,7 @@
       "level": 3,
       "gender": null,
       "emoji": "🏪",
-      "note": "You can often buy tickets at 'kiosks' (small newsstands) or ticket machines."
+      "note": "From ticket machines, newsagents, and in many cities convenience shops such as Żabka. Many trams and buses sell tickets on board by card."
     },
     {
       "id": "3-46",
@@ -465,7 +465,7 @@
       "level": 3,
       "gender": null,
       "emoji": "📇",
-      "note": "WARNING: In Poland, you must insert your paper ticket into a yellow box on the bus to stamp it! Buying it is not enough."
+      "note": "A paper ticket must be stamped in the validator ('kasownik') as soon as you board. Buying it is not enough. Many cities also have readers where you pay by bank card."
     },
     {
       "id": "3-47",
@@ -495,7 +495,7 @@
       "level": 3,
       "gender": null,
       "emoji": "🛬",
-      "note": "The prefix 'przy-' indicates coming toward a destination."
+      "note": "The prefix 'przy-' indicates coming towards a destination."
     },
     {
       "id": "3-50",

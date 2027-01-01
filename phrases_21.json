@@ -125,7 +125,7 @@
       "level": 21,
       "gender": null,
       "emoji": "👀",
-      "note": "Takes the accusative case for the object."
+      "note": "After 'nie mogę' the thing you can't find goes in the genitive: 'Nie mogę znaleźć paszportu', 'Nie mogę znaleźć kluczy'."
     },
     {
       "id": "21-13",
@@ -475,7 +475,7 @@
       "level": 21,
       "gender": null,
       "emoji": "🤝",
-      "note": "Feminine noun. Used to finalize a compromise."
+      "note": "Feminine noun. Used to finalise a compromise."
     },
     {
       "id": "21-46",
@@ -575,7 +575,7 @@
       "level": 21,
       "gender": null,
       "emoji": "🪫",
-      "note": "Literally 'The battery holds shortly'."
+      "note": "Literally 'The battery holds briefly'."
     },
     {
       "id": "21-56",

@@ -31,7 +31,7 @@
       "level": 27,
       "gender": null,
       "emoji": "🤷",
-      "note": "The perfect reply when someone apologizes to you."
+      "note": "The perfect reply when someone apologises to you."
     },
     {
       "id": "27-04",
@@ -141,7 +141,7 @@
       "level": 27,
       "gender": null,
       "emoji": "🎯",
-      "note": "Used when someone perfectly summarizes your thoughts."
+      "note": "Used when someone perfectly summarises your thoughts."
     },
     {
       "id": "27-15",
@@ -377,7 +377,7 @@
       "id": "27-38",
       "category": "Proverbs",
       "pl": "Lepszy wróbel w garści niż gołąb na dachu",
-      "en": "A bird in hand is worth two in the bush",
+      "en": "A bird in the hand is worth two in the bush",
       "level": 27,
       "gender": null,
       "emoji": "🐦",
@@ -477,7 +477,7 @@
       "id": "27-48",
       "category": "Proverbs",
       "pl": "Mądry Polak po szkodzie",
-      "en": "Hindsight is 20/20",
+      "en": "It's easy to be wise after the event",
       "level": 27,
       "gender": null,
       "emoji": "🤕",

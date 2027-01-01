@@ -57,7 +57,7 @@ const VOWEL = { a: "ah", e: "eh", i: "ee", o: "oh", "ó": "oo", u: "oo", y: "ih"
 const DULL = { b: "p", d: "t", g: "k", v: "f", z: "s", zh: "sh", j: "ch", dz: "ts" };
 const VOICELESS = new Set(["p", "t", "k", "f", "s", "sh", "ch", "ts", "h", "ks"]);
 const ODD = { wifi: "WEE-fee", "wi-fi": "WEE-fee", taxi: "TAHK-see", tak: "tahk", sim: "seem", "jabłko": "YAHP-koh", rock: "rohk", jazz: "jehs", reggae: "REH-geh",
-  playlista: "pleh-ee-LEES-tah", popcorn: "POHP-korn", weekend: "WEE-kent", router: "ROO-tehr", powerbank: "POW-ehr-bahnk", "e-mail": "EE-meh-eel", email: "EE-meh-eel",
+  playlista: "play-LEES-tah", popcorn: "POHP-korn", weekend: "WEE-kent", router: "ROO-tehr", powerbank: "POW-ehr-bahnk", "e-mail": "EE-mayl", email: "EE-mayl",
   snowboard: "SNOH-bort", lunch: "lahnch", roaming: "ROH-meeng", hotspot: "HOHT-spoht", podcast: "POHT-kahst", diesel: "DEE-zehl", disco: "DEES-koh", single: "SEEN-gehl" };
 // Initials said letter by letter; others, such as PESEL and ZUS, are said as words.
 const INITIALS = /^(USB|QR|[BCDFGHJKLŁMNPRSTVWXZ]{2,5})$/;
@@ -94,7 +94,7 @@ function respellWord(w) {
     const n = s[i + 1];
     if (s[i].c && DULL[s[i].c] && (!n || (n.c && VOICELESS.has(n.c)))) s[i].c = DULL[s[i].c];
   }
-  s.forEach((x, i) => { if (x.c === "h" && /^(s|z|t|c|k|p)$/.test(s[i - 1]?.c)) x.c = "kh"; }); // so that s + h isn't read as "sh"
+  s.forEach((x, i) => { if (x.c === "h" && (/^(s|z|t|c|k|p)$/.test(s[i - 1]?.c) || (s[i - 1]?.v && !s[i + 1]?.v))) x.c = "kh"; }); // so that s + h isn't read as "sh", and ah + h is heard at all
   const at = s.flatMap((x, i) => x.v ? [i] : []);
   if (!at.length) return s.map(x => x.c).join("");
   const cuts = [0];
@@ -109,10 +109,14 @@ function respellWord(w) {
   }
   const syl = cuts.map((c, k) => s.slice(c, cuts[k + 1]).map(x => x.v || x.c).join(""));
   let hitAt = syl.length - 2;
-  if (syl.length > 2 && /(yka|ika|yki|iki|ykę|ikę|liśmy|łyśmy|liście|łyście)$/.test(w)) hitAt--;
+  if (syl.length > 2 && /(yka|ika|yki|iki|ykę|ikę|yką|iką|yko|iko|liśmy|łyśmy|liście|łyście)$/.test(w)) hitAt--;
+  // "would" endings don't count for stress: CHCIAłabym, ZROBiłbym, CHCIElibyśmy
+  const would = /(?:ł[aoy]?|li)by(m|ś|śmy|ście)?$/.exec(w);
+  if (would && syl.length > 2) hitAt = Math.max(0, syl.length - (/^ś(my|cie)$/.test(would[1] || "") ? 4 : 3));
   return syl.map((x, k) => k === hitAt ? x.toUpperCase() : x).join("-");
 }
 function respell(text) {
+  text = text.replace(/\b112\b/g, "sto dwanaście");
   if (/\d/.test(text)) return "";
   const out = [];
   let lead = "";
@@ -133,7 +137,7 @@ const SAME = ["toilet restroom bathroom loo wc lavatory washroom", "bill check c
   "metro subway underground", "petrol gas fuel gasoline", "lift elevator", "phone mobile cell cellphone", "rubbish trash garbage bin", "chips fries", "pavement sidewalk", "tyre tire", "boot trunk", "windscreen windshield", "licence license permit", "diversion detour", "autumn fall", "mum mom mother", "biscuit cookie", "wardrobe closet", "hire rent rental", "plaster bandaid", "neighbour neighbor", "humour humor", "honour honor", "letterbox mailbox", "fridge refrigerator", "crossing crosswalk", "screenwash washer", "mark grade", "break recess", "shop store", "luggage baggage suitcase bag",
   "sick ill unwell", "cash atm cashpoint", "hello hi", "goodbye bye", "thank thanks", "sorry apologise apologize", "flat apartment", "film movie cinema", "holiday vacation",
   "colour color", "allergic allergy allergies", "hurts hurt pain ache aches", "stolen robbed thief theft stole", "wifi internet", "car vehicle", "motorway highway", "theatre theater",
-  "ambulance paramedic", "supper dinner", "starter appetizer", "queue line", "speak talk", "expensive pricey", "breakdown broke broken", "nappy diaper", "bus coach", "takeaway takeout", "crisps chips", "trainers sneakers", "courgette zucchini", "aubergine eggplant", "tap faucet", "timetable schedule", "return roundtrip", "single oneway",
+  "ambulance paramedic", "supper dinner", "starter appetizer", "queue line", "speak talk", "expensive pricey", "breakdown broke broken", "nappy diaper", "junction intersection crossroads", "lawyer attorney solicitor", "tin can", "secondary high", "surgery office", "draught draft", "kindergarten preschool nursery", "bus coach", "takeaway takeout", "crisps chips", "trainers sneakers", "courgette zucchini", "aubergine eggplant", "tap faucet", "timetable schedule", "return roundtrip", "single oneway",
   "doctor gp physician", "taxi cab uber", "centre center downtown", "zloty zlotys złoty pln", "parcel package", "peanut peanuts nut nuts", "dairy milk lactose", "roommate flatmate", "colleague coworker", "sweets candy", "football soccer", "trousers pants", "aeroplane airplane plane", "moustache mustache", "diarrhoea diarrhea", "dorm dormitory halls"].map(x => x.split(" "));
 const LIGHT = new Set("a an the i me my you your we is are am was be it this that to of in on at for with and or do does did can could would will please where what how when who have has got need want there some any im id s t re".split(" "));
 const INDEX = [];
@@ -288,7 +292,7 @@ function drawPlayer() {
   const p = phrase(play.ids[play.i]), box = $("#player");
   box.hidden = false;
   const had = box.contains(document.activeElement) ? document.activeElement.dataset.do : "";
-  box.innerHTML = `<div><p><b lang="pl">${esc(forms(p)[0][0])}</b>${esc(p.e)}<br>${play.i + 1} of ${play.ids.length}</p>
+  box.innerHTML = `<div><p><b lang="pl">${esc(forms(p).map(f => f[0]).join(" / "))}</b>${esc(p.e)}<br>${play.i + 1} of ${play.ids.length}</p>
     <button class="icon" data-do="ppause" aria-label="${play.on ? "Pause" : "Play"}">${ico(play.on ? "pause" : "play")}</button>
     <button class="icon" data-do="pnext" aria-label="Next phrase">${ico("skip-forward")}</button>
     <button class="icon" data-do="pstop" aria-label="Stop">${ico("x")}</button></div>`;
@@ -307,10 +311,14 @@ async function wake(on) {
 // ---------- speech check ----------
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 let ear = null;       // the check that is running
-let aiDown = false;   // OpenAI failed, so use Google until the page is reopened
-const NUMBERISH = /^(zer|jed|dw|trz|czter|czwart|pie[tc]|sze?s|siod|siedem|osiem|osm|dziewi|dziesi|sto|set|poltor|pol$|godzin|minut)/;
+let aiDown = 0;       // OpenAI failed: use Google until this time
+// A refused key or an empty account won't mend itself, so stay with Google; anything else is tried again after two minutes.
+const aiFailed = e => { aiDown = e.stop ? Infinity : Date.now() + 120000; };
+const useAI = () => aiKey() && Date.now() >= aiDown;
+const NUMBERISH = /^(zer|pierwsz|drug|wpol$|poludni|polnoc|jed|dw|trz|czter|czwart|pie[tc]|sze?s|szost|siod|siedem|osiem|osm|dziewi|dziesi|sto|set|poltor|pol$|godzin|minut)/;
 function mark(target, heard) {
-  const want = words(speakable(target)), got = words(heard), figures = /\d/.test(heard) && !/\d/.test(target);
+  heard = heard.replace(/sto dwana[sś]cie/gi, "112");
+  const want = words(speakable(target).replace(/sto dwanaście/gi, "112")), got = words(heard), figures = /\d/.test(heard) && !/\d/.test(target);
   const left = [...got];
   const ok = want.map(w => {
     let k = left.indexOf(w);
@@ -321,7 +329,7 @@ function mark(target, heard) {
   });
   return { ok, n: ok.filter(Boolean).length, heard, target };
 }
-const bestMark = (targets, heards) => targets.flatMap(t => heards.map(h => mark(t, h))).sort((a, b) => b.n / b.ok.length - a.n / a.ok.length)[0];
+const bestMark = (targets, heards) => targets.flatMap(t => heards.map(h => mark(t, h))).sort((a, b) => b.n / (b.ok.length || 1) - a.n / (a.ok.length || 1))[0];
 function resultHtml(r) {
   const all = r.n === r.ok.length, most = r.n / r.ok.length >= 0.6;
   const shown = speakable(r.target).split(/[\s-]+/).filter(x => words(x).length);
@@ -340,7 +348,7 @@ function sayIt(targets, out, btn) {
   const begin = () => { btn.classList.add("on", "live"); label.textContent = "Stop"; show("<p>Listening. Say the phrase, then wait or tap Stop.</p>"); };
   const micNo = "<p>The microphone is switched off for this page. Allow it in the browser's site settings, then try again.</p>";
   const nothing = "<p>Nothing was heard. Hold the phone a little closer and try again.</p>";
-  if (aiKey() && !aiDown && window.MediaRecorder && navigator.mediaDevices) {
+  if (useAI() && window.MediaRecorder && navigator.mediaDevices) {
     ear = { stop() {} };
     navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
       const rec = new MediaRecorder(stream), bits = [];
@@ -357,7 +365,7 @@ function sayIt(targets, out, btn) {
           const text = await transcribe(new Blob(bits, { type: rec.mimeType }));
           show(text.trim() ? resultHtml(bestMark(targets, [text])) : nothing);
         } catch (e) {
-          aiDown = true;
+          aiFailed(e);
           show(`<p>${esc(e.message)} ${Rec ? "Google will listen instead: tap Say it again." : "This browser has no Google listening to fall back on."}</p>`);
         }
       };
@@ -388,8 +396,8 @@ async function askOpenAI(path, init) {
   try {
     r = await fetch("https://api.openai.com/v1/" + path, { ...init, method: "POST", signal: stop.signal, headers: { ...init.headers, Authorization: "Bearer " + aiKey() } });
   } catch { throw Error("OpenAI couldn't be reached."); } finally { clearTimeout(limit); }
-  if (r.status === 401) throw Error("OpenAI didn't accept your key.");
-  if (r.status === 429) throw Error("Your OpenAI account is out of credit or over its limit.");
+  if (r.status === 401) throw Object.assign(Error("OpenAI didn't accept your key."), { stop: true });
+  if (r.status === 429) throw Object.assign(Error("Your OpenAI account is out of credit or over its limit."), { stop: true });
   if (!r.ok) throw Error(`OpenAI answered with an error (${r.status}).`);
   return r.json();
 }
@@ -427,17 +435,17 @@ async function translate(text, to, out) {
   const say = h => { if (out.isConnected) out.innerHTML = h; };
   let why = "", got = null, by = "";
   say("<p>Translating…</p>");
-  if (aiKey()) try { got = await translateAI(text, to); by = "OpenAI"; } catch (e) { why = e.message + " "; }
+  if (useAI()) try { got = await translateAI(text, to); by = "OpenAI"; } catch (e) { aiFailed(e); why = e.message + " "; }
   if (!got) try { got = await translateGoogle(text, to, say); by = "Google, in this browser"; } catch { got = null; }
   if (!got) {
     const url = `https://translate.google.com/?sl=${to === "pl" ? "en" : "pl"}&tl=${to}&op=translate&text=${encodeURIComponent(text)}`;
-    return say(`<p>${esc(why)}This browser has no built-in translator, so Google Translate opens in a new tab.</p>
+    return say(`<p>${esc(why)}This browser has no built-in translator, so use Google Translate. Your text is filled in for you.</p>
       <div class="acts"><a class="main" href="${esc(url)}" target="_blank" rel="noopener">Open Google Translate</a></div>`);
   }
   const p = to === "pl" ? { p: got, e: text } : { p: text, e: got };
   const id = "own-" + norm(p.p).replace(/ /g, "-").slice(0, 60);
   draft[id] = { ...p, n: `Translated by ${by}. Not checked by a person.` };
-  say(`<p>${esc(why)}</p><p class="hint">Translated by ${esc(by)}</p><ul class="rows">${row(id)}</ul>`);
+  say(`${why ? `<p>${esc(why)}</p>` : ""}<p class="hint">Translated by ${esc(by)}</p><ul class="rows">${row(id)}</ul>`);
 }
 const draft = {}; // translations not saved yet
 const any = id => phrase(id) || draft[id];
@@ -530,7 +538,7 @@ const SCREENS = {
     while (talk.i < d.l.length && !d.l[talk.i][0]) talk.i++;
     const line = ([me, pl, en]) => `<div class="line ${me ? "me" : ""}"><b lang="pl">${esc(mine(pl))}</b>${esc(en)}</div>`;
     const now = d.l[talk.i];
-    return [d.t, head(d.t) + `<p class="lead">${esc(d.w)}</p>${now && d.l.some(x => Array.isArray(x[1])) ? `<fieldset class="seg" style="margin-bottom:20px"><legend>You are</legend>${[["m", "A man"], ["f", "A woman"]].map(([x, t]) => `<button data-do="me" data-k="${x}" aria-pressed="${(st.me || "m") === x}">${t}</button>`).join("")}</fieldset>` : ""}<div class="talk">${d.l.slice(0, talk.i).map(line).join("")}</div>` +
+    return [d.t, head(d.t) + `<p class="lead">${esc(d.w)}</p>${now && d.l.some(x => Array.isArray(x[1])) ? `<fieldset class="seg" style="margin-bottom:20px"><legend>You are</legend>${[["m", "A man"], ["f", "A woman"]].map(([x, t]) => `<button data-do="me" data-k="${x}" aria-pressed="${st.me === x}">${t}</button>`).join("")}</fieldset><p class="hint" style="margin:-10px 0 20px">${st.me ? "Used in the whole book. Change it here or in Settings." : "Choose one, and the whole book uses it. Until then, lines are shown as a man says them."}</p>` : ""}<div class="talk">${d.l.slice(0, talk.i).map(line).join("")}</div>` +
       (now ? `<div class="turn"><h2>Your turn</h2><p class="q">Say “${esc(now[2])}”</p>
         ${talk.open ? `<p class="saylike"><b lang="pl">${esc(mine(now[1]))}</b><br>${respell(mine(now[1]))}</p>` : ""}
         <div class="acts">${talk.open ? `<button class="plain" data-do="tlisten">${ico("volume-2")}Listen</button>` : `<button class="plain" data-do="topen">${ico("eye")}Show the Polish</button>`}
@@ -615,8 +623,8 @@ const SCREENS = {
       <section class="section"><h2>Without the internet</h2><p>Phrases, search and practice work offline once the page is open. Listening works offline if the Polish voice is on your phone. Say it and translation usually need the internet.</p></section>
       <section class="section"><h2>Privacy</h2>
         <p>There are no accounts, adverts or tracking. Saved phrases, progress, settings and your OpenAI key stay in this browser.</p>
-        <p>When you tap Say it, your browser sends the sound to its own speech service (in Chrome, Google's). If you added an OpenAI key, the sound goes to OpenAI instead. If OpenAI answers with an error, your next tries go to the browser's service until you reopen the page. Nothing listens until you tap.</p>
-        <p>When you ask for a translation, that text goes to OpenAI if you added a key. Otherwise Chrome translates it on your device, or you get a link that opens Google Translate with your text in it.</p>
+        <p>When you tap Say it, your browser sends the sound to its own speech service (in Chrome, Google's). If you added an OpenAI key, the sound goes to OpenAI instead. If OpenAI can't be reached, your next tries go to the browser's service for two minutes; if it refuses your key or your credit has run out, until you reopen the page. Nothing listens until you tap.</p>
+        <p>When you ask for a translation, that text goes to OpenAI if you added a key. Without a key, or while OpenAI is failing, Chrome translates it on your device, or you get a link that opens Google Translate with your text in it.</p>
         <p>Some voices are made online by your browser, which then sends the phrase to its maker.</p></section>
       <section class="section"><h2>About</h2><p>The phrases are shared under the Creative Commons Attribution 4.0 licence. They haven't all been checked by a native speaker yet. Lettering: Overpass (Open Font License). Icons: Lucide (ISC).</p></section>
       <p class="section hint">Version ${esc(DB.version)}</p></div>`];
@@ -790,11 +798,11 @@ const ACT = {
   qpick(b) { quiz.pick = b.dataset.id; const ok = quiz.pick === quiz.ids[quiz.i]; grade(quiz.ids[quiz.i], ok); redraw("[data-do=qnext]"); toast(ok ? "Right" : "Not this time"); },
   qopen() { ear?.drop?.(); quiz.open = true; redraw("[data-do=listen]"); },
   qgot(b) { grade(quiz.ids[quiz.i], !!b.dataset.ok); ACT.qnext(); },
-  qnext() { toast(""); quiz.i++; ready(); redraw(); scrollTo(0, 0); view.focus({ preventScroll: true }); hearQuiz(); },
+  qnext() { toast(""); quiz.i++; ready(); redraw(); scrollTo(0, 0); view.focus({ preventScroll: true }); const q = quiz, i = quiz.i; setTimeout(() => { if (quiz === q && q.i === i && route()[0] === "quiz" && !synth?.speaking) hearQuiz(); }, 700); }, // lets a screen reader say the heading first
   keyoff() { setAiKey(""); redraw("#key"); },
   async keytest() {
     const o = $("#keysay"); o.textContent = "Testing…";
-    try { await translateAI("Good morning", "pl"); aiDown = false; o.textContent = "The key works."; } catch (e) { o.textContent = e.message; }
+    try { await translateAI("Good morning", "pl"); aiDown = 0; o.textContent = "The key works."; } catch (e) { o.textContent = e.message; }
   },
   wipeask() { wiping = true; redraw("[data-do=wipeno]"); },
   wipeno() { wiping = false; redraw("[data-do=wipeask]"); },
@@ -815,7 +823,7 @@ document.addEventListener("submit", e => {
   e.preventDefault();
   const k = $("#key").value.trim();
   if (!/^sk-\S{10,}$/.test(k)) { $("#keysay").textContent = "That doesn't look like an OpenAI key. It starts with sk-."; return; }
-  setAiKey(k); aiDown = false; redraw("[data-do=keytest]");
+  setAiKey(k); aiDown = 0; redraw("[data-do=keytest]");
 });
 function theme() { st.theme ? document.documentElement.dataset.theme = st.theme : delete document.documentElement.dataset.theme; }
 
