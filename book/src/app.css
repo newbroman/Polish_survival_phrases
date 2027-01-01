@@ -1,13 +1,18 @@
 /* The look comes from Polish road signs: solid boards with a thin inset line,
    Overpass lettering (a road-sign face), green for the road, blue for services,
    brown for places, red for emergencies, yellow for the phrase you show. */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#101512);--ink:light-dark(#131a16,#eef3ef);--soft:light-dark(#4d5a53,#aebbb3);
---line:light-dark(#cfd8d2,#34403a);--panel:light-dark(#eef2ef,#1a221d);
---green:light-dark(#00663f,#0a6b45);--blue:light-dark(#0a4c9c,#1a58a8);--brown:light-dark(#6b3a1e,#7a4727);
---red:light-dark(#b8141c,#b41f27);--yellow:#ffd21f;--link:light-dark(#00613c,#6fd3a5);
---good:light-dark(#00663f,#7ddcae);--bad:light-dark(#a3121a,#ff9c9c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#131a16;--soft:#4d5a53;
+--line:#cfd8d2;--edge:#7b8a82;--panel:#eef2ef;
+--green:#00663f;--blue:#0a4c9c;--brown:#6b3a1e;
+--red:#b8141c;--on:#ffffff;--yellow:#ffd21f;--on-yellow:#111111;--link:#00613c;
+--good:#00663f;--bad:#a3121a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101512;--ink:#eef3ef;--soft:#aebbb3;--line:#34403a;--edge:#708078;--panel:#1a221d;--green:#0a6b45;--blue:#1a58a8;--brown:#7a4727;--red:#b41f27;--link:#6fd3a5;--good:#7ddcae;--bad:#ff9c9c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101512;--ink:#eef3ef;--soft:#aebbb3;--line:#34403a;--edge:#708078;--panel:#1a221d;--green:#0a6b45;--blue:#1a58a8;--brown:#7a4727;--red:#b41f27;--link:#6fd3a5;--good:#7ddcae;--bad:#ff9c9c}
+html{scroll-padding:16px 0 calc(5rem + env(safe-area-inset-bottom))}
+::selection{background:var(--yellow);color:var(--on-yellow)}
+input{caret-color:var(--link)}
+p,li,small{text-wrap:pretty}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.45 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
@@ -44,7 +49,7 @@ svg.i{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:2;st
 .search .icon svg{position:static;transform:none}
 
 /* sign boards */
-.board{position:relative;display:flex;border:0;border-radius:10px;color:#fff;text-align:left;text-decoration:none}
+.board{position:relative;display:flex;border:0;border-radius:10px;color:var(--on);text-align:left;text-decoration:none}
 .board::after{content:"";position:absolute;inset:4px;border:2px solid currentColor;border-radius:7px;pointer-events:none;opacity:.9}
 .green{background:var(--green)}.blue{background:var(--blue)}.brown{background:var(--brown)}.red{background:var(--red)}
 .signs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -75,11 +80,11 @@ li.now{background:var(--panel)}
 /* choice chips and segments */
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;border:0}
 .seg legend{padding:0;margin-bottom:8px;font-weight:700}
-.seg button{min-height:48px;padding:8px 16px 6px;border:2px solid var(--line);border-radius:8px;background:none;font-weight:600}
+.seg button{min-height:48px;padding:8px 16px 6px;border:2px solid var(--edge);border-radius:8px;background:none;font-weight:600}
 .seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .main,.plain{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 20px 8px;border-radius:8px;font-weight:700;text-decoration:none}
-.main{border:0;background:var(--green);color:#fff}
-.plain{border:2px solid var(--line);background:none;color:inherit}
+.main{border:0;background:var(--green);color:var(--on)}
+.plain{border:2px solid var(--edge);background:none;color:inherit}
 .plain:hover{border-color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 
@@ -90,7 +95,7 @@ li.now{background:var(--panel)}
 .phrase .who{display:block;font-size:1rem;font-weight:500;line-height:1.3}
 .phrase .en{font-size:1.25rem;font-weight:500;line-height:1.3}
 .tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 0}
-.tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 4px 8px;border:2px solid var(--line);border-radius:8px;background:none;font-weight:600;font-size:1rem;line-height:1.1}
+.tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 4px 8px;border:2px solid var(--edge);border-radius:8px;background:none;font-weight:600;font-size:1rem;line-height:1.1}
 .tools button:hover{border-color:var(--ink)}
 .tools button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .tools button.on[data-do=save] svg{fill:currentColor}
@@ -106,21 +111,21 @@ li.now{background:var(--panel)}
 .steps{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
 
 /* show screen: a yellow board, held up to someone */
-.show{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:var(--yellow);color:#111;padding:max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.show{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:var(--yellow);color:var(--on-yellow);padding:max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
 .show:not([open]){display:none}
 dialog.show{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0}
 .show .big{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.08;overflow:hidden;overflow-wrap:normal}
 .show .bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.show .plain{border-color:#111}
+.show .plain{border-color:var(--on-yellow)}
 .show .bar+.big{padding-top:12px}
-.show .plain[aria-pressed=true]{background:#111;color:var(--yellow)}
-.show :focus-visible{outline-color:#111}
+.show .plain[aria-pressed=true]{background:var(--on-yellow);color:var(--yellow)}
+.show :focus-visible{outline-color:var(--on-yellow)}
 
 /* dialogue */
 .talk{display:flex;flex-direction:column;gap:12px}
 .talk .line{max-width:88%;padding:12px 16px 10px;border-radius:10px;background:var(--panel)}
 .talk .line b{display:block;font-size:1.1875rem;line-height:1.25}
-.talk .me{align-self:flex-end;background:var(--green);color:#fff}
+.talk .me{align-self:flex-end;background:var(--green);color:var(--on)}
 .turn{margin-top:20px;padding:18px;border:2px solid var(--ink);border-radius:10px}
 .turn .q{font-size:1.375rem;font-weight:700;line-height:1.2;margin-top:4px}
 
@@ -128,18 +133,18 @@ dialog.show{width:100%;height:100%;max-width:none;max-height:none;margin:0;borde
 .gauge{height:8px;border-radius:4px;background:var(--panel);overflow:hidden;margin-bottom:20px}
 .gauge i{display:block;height:100%;background:var(--green)}
 .opts{display:grid;gap:10px;margin-top:18px}
-.opts button{min-height:60px;padding:12px 16px 10px;border:2px solid var(--line);border-radius:8px;background:none;text-align:left;font-weight:600;font-size:1.125rem;line-height:1.25}
+.opts button{min-height:60px;padding:12px 16px 10px;border:2px solid var(--edge);border-radius:8px;background:none;text-align:left;font-weight:600;font-size:1.125rem;line-height:1.25}
 .opts button:not([disabled]):hover{border-color:var(--ink)}
-.opts .right{border-color:var(--green);background:var(--green);color:#fff}
+.opts .right{border-color:var(--green);background:var(--green);color:var(--on)}
 .opts .wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
 
 /* settings */
 .field{margin-top:12px}
 .field label{display:block;font-weight:700;margin-bottom:6px}
-.field input{width:100%;min-height:52px;padding:8px 14px 6px;border:2px solid var(--line);border-radius:8px;background:var(--bg)}
+.field input{width:100%;min-height:52px;padding:8px 14px 6px;border:2px solid var(--edge);border-radius:8px;background:var(--bg)}
 .text p+p,.text ul{margin-top:10px}.text ul{padding-left:20px}
 .letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.letters button{display:flex;align-items:baseline;gap:10px;min-height:56px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:none;text-align:left}
+.letters button{display:flex;align-items:baseline;gap:10px;min-height:56px;padding:10px 12px;border:2px solid var(--edge);border-radius:8px;background:none;text-align:left}
 .letters span{overflow-wrap:anywhere}
 .letters b{font-size:1.5rem;font-weight:800;line-height:1}
 
@@ -156,5 +161,9 @@ dialog.show{width:100%;height:100%;max-width:none;max-height:none;margin:0;borde
 #player :focus-visible{outline-color:currentColor}
 #say{position:fixed;inset:auto 16px calc(5.25rem + env(safe-area-inset-bottom));margin:0 auto;z-index:30;width:fit-content;max-width:34rem;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600}
 #say:not(:empty){padding:12px 18px 10px}
-@media(max-height:480px){.phrase{min-height:0}}
+.danger{background:var(--red)}
+/* a phone on its side: everything you need for one phrase fits without scrolling */
+@media(max-height:480px){.top{min-height:44px;margin-bottom:4px}.phrase{min-height:0;padding:12px 20px;gap:4px}.phrase .pl{font-size:1.75rem}.phrase .form+.form{margin-top:4px}
+.tools{margin-top:8px}.tools button{flex-direction:row;min-height:48px;padding:6px}#tabs{height:calc(3rem + env(safe-area-inset-bottom))}#tabs a{flex-direction:row;justify-content:center;gap:8px;padding:4px}#player{bottom:calc(3rem + env(safe-area-inset-bottom))}#view{padding-top:max(4px,env(safe-area-inset-top))}}
+@media(forced-colors:active){[aria-pressed=true],.opts .right,#tabs a[aria-current]{outline:4px solid Highlight;outline-offset:-4px}.gauge{border:1px solid}.gauge i{background:Highlight;forced-color-adjust:none}}
 @media(prefers-reduced-motion:no-preference){.gauge i{transition:width .25s}.tools .live svg{animation:live 1s ease-in-out infinite alternate}@keyframes live{to{transform:scale(1.2)}}}

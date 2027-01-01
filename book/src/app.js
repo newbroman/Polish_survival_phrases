@@ -521,7 +521,7 @@ const SCREENS = {
     const line = ([me, pl, en]) => `<div class="line ${me ? "me" : ""}"><b lang="pl">${esc(mine(pl))}</b>${esc(en)}</div>`;
     const now = d.l[talk.i];
     return [d.t, head(d.t) + `<p class="lead">${esc(d.w)}</p><div class="talk">${d.l.slice(0, talk.i).map(line).join("")}</div>` +
-      (now ? `<div class="turn"><h2 class="hint">Your turn. Say:</h2><p class="q">${esc(now[2])}</p>
+      (now ? `<div class="turn"><h2>Your turn</h2><p class="q">Say “${esc(now[2])}”</p>
         ${talk.open ? `<p class="saylike"><b lang="pl">${esc(mine(now[1]))}</b><br>${respell(mine(now[1]))}</p>` : ""}
         <div class="acts">${talk.open ? `<button class="plain" data-do="tlisten">${ico("volume-2")}Listen</button>` : `<button class="plain" data-do="topen">${ico("eye")}Show the Polish</button>`}
         <button class="plain" data-do="tsay">${ico("mic")}<span>Say it</span></button>
@@ -561,7 +561,7 @@ const SCREENS = {
         <div class="opts">${quiz.opts.map(o => `<button data-do="qpick" data-id="${esc(o)}" ${done ? "disabled" : ""} class="${done && o === id ? "right" : done && o === quiz.pick ? "wrong" : ""}">${esc(phrase(o).e)}</button>`).join("")}</div>
         ${done ? `<div class="acts"><button class="main" data-do="qnext">${quiz.i + 1 === n ? "See your score" : "Next"}</button></div>` : ""}`];
     }
-    return ["Practise", top + bar + `<h2 class="hint">Say this in Polish</h2><p class="saylike" style="font-size:1.625rem;margin-top:6px"><b>${esc(p.e)}</b></p>
+    return ["Practise", top + bar + `<h2>Say this in Polish</h2><p class="saylike" style="font-size:1.625rem;margin-top:6px"><b>${esc(p.e)}</b></p>
       ${quiz.open ? `<p class="saylike"><b lang="pl">${esc(text)}</b><br>${respell(forms(p)[0][0])}</p>
         <div class="acts"><button class="plain" data-do="listen" data-id="${esc(id)}">${ico("volume-2")}<span>Listen</span></button></div>
         <div class="acts"><button class="main" data-do="qgot" data-ok="1">I knew it</button><button class="plain" data-do="qgot">Not yet</button></div>`
@@ -590,7 +590,7 @@ const SCREENS = {
           : `<form id="keyform" class="field"><label for="key">Your OpenAI key</label><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…"><div class="acts"><button class="main">Save the key</button><a class="plain" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">Get a key</a></div></form>`}
         <p id="keysay" role="status"></p></section>
       <ul class="rows section"><li><a class="row" href="#/help"><span><b>Help and privacy</b></span>${ico("chevron-right")}</a></li></ul>
-      <section class="section"><h2>Start afresh</h2><p>Removes saved phrases, progress and settings from this browser.</p><div class="acts">${wiping ? `<button class="main" style="background:var(--red)" data-do="wipe">Yes, remove everything</button><button class="plain" data-do="wipeno">Keep it</button>` : `<button class="plain" data-do="wipeask">Remove everything</button>`}</div></section>`];
+      <section class="section"><h2>Start afresh</h2><p>Removes saved phrases, progress and settings from this browser.</p><div class="acts">${wiping ? `<button class="main danger" data-do="wipe">Yes, remove everything</button><button class="plain" data-do="wipeno">Keep it</button>` : `<button class="plain" data-do="wipeask">Remove everything</button>`}</div></section>`];
   },
 
   help() {
