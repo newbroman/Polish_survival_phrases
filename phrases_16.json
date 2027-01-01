@@ -230,22 +230,16 @@
     {
       "id": "16-22",
       "category": "Relationship Status",
-      "pl": "Jestem żonaty",
-      "en": "I'm married (said by a man)",
+      "pl": "Jestem żonaty / Jestem zamężna",
+      "en": "I'm married",
       "level": 16,
-      "gender": "m",
+      "gender": "both",
       "emoji": "🤵💍",
-      "note": "Polish uses different words for married depending on gender!"
-    },
-    {
-      "id": "16-23",
-      "category": "Relationship Status",
-      "pl": "Jestem zamężna",
-      "en": "I'm married (said by a woman)",
-      "level": 16,
-      "gender": "f",
-      "emoji": "👰💍",
-      "note": "Female-specific term for being married."
+      "note": "Two different words: 'żonaty' has a wife (żona), 'zamężna' has a husband (mąż).",
+      "variants": {
+        "m": "Jestem żonaty",
+        "f": "Jestem zamężna"
+      }
     },
     {
       "id": "16-24",
@@ -681,7 +675,7 @@
       "id": "16-62",
       "category": "Relationship Status",
       "pl": "Jestem po rozwodzie",
-      "en": "I'm divorced",
+      "en": "I'm divorced (any gender)",
       "level": 16,
       "gender": null,
       "emoji": "📄",

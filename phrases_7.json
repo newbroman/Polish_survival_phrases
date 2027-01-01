@@ -311,7 +311,7 @@
       "level": 7,
       "gender": null,
       "emoji": "🚪",
-      "note": "'Przymierzalnia' is the fitting room. Some stores post a limit of items per visit."
+      "note": "'Przymierzalnia' is the fitting room. Some shops post a limit of items per visit."
     },
     {
       "id": "7-32",
@@ -366,12 +366,12 @@
     {
       "id": "7-37",
       "category": "Shopping",
-      "pl": "Torba, proszę",
-      "en": "Bag, please",
+      "pl": "Poproszę torbę",
+      "en": "A bag, please",
       "level": 7,
       "gender": null,
       "emoji": "🛍️",
-      "note": "Shops charge a small fee for plastic bags. 'Reklamówka' is a carrier bag; 'Torbę poproszę' is more natural."
+      "note": "Shops charge a small fee for plastic bags. 'Reklamówka' is a carrier bag."
     },
     {
       "id": "7-38",
@@ -661,7 +661,7 @@
       "level": 7,
       "gender": null,
       "emoji": "👍",
-      "note": "Masculine form. Feminine 'dobra', neuter 'dobre'. 'Dobre' also works as 'OK'."
+      "note": "Masculine form. Feminine 'dobra', neuter 'dobre'. For 'OK', say 'Dobrze', or 'Dobra' to a friend."
     },
     {
       "id": "7-67",
@@ -702,6 +702,26 @@
       "gender": null,
       "emoji": "🌸",
       "note": "Masculine form. Feminine 'ładna', neuter 'ładne'. Common all-purpose compliment."
+    },
+    {
+      "id": "7-71",
+      "category": "Prices & Payment",
+      "pl": "Czy mogę zapłacić BLIKIEM?",
+      "en": "Can I pay with BLIK?",
+      "level": 7,
+      "gender": null,
+      "emoji": "📱",
+      "note": "BLIK is a phone payment with a six-digit code. You need an account with a Polish bank."
+    },
+    {
+      "id": "7-72",
+      "category": "Shopping",
+      "pl": "Gdzie jest najbliższy Paczkomat?",
+      "en": "Where is the nearest parcel locker?",
+      "level": 7,
+      "gender": null,
+      "emoji": "📦",
+      "note": "Paczkomat is the name of InPost's lockers, found all over Poland."
     }
   ]
 }

@@ -6,12 +6,12 @@
     {
       "id": "2-01",
       "category": "Emergencies",
-      "pl": "Pomoc!",
+      "pl": "Pomocy!",
       "en": "Help!",
       "level": 2,
       "gender": null,
       "emoji": "🆘",
-      "note": "A noun meaning 'help' or 'assistance'. Yell this if you are in danger."
+      "note": "The word you shout when you are in danger. 'Pomoc' on its own means help or assistance."
     },
     {
       "id": "2-02",
@@ -56,22 +56,22 @@
     {
       "id": "2-06",
       "category": "Emergencies",
-      "pl": "Zadzwoń po policję",
-      "en": "Call the police",
+      "pl": "Proszę zadzwonić po policję",
+      "en": "Please call the police",
       "level": 2,
       "gender": null,
       "emoji": "🚓",
-      "note": "In Polish, you 'call for' (zadzwoń po) emergency services."
+      "note": "Said to a stranger. To a friend: 'Zadzwoń po policję!'. You 'call for' (zadzwonić po) an emergency service."
     },
     {
       "id": "2-07",
       "category": "Emergencies",
-      "pl": "Zadzwoń po karetkę",
-      "en": "Call an ambulance",
+      "pl": "Proszę zadzwonić po karetkę",
+      "en": "Please call an ambulance",
       "level": 2,
       "gender": null,
       "emoji": "🚑",
-      "note": "An ambulance is called a 'karetka'. The preposition 'po' changes it to 'karetkę'."
+      "note": "Said to a stranger. To a friend: 'Zadzwoń po karetkę!'. An ambulance is a 'karetka'; 'po' changes it to 'karetkę'."
     },
     {
       "id": "2-08",
@@ -710,6 +710,51 @@
       "gender": null,
       "emoji": "🗣️",
       "note": "Takes the Genitive case ('tłumacz' -> 'tłumacza')."
+    },
+    {
+      "id": "2-71",
+      "category": "Emergencies",
+      "pl": "Proszę zadzwonić pod numer 112",
+      "en": "Please call 112",
+      "level": 2,
+      "gender": null,
+      "emoji": "📞",
+      "note": "112 is the number for police, fire and ambulance. Free from any phone."
+    },
+    {
+      "id": "2-72",
+      "category": "Emergencies",
+      "pl": "Potrzebujemy ratowników górskich",
+      "en": "We need mountain rescue",
+      "level": 2,
+      "gender": null,
+      "emoji": "⛰️",
+      "note": "Mountain rescue (GOPR, or TOPR in the Tatras): 601 100 300, or 985 from a Polish network. 112 works too."
+    },
+    {
+      "id": "2-73",
+      "category": "Core Communication",
+      "pl": "Czy mówi Pan / Pani po angielsku?",
+      "en": "Do you speak English?",
+      "level": 2,
+      "gender": "both",
+      "variants": {
+        "m": "Czy mówi Pan po angielsku?",
+        "f": "Czy mówi Pani po angielsku?"
+      },
+      "genderOf": "listener",
+      "emoji": "🇬🇧",
+      "note": "Pan to a man, Pani to a woman. To a friend or a child: 'Czy mówisz po angielsku?'."
+    },
+    {
+      "id": "2-74",
+      "category": "Basic Needs",
+      "pl": "Gdzie jest toaleta?",
+      "en": "Where is the toilet?",
+      "level": 2,
+      "gender": null,
+      "emoji": "🚻",
+      "note": "On the door, a circle means women and a triangle means men."
     }
   ]
 }

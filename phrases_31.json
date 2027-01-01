@@ -252,11 +252,11 @@
             "id": "31-24",
             "category": "University Life",
             "pl": "Akademik",
-            "en": "Dormitory / Student housing",
+            "en": "Halls of residence",
             "level": 31,
             "gender": null,
             "emoji": "🛏️",
-            "note": "Masculine noun. 'Mieszkam w akademiku' = I live in a dorm."
+            "note": "Masculine noun. 'Mieszkam w akademiku' = I live in halls."
         },
         {
             "id": "31-25",
@@ -332,7 +332,7 @@
             "id": "31-32",
             "category": "Degrees & Graduation",
             "pl": "Obrona",
-            "en": "Thesis defense",
+            "en": "Thesis defence",
             "level": 31,
             "gender": null,
             "emoji": "🗣️",
@@ -387,7 +387,7 @@
             "id": "31-37",
             "category": "Exams & Grades",
             "pl": "Kolokwium",
-            "en": "Midterm / Test",
+            "en": "Mid-term test",
             "level": 31,
             "gender": null,
             "emoji": "📄",

@@ -141,7 +141,7 @@
       "level": 13,
       "gender": null,
       "emoji": "🧥",
-      "note": "Culturally mandatory in Polish museums and theaters. You must leave your coat here."
+      "note": "Culturally mandatory in Polish museums and theatres. You must leave your coat here."
     },
     {
       "id": "13-15",
@@ -341,7 +341,7 @@
       "level": 13,
       "gender": null,
       "emoji": "💬",
-      "note": "In Poland, non-animated adult films in theaters are usually shown with subtitles."
+      "note": "In Poland, non-animated adult films in cinemas are usually shown with subtitles."
     },
     {
       "id": "13-35",
@@ -627,7 +627,7 @@
       "id": "13-63",
       "category": "Reading & Hobbies",
       "pl": "Księgarnia",
-      "en": "Bookstore",
+      "en": "Bookshop",
       "level": 13,
       "gender": null,
       "emoji": "🏬",

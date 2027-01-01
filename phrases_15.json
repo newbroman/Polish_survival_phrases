@@ -87,7 +87,7 @@
       "id": "15-09",
       "category": "People",
       "pl": "Kolega z pracy",
-      "en": "Coworker (Male)",
+      "en": "Colleague (man)",
       "level": 15,
       "gender": null,
       "emoji": "👨‍💻",
@@ -97,7 +97,7 @@
       "id": "15-10",
       "category": "People",
       "pl": "Koleżanka z pracy",
-      "en": "Coworker (Female)",
+      "en": "Colleague (woman)",
       "level": 15,
       "gender": null,
       "emoji": "👩‍💻",
@@ -446,7 +446,7 @@
       "level": 15,
       "gender": null,
       "emoji": "🛠️",
-      "note": "Casual phrasing ('możesz') suitable for a direct coworker."
+      "note": "Casual phrasing ('możesz') suitable for a direct colleague."
     },
     {
       "id": "15-45",

@@ -36,12 +36,12 @@
     {
       "id": "3-04",
       "category": "Directions",
-      "pl": "Zawróć",
-      "en": "Turn around",
+      "pl": "Proszę zawrócić",
+      "en": "Please turn around",
       "level": 3,
       "gender": null,
       "emoji": "↩️",
-      "note": "Imperative command. Useful if your taxi driver missed a turn!"
+      "note": "Useful if your taxi driver has missed a turn. To a friend: 'Zawróć'."
     },
     {
       "id": "3-05",
@@ -595,7 +595,7 @@
       "level": 3,
       "gender": null,
       "emoji": "🚙",
-      "note": "Useful if your Uber driver stops across the street or down the block."
+      "note": "Useful if your Uber driver stops across the street or further down the street."
     },
     {
       "id": "3-60",
@@ -711,6 +711,26 @@
       "gender": null,
       "emoji": "⏳",
       "note": "The phrase you never want to see on the monitor!"
+    },
+    {
+      "id": "3-71",
+      "category": "Tickets & Riding",
+      "pl": "Poproszę bilet w jedną stronę",
+      "en": "A single (one-way) ticket, please",
+      "level": 3,
+      "gender": null,
+      "emoji": "🎫",
+      "note": "Literally 'a ticket in one direction'. Add 'do' and the town: 'do Krakowa'."
+    },
+    {
+      "id": "3-72",
+      "category": "Tickets & Riding",
+      "pl": "Poproszę bilet powrotny",
+      "en": "A return ticket, please",
+      "level": 3,
+      "gender": null,
+      "emoji": "🎟️",
+      "note": "Add 'do' and the town: 'do Krakowa'."
     }
   ]
 }

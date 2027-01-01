@@ -271,7 +271,7 @@
       "level": 12,
       "gender": null,
       "emoji": "👗",
-      "note": "Used for large standalone clothes closets."
+      "note": "Used for large standalone wardrobes for clothes."
     },
     {
       "id": "12-28",
@@ -471,7 +471,7 @@
       "level": 12,
       "gender": null,
       "emoji": "🗑️",
-      "note": "'Śmieci' is a plural noun for garbage."
+      "note": "'Śmieci' is a plural noun for rubbish."
     },
     {
       "id": "12-48",
@@ -707,7 +707,7 @@
       "id": "12-71",
       "category": "Home Life",
       "pl": "Współlokator",
-      "en": "Roommate / Flatmate",
+      "en": "Flatmate",
       "level": 12,
       "gender": null,
       "emoji": "🤝",

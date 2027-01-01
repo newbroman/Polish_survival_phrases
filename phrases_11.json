@@ -86,17 +86,17 @@
     {
       "id": "11-09",
       "category": "Greetings",
-      "pl": "Jak się Pan / Pani miewa?",
+      "pl": "Co u Pana / Pani słychać?",
       "en": "How are you? (formal)",
       "level": 11,
       "gender": "both",
       "genderOf": "listener",
       "variants": {
-        "m": "Jak się Pan miewa?",
-        "f": "Jak się Pani miewa?"
+        "m": "Co u Pana słychać?",
+        "f": "Co u Pani słychać?"
       },
       "emoji": "🎩",
-      "note": "Formal; the Pan/Pani you choose matches the listener's gender, not yours."
+      "note": "Literally 'What is to be heard with you?'. Pana for a man, Pani for a woman, depending on who you are talking to."
     },
     {
       "id": "11-10",

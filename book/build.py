@@ -18,7 +18,9 @@ import unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SRC = os.path.join(HERE, "src")
-VERSION = "51.0-preview.1"
+# Where the old alphabet list spells a sound differently from "Say it like"
+LETTER_SOUNDS = {"Ą": "on", "Y": "ih", "CH": "h", "DŹ": "j"}
+VERSION = "51.0-preview.2"
 
 ALL = "*"  # every category of a level, in file order, each as its own section
 
@@ -215,7 +217,7 @@ def build_data():
     if missing:
         raise SystemExit(f"Categories in no situation: {sorted(missing)}")
 
-    letters = [[p["pl"], p["en"], p.get("word", "")] for p in levels["0"]]
+    letters = [[p["pl"], LETTER_SOUNDS.get(p["pl"], p["en"]).rstrip("!"), p.get("word", "")] for p in levels["0"]]
     where = {"2": "emergency", "3": "transport", "4": "time", "5": "food", "5.1": "shopping", "6": "hotel",
              "7": "shopping", "8": "driving", "9": "health", "10": "phone", "10.1": "outdoors", "11": "people",
              "12": "home", "12.1": "home", "13": "culture", "14": "music", "15": "work", "16": "family",

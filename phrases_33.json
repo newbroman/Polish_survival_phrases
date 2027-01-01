@@ -197,11 +197,11 @@
             "id": "33-20",
             "category": "Challenging",
             "pl": "To są bzdury",
-            "en": "That is nonsense / bullshit",
+            "en": "That is nonsense / rubbish",
             "level": 33,
             "gender": null,
             "emoji": "🗑️",
-            "note": "A somewhat aggressive, slangy dismissal."
+            "note": "A rather blunt dismissal."
         },
         {
             "id": "33-21",
@@ -435,12 +435,12 @@
         {
             "id": "33-43",
             "category": "Bargaining",
-            "pl": "Spotkajmy się pośrodku",
-            "en": "Let's meet in the middle",
+            "pl": "Spotkajmy się w połowie drogi",
+            "en": "Let's meet halfway",
             "level": 33,
             "gender": null,
             "emoji": "⚖️",
-            "note": "A direct translation of the English bargaining idiom."
+            "note": "Literally 'Let's meet half way along the road'. Used for splitting the difference on a price."
         },
         {
             "id": "33-44",

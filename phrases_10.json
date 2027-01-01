@@ -67,11 +67,11 @@
       "id": "10-07",
       "category": "WiFi & Network",
       "pl": "Tryb samolotowy",
-      "en": "Airplane mode",
+      "en": "Aeroplane mode",
       "level": 10,
       "gender": null,
       "emoji": "✈️",
-      "note": "From 'samolot' (airplane)."
+      "note": "From 'samolot' (aeroplane)."
     },
     {
       "id": "10-08",
@@ -97,7 +97,7 @@
       "id": "10-10",
       "category": "WiFi & Network",
       "pl": "Światłowód",
-      "en": "Fiber optic internet",
+      "en": "Fibre optic internet",
       "level": 10,
       "gender": null,
       "emoji": "⚡",

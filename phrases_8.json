@@ -265,7 +265,7 @@
       "level": 8,
       "gender": null,
       "emoji": "🎫",
-      "note": "Place this behind your windshield so the wardens can see it."
+      "note": "Place this behind your windscreen so the wardens can see it."
     },
     {
       "id": "8-27",
@@ -325,7 +325,7 @@
       "level": 8,
       "gender": null,
       "emoji": "💶",
-      "note": "Cars pay on the privately run parts of the A1, A2 and A4. State motorways are free for cars."
+      "note": "Cars pay on the privately run parts of the A1 and A2, and on the A4 between Katowice and Kraków until 15 March 2027. State motorways are free for cars."
     },
     {
       "id": "8-33",
@@ -455,7 +455,7 @@
       "level": 8,
       "gender": null,
       "emoji": "⚫",
-      "note": "Often labeled 'ON' (Olej napędowy) at Polish pumps."
+      "note": "Often labelled 'ON' (Olej napędowy) at Polish pumps."
     },
     {
       "id": "8-46",
@@ -475,7 +475,7 @@
       "level": 8,
       "gender": null,
       "emoji": "💯",
-      "note": "Say this to the attendant if they offer to pump your gas."
+      "note": "Say this to the attendant if they offer to fill your tank."
     },
     {
       "id": "8-48",
@@ -635,11 +635,11 @@
       "id": "8-63",
       "category": "Car Problems",
       "pl": "Kable rozruchowe",
-      "en": "Jumper cables",
+      "en": "Jump leads",
       "level": 8,
       "gender": null,
       "emoji": "⚡",
-      "note": "If your battery is dead, ask another driver: 'Czy ma Pan kable rozruchowe?'."
+      "note": "If your battery is dead, ask another driver: 'Czy ma Pan kable rozruchowe?' (to a man) or 'Czy ma Pani kable rozruchowe?' (to a woman)."
     },
     {
       "id": "8-64",
@@ -735,7 +735,7 @@
       "id": "8-73",
       "category": "Navigation",
       "pl": "Ile kilometrów do...?",
-      "en": "How many kilometers to...?",
+      "en": "How many kilometres to...?",
       "level": 8,
       "gender": null,
       "emoji": "📏",

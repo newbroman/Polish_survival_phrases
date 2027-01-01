@@ -51,7 +51,7 @@
       "level": 6,
       "gender": null,
       "emoji": "🛏️🛏️",
-      "note": "'Osobne' means separate. Crucial if you are traveling with a friend!"
+      "note": "'Osobne' means separate. Crucial if you are travelling with a friend!"
     },
     {
       "id": "6-06",
@@ -554,12 +554,12 @@
     {
       "id": "6-55",
       "category": "Issues & Complaints",
-      "pl": "Sąsiedzi są głośno",
-      "en": "The neighbours are loud",
+      "pl": "Sąsiedzi są za głośni",
+      "en": "The neighbours are too loud",
       "level": 6,
       "gender": null,
       "emoji": "🗣️",
-      "note": "'Sąsiedzi' is the plural for neighbours."
+      "note": "'Sąsiedzi' is the plural for neighbours; 'głośni' matches it."
     },
     {
       "id": "6-56",
@@ -663,7 +663,7 @@
       "level": 6,
       "gender": null,
       "emoji": "📄",
-      "note": "Vital for business travelers in Poland! You must ask for a 'faktura' before they print the standard receipt."
+      "note": "Vital for business travellers in Poland! You must ask for a 'faktura' before they print the standard receipt."
     },
     {
       "id": "6-66",

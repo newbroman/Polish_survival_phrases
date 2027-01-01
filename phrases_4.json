@@ -577,7 +577,7 @@
       "id": "4-58",
       "category": "Dates",
       "pl": "W weekend",
-      "en": "On the weekend",
+      "en": "At the weekend",
       "level": 4,
       "gender": null,
       "emoji": "🏖️",
@@ -752,6 +752,106 @@
       "gender": null,
       "emoji": "♾️",
       "note": "'Wiele' means many. Used with countable nouns."
+    },
+    {
+      "id": "4-76",
+      "category": "Days & Weeks",
+      "pl": "Wtorek",
+      "en": "Tuesday",
+      "level": 4,
+      "gender": null,
+      "emoji": "📅",
+      "note": "On Tuesday: 'we wtorek'."
+    },
+    {
+      "id": "4-77",
+      "category": "Days & Weeks",
+      "pl": "Sobota",
+      "en": "Saturday",
+      "level": 4,
+      "gender": null,
+      "emoji": "📅",
+      "note": "On Saturday: 'w sobotę'."
+    },
+    {
+      "id": "4-78",
+      "category": "Months & Years",
+      "pl": "Luty",
+      "en": "February",
+      "level": 4,
+      "gender": null,
+      "emoji": "🗓️",
+      "note": "In February: 'w lutym'."
+    },
+    {
+      "id": "4-79",
+      "category": "Months & Years",
+      "pl": "Marzec",
+      "en": "March",
+      "level": 4,
+      "gender": null,
+      "emoji": "🗓️",
+      "note": "In March: 'w marcu'."
+    },
+    {
+      "id": "4-80",
+      "category": "Months & Years",
+      "pl": "Kwiecień",
+      "en": "April",
+      "level": 4,
+      "gender": null,
+      "emoji": "🗓️",
+      "note": "In April: 'w kwietniu'."
+    },
+    {
+      "id": "4-81",
+      "category": "Months & Years",
+      "pl": "Czerwiec",
+      "en": "June",
+      "level": 4,
+      "gender": null,
+      "emoji": "🗓️",
+      "note": "In June: 'w czerwcu'."
+    },
+    {
+      "id": "4-82",
+      "category": "Months & Years",
+      "pl": "Lipiec",
+      "en": "July",
+      "level": 4,
+      "gender": null,
+      "emoji": "🗓️",
+      "note": "In July: 'w lipcu'."
+    },
+    {
+      "id": "4-83",
+      "category": "Months & Years",
+      "pl": "Wrzesień",
+      "en": "September",
+      "level": 4,
+      "gender": null,
+      "emoji": "🗓️",
+      "note": "In September: 'we wrześniu'."
+    },
+    {
+      "id": "4-84",
+      "category": "Months & Years",
+      "pl": "Październik",
+      "en": "October",
+      "level": 4,
+      "gender": null,
+      "emoji": "🗓️",
+      "note": "In October: 'w październiku'."
+    },
+    {
+      "id": "4-85",
+      "category": "Months & Years",
+      "pl": "Listopad",
+      "en": "November",
+      "level": 4,
+      "gender": null,
+      "emoji": "🗓️",
+      "note": "In November: 'w listopadzie'."
     }
   ]
 }

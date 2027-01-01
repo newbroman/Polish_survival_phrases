@@ -44,6 +44,8 @@ function forms(p) {
   return [[p.v[0], both[0]], [p.v[1], both[1]]];
 }
 const mine = v => Array.isArray(v) ? v[st.me === "f" ? 1 : 0] : v;
+// What counts as saying it: any form, and either of two alternatives such as "Mama / Matka".
+const targets = p => forms(p).flatMap(f => p.v ? [f[0]] : f[0].split(" / "));
 const spoken = p => forms(p).map(f => speakable(f[0])).join(". ");
 
 /* "Say it like": an English-style spelling worked out from Polish spelling
@@ -54,7 +56,12 @@ const SOUND = [["szcz", "sh+ch"], ["dzi", "j~"], ["dź", "j"], ["dż", "j"], ["d
 const VOWEL = { a: "ah", e: "eh", i: "ee", o: "oh", "ó": "oo", u: "oo", y: "ih", "ą": "on", "ę": "en" };
 const DULL = { b: "p", d: "t", g: "k", v: "f", z: "s", zh: "sh", j: "ch", dz: "ts" };
 const VOICELESS = new Set(["p", "t", "k", "f", "s", "sh", "ch", "ts", "h", "ks"]);
-const ODD = { wifi: "WEE-fee", "wi-fi": "WEE-fee", taxi: "TAHK-see", sms: "es-em-ES", tak: "tahk", sim: "seem" };
+const ODD = { wifi: "WEE-fee", "wi-fi": "WEE-fee", taxi: "TAHK-see", tak: "tahk", sim: "seem", "jabłko": "YAHP-koh", rock: "rohk", jazz: "jehs", reggae: "REH-geh",
+  playlista: "pleh-ee-LEES-tah", popcorn: "POHP-korn", weekend: "WEE-kent", router: "ROO-tehr", powerbank: "POW-ehr-bahnk", "e-mail": "EE-meh-eel", email: "EE-meh-eel",
+  snowboard: "SNOH-bort", lunch: "lahnch", roaming: "ROH-meeng", hotspot: "HOHT-spoht", podcast: "POHT-kahst", diesel: "DEE-zehl", disco: "DEES-koh", single: "SEEN-gehl" };
+// Initials said letter by letter; others, such as PESEL and ZUS, are said as words.
+const INITIALS = /^(USB|QR|[BCDFGHJKLŁMNPRSTVWXZ]{2,5})$/;
+const NAMES = { A: "ah", B: "beh", C: "tseh", D: "deh", E: "eh", F: "ehf", G: "gyeh", H: "hah", I: "ee", J: "yoht", K: "kah", L: "ehl", "Ł": "ehw", M: "ehm", N: "ehn", O: "oh", P: "peh", Q: "koo", R: "ehr", S: "ehs", T: "teh", U: "oo", V: "fow", W: "voo", X: "eeks", Y: "EEG-rehk", Z: "zeht" };
 function respellWord(w) {
   w = w.toLowerCase();
   if (ODD[w]) return ODD[w];
@@ -87,6 +94,7 @@ function respellWord(w) {
     const n = s[i + 1];
     if (s[i].c && DULL[s[i].c] && (!n || (n.c && VOICELESS.has(n.c)))) s[i].c = DULL[s[i].c];
   }
+  s.forEach((x, i) => { if (x.c === "h" && /^(s|z|t|c|k|p)$/.test(s[i - 1]?.c)) x.c = "kh"; }); // so that s + h isn't read as "sh"
   const at = s.flatMap((x, i) => x.v ? [i] : []);
   if (!at.length) return s.map(x => x.c).join("");
   const cuts = [0];
@@ -109,7 +117,7 @@ function respell(text) {
   const out = [];
   let lead = "";
   for (const raw of speakable(text).match(/[\p{L}-]+/gu) || []) {
-    if (raw.length > 1 && raw === raw.toUpperCase() && !/[AEIOUYĄĘÓ]/.test(raw)) { out.push(raw); continue; }
+    if (INITIALS.test(raw)) { out.push([...raw].map((l, i) => i === raw.length - 1 ? NAMES[l].toUpperCase() : NAMES[l]).join("-")); continue; }
     const bits = raw.toLowerCase() in ODD ? [respellWord(raw)] : raw.split("-").filter(Boolean).map(respellWord);
     if (bits.includes(null)) return "";
     const r = bits.join(" ");
@@ -125,7 +133,8 @@ const SAME = ["toilet restroom bathroom loo wc lavatory washroom", "bill check c
   "metro subway underground", "petrol gas fuel gasoline", "lift elevator", "phone mobile cell cellphone", "rubbish trash garbage bin", "chips fries", "pavement sidewalk", "tyre tire", "boot trunk", "windscreen windshield", "licence license permit", "diversion detour", "autumn fall", "mum mom mother", "biscuit cookie", "wardrobe closet", "hire rent rental", "plaster bandaid", "neighbour neighbor", "humour humor", "honour honor", "letterbox mailbox", "fridge refrigerator", "crossing crosswalk", "screenwash washer", "mark grade", "break recess", "shop store", "luggage baggage suitcase bag",
   "sick ill unwell", "cash atm cashpoint", "hello hi", "goodbye bye", "thank thanks", "sorry apologise apologize", "flat apartment", "film movie cinema", "holiday vacation",
   "colour color", "allergic allergy allergies", "hurts hurt pain ache aches", "stolen robbed thief theft stole", "wifi internet", "car vehicle", "motorway highway", "theatre theater",
-  "ambulance paramedic", "supper dinner", "starter appetizer", "queue line", "speak talk", "expensive pricey", "breakdown broke broken", "nappy diaper"].map(x => x.split(" "));
+  "ambulance paramedic", "supper dinner", "starter appetizer", "queue line", "speak talk", "expensive pricey", "breakdown broke broken", "nappy diaper", "bus coach", "takeaway takeout", "crisps chips", "trainers sneakers", "courgette zucchini", "aubergine eggplant", "tap faucet", "timetable schedule", "return roundtrip", "single oneway",
+  "doctor gp physician", "taxi cab uber", "centre center downtown", "zloty zlotys złoty pln", "parcel package", "peanut peanuts nut nuts", "dairy milk lactose", "roommate flatmate", "colleague coworker", "sweets candy", "football soccer", "trousers pants", "aeroplane airplane plane", "moustache mustache", "diarrhoea diarrhea", "dorm dormitory halls"].map(x => x.split(" "));
 const LIGHT = new Set("a an the i me my you your we is are am was be it this that to of in on at for with and or do does did can could would will please where what how when who have has got need want there some any im id s t re".split(" "));
 const INDEX = [];
 function indexAll() {
@@ -167,7 +176,7 @@ function find(text) {
   const alike = must.map(q => (SAME.find(g => g.includes(q)) || []).filter(x => x !== q));
   const whole = qs.join(" ");
   const rare = {}; // when only some words match, the unusual ones count for more
-  const run = (loose, part) => {
+  const run = (loose, part, sec) => {
     if (part) must.forEach(q => { rare[q] = 1 / (1 + Math.log2(1 + INDEX.filter(it => it.en.some(l => l.includes(q)) || it.pl.includes(q)).length)); });
     const out = [];
     for (const it of INDEX) {
@@ -176,7 +185,7 @@ function find(text) {
         let sum = 0;
         for (let k = 0; k < must.length; k++) {
           const q = must[k];
-          const s = Math.max(hitScore(q, list, loose), ...alike[k].map(a => hitScore(a, list, false) * 0.8));
+          const s = Math.max(sec && it.sec.includes(q) ? 4 : 0, hitScore(q, list, loose), ...alike[k].map(a => hitScore(a, list, false) * 0.8));
           if (!s && !part) { sum = 0; break; }
           sum += part ? s * rare[q] * 4 : s;
         }
@@ -190,9 +199,9 @@ function find(text) {
     }
     return out.sort((a, b) => b[0] - a[0]).map(x => x[1]);
   };
-  for (const how of [[false], [true], [false, true]]) { // exact, then misspelt, then any one of the words
+  for (const how of [[false], [false, false, true], [true], [false, true]]) { // exact, then by section name, then misspelt, then any one of the words
     const r = run(...how);
-    if (r.length) { r.close = !!how[1]; return r; }
+    if (r.length) { r.close = how[0] || !!how[1]; return r; }
   }
   return [];
 }
@@ -306,7 +315,7 @@ function mark(target, heard) {
   const ok = want.map(w => {
     let k = left.indexOf(w);
     if (k < 0) k = left.findIndex(g => near(w, g, w.length > 7 ? 2 : w.length > 3 ? 1 : 0));
-    if (k < 0 && figures && (w.length < 3 || NUMBERISH.test(w))) return true;
+    if (k < 0 && figures && (/^(za|po|w|o|na|i)$/.test(w) || NUMBERISH.test(w))) return true;
     if (k >= 0) left.splice(k, 1);
     return k >= 0;
   });
@@ -474,7 +483,8 @@ const SCREENS = {
     return [s.t, head(s.t, false) +
       (id === "emergency" ? `<a class="board red sos-call" href="tel:112">${ico("phone")}Call 112</a>
         <p class="lead">Free from any phone, for police, fire and ambulance. Ask for English.</p>` : "") +
-      (id === "sounds" ? `<section><h2>Letters</h2><p class="lead">Tap a letter to hear it in a word.</p><div class="letters">${DB.letters.map(([l, e, w]) => `<button data-do="word" data-w="${esc(w)}"><b lang="pl">${esc(l)}</b><span><span lang="pl">${esc(w)}</span></span></button>`).join("")}</div></section>` : "") +
+      (id === "sounds" ? `<section><h2>Letters</h2><p class="lead">Tap a letter to hear it in a word.</p><div class="letters">${DB.letters.map(([l, e, w]) => `<button data-do="word" data-w="${esc(w)}"><b lang="pl">${esc(l)}</b><span><span lang="pl">${esc(w)}</span><small>like “${esc(e)}”</small></span></button>`).join("")}</div></section>` : "") +
+      (id === "debate" ? `<p class="lead">These use the informal “you”, for friends and colleagues you know well.</p>` : "") +
       (split ? `<div class="seg" role="group" aria-label="Show">${["phrases", "words"].map(k => `<button data-do="kind" data-k="${k}" data-s="${id}" aria-pressed="${kind === k}">${k === "words" ? "Single words" : "Phrases"}</button>`).join("")}</div>` : "") +
       `<div class="acts" style="margin-top:8px"><button class="plain" data-do="playall" data-t="${esc(s.t)}">${ico("play")}Play all, hands-free</button></div>` +
       secs.map(([n, ids]) => `<section class="section"><h2>${esc(n)}</h2><ul class="rows">${ids.map(x => row(x, id === "signs" || id === "sounds")).join("")}</ul></section>`).join("") +
@@ -493,14 +503,14 @@ const SCREENS = {
         ${f.map(x => `<div class="form">${x[1] ? `<span class="who">${x[1]}</span>` : ""}<p class="pl" lang="pl">${esc(x[0])}</p></div>`).join("")}
         <p class="en">${esc(p.e)}</p>
       </div>
-      <div class="tools">
-        <button data-do="listen" data-id="${esc(id)}">${ico("volume-2")}<span>Listen</span></button>
-        <button data-do="say" data-id="${esc(id)}">${ico("mic")}<span>Say it</span></button>
+      <div class="tools"><div>
+        <button data-do="listen" data-id="${esc(id)}" aria-describedby="slower">${ico("volume-2")}<span>Listen</span></button>
+        <button data-do="say" data-id="${esc(id)}">${ico("mic")}<span>Say it</span></button></div><div>
         <button data-do="show" data-id="${esc(id)}">${ico("maximize")}<span>Show</span></button>
-        <button data-do="save" data-id="${esc(id)}" aria-pressed="${st.saved.includes(id)}" class="${st.saved.includes(id) ? "on" : ""}">${ico("bookmark")}<span>${st.saved.includes(id) ? "Saved" : "Save"}</span></button>
+        <button data-do="save" data-id="${esc(id)}" aria-pressed="${st.saved.includes(id)}" class="${st.saved.includes(id) ? "on" : ""}">${ico("bookmark")}<span>${st.saved.includes(id) ? "Saved" : "Save"}</span></button></div>
       </div>
       <div class="result" id="result" role="status" hidden></div>
-      <p class="hint" style="margin-top:10px">Tap Listen twice for slower, three times for slowest.</p>
+      <p class="hint" id="slower" style="margin-top:10px">Tap Listen twice for slower, three times for slowest.</p>
       ${say.length ? `<p class="saylike">Say it like: ${say.join(" <br>or ")}</p>` : ""}
       ${p.n ? `<p class="note">${esc(p.n)}</p>` : ""}
       ${p.g === "speaker" ? `<fieldset class="seg" style="margin-top:20px"><legend>Which form is yours?</legend>${formButtons()}</fieldset>` : ""}
@@ -520,7 +530,7 @@ const SCREENS = {
     while (talk.i < d.l.length && !d.l[talk.i][0]) talk.i++;
     const line = ([me, pl, en]) => `<div class="line ${me ? "me" : ""}"><b lang="pl">${esc(mine(pl))}</b>${esc(en)}</div>`;
     const now = d.l[talk.i];
-    return [d.t, head(d.t) + `<p class="lead">${esc(d.w)}</p><div class="talk">${d.l.slice(0, talk.i).map(line).join("")}</div>` +
+    return [d.t, head(d.t) + `<p class="lead">${esc(d.w)}</p>${now && d.l.some(x => Array.isArray(x[1])) ? `<fieldset class="seg" style="margin-bottom:20px"><legend>You are</legend>${[["m", "A man"], ["f", "A woman"]].map(([x, t]) => `<button data-do="me" data-k="${x}" aria-pressed="${(st.me || "m") === x}">${t}</button>`).join("")}</fieldset>` : ""}<div class="talk">${d.l.slice(0, talk.i).map(line).join("")}</div>` +
       (now ? `<div class="turn"><h2>Your turn</h2><p class="q">Say “${esc(now[2])}”</p>
         ${talk.open ? `<p class="saylike"><b lang="pl">${esc(mine(now[1]))}</b><br>${respell(mine(now[1]))}</p>` : ""}
         <div class="acts">${talk.open ? `<button class="plain" data-do="tlisten">${ico("volume-2")}Listen</button>` : `<button class="plain" data-do="topen">${ico("eye")}Show the Polish</button>`}
@@ -558,11 +568,11 @@ const SCREENS = {
       return ["Practise", top + bar + `<h2>What does it mean?</h2>
         <div class="acts"><button class="main" data-do="listen" data-id="${esc(id)}">${ico("volume-2")}<span>Listen</span></button></div>
         ${done || silent || quiz.peek ? `<p class="saylike"><b lang="pl">${esc(text)}</b></p>` : `<div class="acts"><button class="plain" data-do="qpeek">${ico("eye")}Show the Polish</button></div>`}
-        <div class="opts">${quiz.opts.map(o => `<button data-do="qpick" data-id="${esc(o)}" ${done ? "disabled" : ""} class="${done && o === id ? "right" : done && o === quiz.pick ? "wrong" : ""}">${esc(phrase(o).e)}</button>`).join("")}</div>
+        <div class="opts">${quiz.opts.map(o => `<button data-do="qpick" data-id="${esc(o)}" ${done ? "disabled" : ""} class="${done && o === id ? "right" : done && o === quiz.pick ? "wrong" : ""}">${esc(phrase(o).e)}${done && o === id ? "<small>Correct</small>" : done && o === quiz.pick ? "<small>Your answer</small>" : ""}</button>`).join("")}</div>
         ${done ? `<div class="acts"><button class="main" data-do="qnext">${quiz.i + 1 === n ? "See your score" : "Next"}</button></div>` : ""}`];
     }
     return ["Practise", top + bar + `<h2>Say this in Polish</h2><p class="saylike" style="font-size:1.625rem;margin-top:6px"><b>${esc(p.e)}</b></p>
-      ${quiz.open ? `<p class="saylike"><b lang="pl">${esc(text)}</b><br>${respell(forms(p)[0][0])}</p>
+      ${quiz.open ? `<p class="saylike"><b lang="pl">${esc(text)}</b><br>${forms(p).map(f => respell(f[0])).filter(Boolean).join(" <br>or ")}</p>
         <div class="acts"><button class="plain" data-do="listen" data-id="${esc(id)}">${ico("volume-2")}<span>Listen</span></button></div>
         <div class="acts"><button class="main" data-do="qgot" data-ok="1">I knew it</button><button class="plain" data-do="qgot">Not yet</button></div>`
         : `<div class="acts"><button class="plain" data-do="say" data-id="${esc(id)}">${ico("mic")}<span>Say it</span></button><button class="main" data-do="qopen">Show the Polish</button></div>
@@ -585,7 +595,7 @@ const SCREENS = {
         <div class="acts"><button class="plain" data-do="word" data-w="Dzień dobry">${ico("volume-2")}Try the voice</button></div></section>
       <section class="section text"><h2>OpenAI (optional)</h2>
         <p>With your own OpenAI key, OpenAI translates sentences that aren't in the book and checks what you say. Without a key, or if OpenAI fails, Google does it.</p>
-        <p>OpenAI charges your account for each use, so set a spending limit there. The key is kept in this browser and sent only to OpenAI. Don't add it on a shared computer.</p>
+        <p>OpenAI charges your account for each use, so set a spending limit there. Testing the key makes one small charged request too. The key is kept in this browser and sent only to OpenAI. Don't add it on a shared computer.</p>
         ${k ? `<p><b>A key is saved, ending in ${esc(k.slice(-4))}.</b></p><div class="acts"><button class="plain" data-do="keytest">Test the key</button><button class="plain" data-do="keyoff">Remove the key</button></div>`
           : `<form id="keyform" class="field"><label for="key">Your OpenAI key</label><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…"><div class="acts"><button class="main">Save the key</button><a class="plain" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">Get a key</a></div></form>`}
         <p id="keysay" role="status"></p></section>
@@ -600,13 +610,13 @@ const SCREENS = {
         <li><b>Listen</b>: once for normal speed, twice for three-quarter speed, three times for half.</li>
         <li><b>Say it</b>: the phone listens and shows how much it understood. It tests whether you can be followed, not your accent.</li>
         <li><b>Show</b>: fills the screen with the Polish, to hold up to someone.</li>
-        <li><b>Say it like</b>: a rough English spelling. The part in capitals is the stressed one. A "zh" sounds like the s in "measure".</li></ul></section>
+        <li><b>Say it like</b>: a rough English spelling. The part in capitals is the stressed one. A "zh" sounds like the s in "measure", and "kh" like the ch in "loch". Polish has soft and hard pairs (ś and sz, ć and cz, ź and ż) that English spells alike: for the soft ones, smile and raise the tongue.</li></ul></section>
       <section class="section"><h2>Pan and Pani</h2><p>Strangers are spoken to as Pan (to a man) or Pani (to a woman). Some words also change with who is speaking. Choose your own form in Settings.</p></section>
       <section class="section"><h2>Without the internet</h2><p>Phrases, search and practice work offline once the page is open. Listening works offline if the Polish voice is on your phone. Say it and translation usually need the internet.</p></section>
       <section class="section"><h2>Privacy</h2>
         <p>There are no accounts, adverts or tracking. Saved phrases, progress, settings and your OpenAI key stay in this browser.</p>
-        <p>When you tap Say it, your browser sends the sound to its own speech service (in Chrome, Google's). If you added an OpenAI key, the sound goes to OpenAI instead. Nothing listens until you tap.</p>
-        <p>When you ask for a translation, that text goes to OpenAI if you added a key. Otherwise Chrome translates it on your device, or Google Translate opens with it.</p>
+        <p>When you tap Say it, your browser sends the sound to its own speech service (in Chrome, Google's). If you added an OpenAI key, the sound goes to OpenAI instead. If OpenAI answers with an error, your next tries go to the browser's service until you reopen the page. Nothing listens until you tap.</p>
+        <p>When you ask for a translation, that text goes to OpenAI if you added a key. Otherwise Chrome translates it on your device, or you get a link that opens Google Translate with your text in it.</p>
         <p>Some voices are made online by your browser, which then sends the phrase to its maker.</p></section>
       <section class="section"><h2>About</h2><p>The phrases are shared under the Creative Commons Attribution 4.0 licence. They haven't all been checked by a native speaker yet. Lettering: Overpass (Open Font License). Icons: Lucide (ISC).</p></section>
       <p class="section hint">Version ${esc(DB.version)}</p></div>`];
@@ -742,7 +752,7 @@ const ACT = {
   hear: b => listen(spoken(any(b.dataset.id))),
   listen: b => listen(spoken(any(b.dataset.id))),
   word: b => listen(b.dataset.w),
-  say: b => sayIt(forms(any(b.dataset.id)).map(f => f[0]), $("#result"), b),
+  say: b => sayIt(targets(any(b.dataset.id)), $("#result"), b),
   show: b => showBig(forms(any(b.dataset.id))),
   save(b) {
     const id = b.dataset.id, was = st.saved.includes(id);
@@ -780,7 +790,7 @@ const ACT = {
   qpick(b) { quiz.pick = b.dataset.id; const ok = quiz.pick === quiz.ids[quiz.i]; grade(quiz.ids[quiz.i], ok); redraw("[data-do=qnext]"); toast(ok ? "Right" : "Not this time"); },
   qopen() { ear?.drop?.(); quiz.open = true; redraw("[data-do=listen]"); },
   qgot(b) { grade(quiz.ids[quiz.i], !!b.dataset.ok); ACT.qnext(); },
-  qnext() { quiz.i++; ready(); redraw(); scrollTo(0, 0); view.focus({ preventScroll: true }); hearQuiz(); },
+  qnext() { toast(""); quiz.i++; ready(); redraw(); scrollTo(0, 0); view.focus({ preventScroll: true }); hearQuiz(); },
   keyoff() { setAiKey(""); redraw("#key"); },
   async keytest() {
     const o = $("#keysay"); o.textContent = "Testing…";
