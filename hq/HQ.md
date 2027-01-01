@@ -1,0 +1,32 @@
+# Polish Phrase Master: HQ
+
+The app's record: state, Martin's decisions, open items. This repository is public: nothing private here.
+Run by one app lead, a thread in Martin's app project.
+
+## State, 1 January 2027
+- **Live web page** (`index.html`, v50.2): the old app. Merging anything that changes it to `main` changes the live page.
+- **New phrase book, web version** (`book/`, 51.0-preview.3): branch `claude/phrase-book-web`, pull request 1, not merged. Three outside reviews worked through.
+- **Android app** (`android/`, 0.1.0): native Kotlin, branch `claude/android-app`, on top of the web branch. Not on Google Play.
+
+## Decisions (Martin)
+| Date | Decision |
+|---|---|
+| 1 Jan 2027 | This is the phrase book to take to Google Play. |
+| 1 Jan 2027 | OpenAI only, optional, with the user's own key; no DeepL. Google is the fallback and the default. |
+| 1 Jan 2027 | Web version first, so that it can be reviewed; then native Android. |
+| 1 Jan 2027 | Start the Android version, app ID `uk.newbroman.phrasemaster` (permanent from the first upload to Google Play). |
+
+## Defaults chosen by the lead, Martin to confirm
+- Menus in 14 languages; the phrases, their section names, the dialogues and notes are explained in English.
+- Without an OpenAI key (or when it fails), translation opens Google Translate with the text filled in. No translation library inside the app.
+- Supporter tiers £1.99, £4.99, £9.99, unlocking nothing (`supporter_small`, `supporter_medium`, `supporter_large`).
+- Icon: a green road-sign board with the letter ą. No state eagle.
+
+## Before Google Play
+- Martin: privacy wording (`android/store/privacy.html`, draft), Data safety answers, a yes for each release.
+- Signing key and test-build key as repository secrets; release pipeline (BASELINE item 8); store listing in the app's languages.
+- A try on a real phone: sound, microphone, a real OpenAI key, a screen reader.
+- No native speaker of Polish has read the phrases. The menu translations are Claude's, unchecked by native speakers.
+
+## Dates to watch
+- 16 March 2027: the A4 Katowice to Kraków becomes free for cars; change the note on phrase 8-32.
