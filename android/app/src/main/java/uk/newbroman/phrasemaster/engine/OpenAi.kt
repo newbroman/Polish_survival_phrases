@@ -30,8 +30,8 @@ object OpenAi {
         } catch (_: IOException) { throw AiException(AiFault.UNREACHABLE) } finally { c.disconnect() }
     }
 
-    suspend fun translate(text: String, toPolish: Boolean, me: Me, key: String): String =
-        Ai.translation(post("chat/completions", key, "application/json; charset=utf-8", Ai.translateBody(text, toPolish, me).toByteArray()))
+    suspend fun translate(text: String, toPolish: Boolean, me: Me, key: String, language: String = "English"): String =
+        Ai.translation(post("chat/completions", key, "application/json; charset=utf-8", Ai.translateBody(text, toPolish, me, language).toByteArray()))
 
     suspend fun transcribe(sound: File, key: String): String {
         val edge = "phrase" + System.nanoTime()

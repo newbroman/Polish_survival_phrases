@@ -53,7 +53,7 @@ fun App(model: AppModel, support: Support, supportVersion: Int) {
     }
     Surface(Modifier.fillMaxSize(), color = if (show) s.yellow else s.bg, contentColor = if (show) s.onYellow else s.ink) {
         val book = model.book ?: return@Surface
-        Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+        CompositionLocalProvider(LocalVoice provides model.tongue.voice) { Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             val kept = rememberSaveableStateHolder()
             val place = "${model.nav.size}|$route"
             val side = LocalConfiguration.current.screenWidthDp >= WIDE
@@ -95,7 +95,7 @@ fun App(model: AppModel, support: Support, supportVersion: Int) {
             val places = model.nav.mapIndexed { i, r -> "${i + 1}|$r" }
             var before by remember { mutableStateOf(places) }
             SideEffect { (before - places.toSet()).forEach { kept.removeState(it) }; before = places }
-        }
+        } }
     }
 }
 

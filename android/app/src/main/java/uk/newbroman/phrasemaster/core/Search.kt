@@ -13,7 +13,7 @@ class Search(book: Book) {
     private val index: List<Item> = ArrayList<Item>().also { out ->
         val seen = HashSet<String>()
         for (s in book.situations) for (sec in s.sections) {
-            val name = Words.words(sec.title + " " + s.title)
+            val name = Words.words(sec.title + " " + s.title + if (sec.english != sec.title) " " + sec.english else "")
             for (id in sec.ids) {
                 if (book.homeOf[id] != s.id || !seen.add(id)) continue
                 val p = book.phrases.getValue(id)
@@ -28,6 +28,7 @@ class Search(book: Book) {
             if (w == q) return 10
             if (q.length > 1 && w.startsWith(q)) best = maxOf(best, 7)
             else if (w.length > 3 && w.length > q.length - 3 && q.startsWith(w)) best = maxOf(best, 5)
+            else if (Words.unspaced(q) && w.contains(q)) best = maxOf(best, 6)
             else if (q.length > 3 && w.contains(q)) best = maxOf(best, 3)
             else if (loose && q.length > 3 && Words.near(q, w, if (q.length > 6) 2 else 1)) best = maxOf(best, 2)
         }
@@ -74,8 +75,8 @@ class Search(book: Book) {
     /** situations whose title (in the phone's language or English) holds every word typed */
     fun situations(text: String, titles: List<Pair<String, String>>): List<String> {
         val q = Words.words(text).filter { it !in LIGHT }
-        if (q.isEmpty() || q.any { it.length <= 2 }) return emptyList()
-        return titles.filter { (_, t) -> val w = Words.words(t); q.all { x -> w.any { it.startsWith(x) } } }.map { it.first }.distinct()
+        if (q.isEmpty() || q.any { it.length <= 2 && !Words.unspaced(it) }) return emptyList()
+        return titles.filter { (_, t) -> val w = Words.words(t); q.all { x -> w.any { it.startsWith(x) || Words.unspaced(x) && it.contains(x) } } }.map { it.first }.distinct()
     }
 
     companion object {
@@ -93,6 +94,7 @@ class Search(book: Book) {
         "expensive pricey", "breakdown broke broken", "nappy diaper", "junction intersection crossroads", "lawyer attorney solicitor", "tin can",
         "secondary high", "surgery office", "draught draft", "kindergarten preschool nursery", "bus coach", "takeaway takeout", "crisps chips",
         "trainers sneakers", "courgette zucchini", "aubergine eggplant", "tap faucet", "timetable schedule", "return roundtrip", "single oneway",
+        "aseo bano servicio servicios lavabo", "bagno toilette gabinetto", "banheiro toalete sanitario", "toilette klo wc",
         "doctor gp physician", "taxi cab uber", "centre center downtown", "zloty zlotys złoty pln", "parcel package", "peanut peanuts nut nuts",
         "dairy milk lactose", "roommate flatmate", "colleague coworker", "sweets candy", "football soccer", "trousers pants",
         "aeroplane airplane plane", "moustache mustache", "diarrhoea diarrhea", "dorm dormitory halls"

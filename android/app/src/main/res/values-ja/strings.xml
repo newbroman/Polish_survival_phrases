@@ -11,7 +11,7 @@
     <string name="close">閉じる</string>
     <string name="clear_search">検索を消去</string>
     <string name="home_title">ポーランド語フレーズ集</string>
-    <string name="search_hint">英語またはポーランド語</string>
+    <string name="search_hint">日本語またはポーランド語</string>
     <string name="call_112">112に電話</string>
     <string name="call_112_note">どの電話からも無料です。警察、消防、救急につながります。英語で話したいと伝えてください。</string>
     <string name="recent">最近見たもの</string>
@@ -23,7 +23,7 @@
     <string name="show_all">%1$d件すべて表示</string>
     <string name="translate_this">「%1$s」を翻訳</string>
     <string name="into_polish">ポーランド語へ</string>
-    <string name="into_english">英語へ</string>
+    <string name="into_english">日本語へ</string>
     <string name="translating">翻訳中…</string>
     <string name="translated_by">%1$sによる翻訳。人による確認はされていません。</string>
     <string name="open_google">Google 翻訳を開く</string>
@@ -128,9 +128,9 @@
     <string name="hear_it">聞いて意味を選ぶ</string>
     <string name="hear_it_note">10フレーズ、選択肢は4つずつ</string>
     <string name="recall">覚えて言う</string>
-    <string name="recall_note">英語を見て、ポーランド語で言い、確認します</string>
+    <string name="recall_note">意味を見て、ポーランド語で言い、確認します</string>
     <string name="hands_free">ハンズフリーで聞く</string>
-    <string name="hands_free_note">英語、あなたの番の間、ポーランド語を2回</string>
+    <string name="hands_free_note">意味、あなたの番の間、ポーランド語を2回</string>
     <string name="what_mean">どういう意味ですか？</string>
     <string name="say_in_polish">ポーランド語で言ってください</string>
     <string name="phrase_of">フレーズ %1$d / %2$d</string>
@@ -158,7 +158,7 @@
     <string name="light">ライト</string>
     <string name="dark">ダーク</string>
     <string name="menu_language">メニューの言語</string>
-    <string name="menu_language_note">メニューは電話の言語に従います。フレーズの説明は英語です。</string>
+    <string name="menu_language_note">メニューと説明は電話の言語に従います。</string>
     <string name="change_language">言語を変更</string>
     <string name="polish_voice">ポーランド語の音声</string>
     <string name="voice_found">この電話にはポーランド語の音声があります。</string>
@@ -187,7 +187,7 @@
     <string name="wipe_no">残す</string>
     <string name="wiped">すべて削除しました。</string>
     <string name="h_finding">フレーズを探す</string>
-    <string name="h_finding_text">英語かポーランド語で検索します。記号は省略できます。「dziekuje」で「dziękuję」が見つかります。最初の画面の標識を開いてもかまいません。</string>
+    <string name="h_finding_text">日本語、英語、ポーランド語で検索します。記号は省略できます。「dziekuje」で「dziękuję」が見つかります。最初の画面の標識を開いてもかまいません。</string>
     <string name="h_phrase">フレーズの画面</string>
     <string name="h_listen">聞く：1回で普通の速さ、2回で4分の3、3回で半分の速さになります。</string>
     <string name="h_say">話す：電話が聞き取り、どれだけわかったかを示します。発音のなまりではなく、通じるかどうかを調べます。</string>
@@ -214,4 +214,5 @@
     <string name="support_large">大</string>
     <string name="support_thanks">応援ありがとうございます。</string>
     <string name="version">バージョン %1$s (%2$d)</string>
+    <string name="book_lang">ja</string>
 </resources>

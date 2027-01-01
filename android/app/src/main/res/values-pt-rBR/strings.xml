@@ -11,7 +11,7 @@
     <string name="close">Fechar</string>
     <string name="clear_search">Limpar a busca</string>
     <string name="home_title">Guia de frases em polonês</string>
-    <string name="search_hint">Inglês ou polonês</string>
+    <string name="search_hint">Português ou polonês</string>
     <string name="call_112">Ligar para o 112</string>
     <string name="call_112_note">Grátis de qualquer telefone: polícia, bombeiros e ambulância. Peça para falar inglês.</string>
     <string name="recent">Vistas recentemente</string>
@@ -23,7 +23,7 @@
     <string name="show_all">Mostrar todas (%1$d)</string>
     <string name="translate_this">Traduzir “%1$s”</string>
     <string name="into_polish">Para o polonês</string>
-    <string name="into_english">Para o inglês</string>
+    <string name="into_english">Para o português</string>
     <string name="translating">Traduzindo…</string>
     <string name="translated_by">Traduzido por %1$s. Não conferido por uma pessoa.</string>
     <string name="open_google">Abrir o Google Tradutor</string>
@@ -128,9 +128,9 @@
     <string name="hear_it">Ouvir e escolher o sentido</string>
     <string name="hear_it_note">Dez frases, quatro opções cada</string>
     <string name="recall">Dizer de memória</string>
-    <string name="recall_note">Veja o inglês, diga em polonês e confira</string>
+    <string name="recall_note">Veja o significado, diga em polonês e confira</string>
     <string name="hands_free">Ouvir, mãos livres</string>
-    <string name="hands_free_note">Inglês, uma pausa para você e polonês duas vezes</string>
+    <string name="hands_free_note">O significado, uma pausa para você e polonês duas vezes</string>
     <string name="what_mean">O que significa?</string>
     <string name="say_in_polish">Diga isto em polonês</string>
     <string name="phrase_of">Frase %1$d de %2$d</string>
@@ -158,7 +158,7 @@
     <string name="light">Claro</string>
     <string name="dark">Escuro</string>
     <string name="menu_language">Idioma dos menus</string>
-    <string name="menu_language_note">Os menus seguem o idioma do telefone. As frases são explicadas em inglês.</string>
+    <string name="menu_language_note">Os menus e as explicações seguem o idioma do telefone.</string>
     <string name="change_language">Mudar o idioma</string>
     <string name="polish_voice">Voz polonesa</string>
     <string name="voice_found">Este telefone tem uma voz polonesa.</string>
@@ -187,7 +187,7 @@
     <string name="wipe_no">Manter</string>
     <string name="wiped">Tudo foi removido.</string>
     <string name="h_finding">Encontrar uma frase</string>
-    <string name="h_finding_text">Busque em inglês ou polonês. Pode deixar os acentos de fora: “dziekuje” encontra “dziękuję”. Ou abra uma placa na primeira tela.</string>
+    <string name="h_finding_text">Busque em português, inglês ou polonês. Pode deixar os acentos de fora: “dziekuje” encontra “dziękuję”. Ou abra uma placa na primeira tela.</string>
     <string name="h_phrase">Em uma frase</string>
     <string name="h_listen">Ouvir: uma vez para a velocidade normal, duas para três quartos, três para a metade.</string>
     <string name="h_say">Falar: o telefone ouve e mostra quanto entendeu. Ele confere se dá para entender você, não o seu sotaque.</string>
@@ -214,4 +214,5 @@
     <string name="support_large">Grande</string>
     <string name="support_thanks">Obrigado pelo apoio.</string>
     <string name="version">Versão %1$s (%2$d)</string>
+    <string name="book_lang">pt-BR</string>
 </resources>

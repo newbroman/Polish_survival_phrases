@@ -33,7 +33,7 @@ data class Phrase(
     val single: Boolean get() = !pl.replace(" / ", "/").any { it.isWhitespace() }
 }
 
-data class Section(val title: String, val ids: List<String>)
+data class Section(val title: String, val ids: List<String>, /** for searching in English too */ val english: String = title)
 data class Situation(val id: String, val title: String, val colour: String, val icon: String, val group: String, val sections: List<Section>) {
     val ids: List<String> get() = sections.flatMap { it.ids }
 }
@@ -44,7 +44,10 @@ data class Line(val mine: Boolean, val man: String, val woman: String, val en: S
 }
 data class Dialogue(val id: String, val title: String, val setting: String, val situation: String, val lines: List<Line>)
 
-/** The phrase book: assets/book.json, written by book/build.py from the same files as the web app. */
+/**
+ * The phrase book: assets/book.json, written by book/build.py from the same files as the web app. Its explanations are
+ * in English; assets/book-<lang>.json (tools/booktext.py) puts them in the language of the menus.
+ */
 class Book(val phrases: Map<String, Phrase>, val situations: List<Situation>, val letters: List<Letter>, val dialogues: List<Dialogue>) {
     val situation = situations.associateBy { it.id }
     val dialogue = dialogues.associateBy { it.id }
@@ -52,28 +55,32 @@ class Book(val phrases: Map<String, Phrase>, val situations: List<Situation>, va
     val homeOf: Map<String, String> = HashMap<String, String>().also { m -> situations.forEach { s -> s.ids.forEach { m.putIfAbsent(it, s.id) } } }
 
     companion object {
-        fun parse(json: String): Book {
+        fun parse(json: String, explained: String? = null): Book {
             val o = JSONObject(json)
+            val x = explained?.let { JSONObject(it) }
+            fun say(kind: String, key: String, english: String) = x?.getJSONObject(kind)?.optString(key, "").orEmpty().ifEmpty { english }
             val phrases = LinkedHashMap<String, Phrase>()
             val ps = o.getJSONObject("phrases")
             for (id in ps.keys()) {
                 val p = ps.getJSONObject(id)
                 val v = p.optJSONArray("v")
-                phrases[id] = Phrase(id, p.getString("p"), p.getString("e"), p.optString("n", ""),
+                val en = p.getString("e"); val meaning = say("e", id, en)
+                phrases[id] = Phrase(id, p.getString("p"), meaning, p.optString("n", "").let { if (it.isEmpty()) it else say("n", id, it) },
                     v?.getString(0) ?: "", v?.getString(1) ?: "",
                     if (v == null) FormOf.NONE else FormOf.valueOf(p.getString("g").uppercase()),
-                    p.optJSONArray("a")?.strings() ?: emptyList())
+                    (p.optJSONArray("a")?.strings() ?: emptyList()) + if (meaning == en) emptyList() else listOf(en))
             }
             return Book(phrases,
                 o.getJSONArray("situations").objects().map { s ->
                     Situation(s.getString("id"), s.getString("t"), s.getString("c"), s.getString("i"), s.getString("g"),
-                        s.getJSONArray("s").arrays().map { Section(it.getString(0), it.getJSONArray(1).strings()) })
+                        s.getJSONArray("s").arrays().mapIndexed { n, it -> Section(say("s", s.getString("id") + "/" + n, it.getString(0)), it.getJSONArray(1).strings(), it.getString(0)) })
                 },
-                o.getJSONArray("letters").arrays().map { Letter(it.getString(0), it.getString(1), it.getString(2)) },
+                o.getJSONArray("letters").arrays().map { Letter(it.getString(0), say("a", it.getString(0), it.getString(1)), it.getString(2)) },
                 o.getJSONArray("dialogues").objects().map { d ->
-                    Dialogue(d.getString("id"), d.getString("t"), d.getString("w"), d.getString("s"), d.getJSONArray("l").arrays().map {
+                    val id = d.getString("id")
+                    Dialogue(id, say("t", id, d.getString("t")), say("w", id, d.getString("w")), d.getString("s"), d.getJSONArray("l").arrays().mapIndexed { n, it ->
                         val both = it.optJSONArray(1)
-                        Line(it.getInt(0) == 1, both?.getString(0) ?: it.getString(1), both?.getString(1) ?: it.getString(1), it.getString(2))
+                        Line(it.getInt(0) == 1, both?.getString(0) ?: it.getString(1), both?.getString(1) ?: it.getString(1), say("l", "$id/$n", it.getString(2)))
                     })
                 })
         }

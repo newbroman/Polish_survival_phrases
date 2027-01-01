@@ -52,8 +52,8 @@ jobs:
           echo "sdk.dir=$SDK" > local.properties
       - name: Phrases, test answers and translations are up to date
         run: |
-          python3 ../book/build.py && node tools/parity.js && python3 tools/i18n.py build
-          git diff --exit-code --stat -- . || { echo "::error::run in android/: python3 ../book/build.py && node tools/parity.js && python3 tools/i18n.py build"; exit 1; }
+          python3 ../book/build.py && node tools/parity.js && python3 tools/i18n.py build && python3 tools/booktext.py build
+          git diff --exit-code --stat -- . || { echo "::error::run in android/: python3 ../book/build.py && node tools/parity.js && python3 tools/i18n.py build && python3 tools/booktext.py build"; exit 1; }
       # Without the two secrets the build still runs, signed with this runner's throwaway key.
       - name: Fixed key for test builds
         env:

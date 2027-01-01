@@ -128,9 +128,9 @@
     <string name="hear_it">Posłuchaj i wybierz znaczenie</string>
     <string name="hear_it_note">Dziesięć zwrotów, po cztery odpowiedzi</string>
     <string name="recall">Powiedz z pamięci</string>
-    <string name="recall_note">Zobacz angielski, powiedz po polsku, sprawdź</string>
+    <string name="recall_note">Zobacz znaczenie, powiedz po polsku, sprawdź</string>
     <string name="hands_free">Słuchaj bez użycia rąk</string>
-    <string name="hands_free_note">Angielski, przerwa dla Ciebie, potem dwa razy polski</string>
+    <string name="hands_free_note">Znaczenie po angielsku, przerwa dla Ciebie, potem dwa razy polski</string>
     <string name="what_mean">Co to znaczy?</string>
     <string name="say_in_polish">Powiedz to po polsku</string>
     <string name="phrase_of">Zwrot %1$d z %2$d</string>
@@ -158,7 +158,7 @@
     <string name="light">Jasne</string>
     <string name="dark">Ciemne</string>
     <string name="menu_language">Język menu</string>
-    <string name="menu_language_note">Menu jest w języku telefonu. Zwroty są objaśnione po angielsku.</string>
+    <string name="menu_language_note">Menu jest w języku telefonu. Przy polskim menu zwroty są objaśnione po angielsku.</string>
     <string name="change_language">Zmień język</string>
     <string name="polish_voice">Polski głos</string>
     <string name="voice_found">Ten telefon ma polski głos.</string>
@@ -214,4 +214,5 @@
     <string name="support_large">Duża</string>
     <string name="support_thanks">Dziękuję za wsparcie.</string>
     <string name="version">Wersja %1$s (%2$d)</string>
+    <string name="book_lang">en</string>
 </resources>

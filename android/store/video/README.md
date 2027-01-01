@@ -8,4 +8,4 @@ Nothing goes on YouTube without Martin's yes. Text for YouTube (Public, not made
 
 **Title:** Polish Phrase Master: Polish when you need it
 
-**Description:** Over 2,000 Polish phrases to find, hear, say or hold up to someone. Search in English or Polish, rehearse 30 short dialogues, practise ten phrases at a time. Menus in 14 languages; phrases are explained in English. No account, no ads.
+**Description:** Over 2,000 Polish phrases to find, hear, say or hold up to someone. Search in English or Polish, rehearse 30 short dialogues, practise ten phrases at a time. Menus in 14 languages, phrases explained in 13. No account, no ads.

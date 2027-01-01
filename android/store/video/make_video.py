@@ -27,7 +27,7 @@ SCENES = [
     (GREEN, ["Rehearse", "the real thing"], "Short scenes, and it's your turn to speak", [("talk", 2.2, .0, True), ("talk-open", 2.4, 1, True), ("talk-next", 2.6, .75, False)]),
     (BROWN, ["Ten phrases", "at a time"], "The ones you miss come back first", [("practise", 1.9, 0, True), ("quiz", 2.0, 0, True), ("right", 2.0, 0, False)]),
     (RED, ["Help is one", "tap away"], "Emergency phrases, and 112", [("emergency", 3.2, 0, False)]),
-    (INK, ["Light or dark,", "in 14 languages"], "The phrases are explained in English", [("dark", 3.0, 0, False)]),
+    (INK, ["Light or dark,", "in 14 languages"], "The phrases are explained in 13 of them", [("dark", 3.0, 0, False)]),
 ]
 LEAD, TAIL, FADE = 3.0, 5.0, .3
 pick = lambda s: name(s.split(":")[0], int((s.split(":") + ["0"])[1]))

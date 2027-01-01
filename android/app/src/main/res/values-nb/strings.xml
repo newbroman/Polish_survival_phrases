@@ -11,7 +11,7 @@
     <string name="close">Lukk</string>
     <string name="clear_search">Tøm søket</string>
     <string name="home_title">Polsk parlør</string>
-    <string name="search_hint">Engelsk eller polsk</string>
+    <string name="search_hint">Norsk eller polsk</string>
     <string name="call_112">Ring 112</string>
     <string name="call_112_note">Gratis fra alle telefoner: politi, brannvesen og ambulanse. Be om å få snakke engelsk.</string>
     <string name="recent">Sist sett på</string>
@@ -23,7 +23,7 @@
     <string name="show_all">Vis alle %1$d</string>
     <string name="translate_this">Oversett «%1$s»</string>
     <string name="into_polish">Til polsk</string>
-    <string name="into_english">Til engelsk</string>
+    <string name="into_english">Til norsk</string>
     <string name="translating">Oversetter …</string>
     <string name="translated_by">Oversatt av %1$s. Ikke kontrollert av et menneske.</string>
     <string name="open_google">Åpne Google Oversetter</string>
@@ -128,9 +128,9 @@
     <string name="hear_it">Hør og velg betydningen</string>
     <string name="hear_it_note">Ti fraser, fire valg til hver</string>
     <string name="recall">Si det fra hukommelsen</string>
-    <string name="recall_note">Se det engelske, si det på polsk, sjekk</string>
+    <string name="recall_note">Se betydningen, si det på polsk, sjekk</string>
     <string name="hands_free">Lytt håndfritt</string>
-    <string name="hands_free_note">Engelsk, en pause til deg, så polsk to ganger</string>
+    <string name="hands_free_note">Betydningen, en pause til deg, så polsk to ganger</string>
     <string name="what_mean">Hva betyr det?</string>
     <string name="say_in_polish">Si dette på polsk</string>
     <string name="phrase_of">Frase %1$d av %2$d</string>
@@ -158,7 +158,7 @@
     <string name="light">Lyst</string>
     <string name="dark">Mørkt</string>
     <string name="menu_language">Menyspråk</string>
-    <string name="menu_language_note">Menyene følger språket på telefonen. Frasene er forklart på engelsk.</string>
+    <string name="menu_language_note">Menyene og forklaringene følger språket på telefonen.</string>
     <string name="change_language">Endre språket</string>
     <string name="polish_voice">Polsk stemme</string>
     <string name="voice_found">Denne telefonen har en polsk stemme.</string>
@@ -187,7 +187,7 @@
     <string name="wipe_no">Behold</string>
     <string name="wiped">Alt er fjernet.</string>
     <string name="h_finding">Finne en frase</string>
-    <string name="h_finding_text">Søk på engelsk eller polsk. Du kan droppe aksentene: «dziekuje» finner «dziękuję». Eller åpne et skilt på første skjerm.</string>
+    <string name="h_finding_text">Søk på norsk, engelsk eller polsk. Du kan droppe aksentene: «dziekuje» finner «dziękuję». Eller åpne et skilt på første skjerm.</string>
     <string name="h_phrase">På en frase</string>
     <string name="h_listen">Lytt: én gang for vanlig fart, to for tre fjerdedels, tre for halv.</string>
     <string name="h_say">Si det: telefonen lytter og viser hvor mye den forsto. Den sjekker om du blir forstått, ikke aksenten din.</string>
@@ -214,4 +214,5 @@
     <string name="support_large">Stor</string>
     <string name="support_thanks">Takk for støtten.</string>
     <string name="version">Versjon %1$s (%2$d)</string>
+    <string name="book_lang">nb</string>
 </resources>

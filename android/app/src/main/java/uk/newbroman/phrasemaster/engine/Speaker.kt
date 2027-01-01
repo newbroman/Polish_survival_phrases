@@ -47,10 +47,10 @@ class Speaker(context: Context) {
 
     private fun supported(l: Locale) = runCatching { tts.isLanguageAvailable(l) >= TextToSpeech.LANG_AVAILABLE }.getOrDefault(false)
 
-    suspend fun speak(text: String, rate: Float = 1f, polish: Boolean = true): End {
+    suspend fun speak(text: String, rate: Float = 1f, voice: String = "pl-PL"): End {
         if (text.isBlank()) return End.DONE
         if (withTimeoutOrNull(5000) { started.await() } != true) return End.FAILED
-        val lang = if (polish) POLISH else Locale.UK
+        val lang = Locale.forLanguageTag(voice)
         if (!supported(lang)) return End.NO_VOICE
         tts.language = lang
         tts.setSpeechRate(rate)

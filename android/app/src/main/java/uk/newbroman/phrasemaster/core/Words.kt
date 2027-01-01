@@ -7,14 +7,17 @@ import java.util.Locale
 object Words {
     private val WIFI = Regex("wi[- ]?fi")
     private val MARKS = Regex("[\\u0300-\\u036f'’]")
-    private val OTHER = Regex("[^a-z0-9]+")
+    private val OTHER = Regex("[^\\p{L}\\p{M}\\p{N}]+")
     private val BRACKETS = Regex("\\s*\\([^)]*\\)")
     private val SLASH = Regex("\\s*/\\s*")
     private val DOTS = Regex("\\.{3}|…")
 
-    /** lower case, no accents, letters and figures only */
-    fun norm(s: String): String = Normalizer.normalize(s.lowercase(Locale.ROOT).replace(WIFI, "wifi").replace('ł', 'l'), Normalizer.Form.NFD)
+    /** lower case, no accents, letters and figures only (any alphabet) */
+    fun norm(s: String): String = Normalizer.normalize(s.lowercase(Locale.ROOT).replace(WIFI, "wifi").replace('ł', 'l').replace('đ', 'd').replace('ø', 'o').replace("ß", "ss").replace("æ", "ae").replace("œ", "oe"), Normalizer.Form.NFD)
         .replace(MARKS, "").replace(OTHER, " ").trim()
+
+    /** Japanese and Chinese are written without spaces: there any part of a text counts as a word */
+    fun unspaced(s: String) = s.any { it in '\u3040'..'\u9fff' }
 
     fun words(s: String): List<String> = norm(s).split(' ').filter { it.isNotEmpty() }
 

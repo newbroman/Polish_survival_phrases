@@ -11,7 +11,7 @@
     <string name="close">关闭</string>
     <string name="clear_search">清除搜索</string>
     <string name="home_title">波兰语短语手册</string>
-    <string name="search_hint">英语或波兰语</string>
+    <string name="search_hint">中文或波兰语</string>
     <string name="call_112">拨打 112</string>
     <string name="call_112_note">任何电话均可免费拨打，可接警察、消防和救护车。请要求讲英语。</string>
     <string name="recent">最近查看</string>
@@ -23,7 +23,7 @@
     <string name="show_all">显示全部 %1$d 条</string>
     <string name="translate_this">翻译“%1$s”</string>
     <string name="into_polish">译成波兰语</string>
-    <string name="into_english">译成英语</string>
+    <string name="into_english">译成中文</string>
     <string name="translating">正在翻译…</string>
     <string name="translated_by">由 %1$s 翻译，未经人工检查。</string>
     <string name="open_google">打开 Google 翻译</string>
@@ -128,9 +128,9 @@
     <string name="hear_it">听一听，选意思</string>
     <string name="hear_it_note">十条短语，每条四个选项</string>
     <string name="recall">凭记忆说</string>
-    <string name="recall_note">看英语，说波兰语，然后核对</string>
+    <string name="recall_note">看意思，说波兰语，然后核对</string>
     <string name="hands_free">免提收听</string>
-    <string name="hands_free_note">英语，留时间给您说，再播两遍波兰语</string>
+    <string name="hands_free_note">意思，留时间给您说，再播两遍波兰语</string>
     <string name="what_mean">这是什么意思？</string>
     <string name="say_in_polish">用波兰语说这句</string>
     <string name="phrase_of">第 %1$d 条，共 %2$d 条</string>
@@ -158,7 +158,7 @@
     <string name="light">浅色</string>
     <string name="dark">深色</string>
     <string name="menu_language">菜单语言</string>
-    <string name="menu_language_note">菜单使用手机的语言。短语用英语解释。</string>
+    <string name="menu_language_note">菜单和解释使用手机的语言。</string>
     <string name="change_language">更改语言</string>
     <string name="polish_voice">波兰语语音</string>
     <string name="voice_found">这部手机有波兰语语音。</string>
@@ -187,7 +187,7 @@
     <string name="wipe_no">保留</string>
     <string name="wiped">已全部移除。</string>
     <string name="h_finding">查找短语</string>
-    <string name="h_finding_text">用英语或波兰语搜索。可以省略变音符号：“dziekuje”也能找到“dziękuję”。也可以打开首屏上的标志牌。</string>
+    <string name="h_finding_text">用中文、英语或波兰语搜索。可以省略变音符号：“dziekuje”也能找到“dziękuję”。也可以打开首屏上的标志牌。</string>
     <string name="h_phrase">在短语页面</string>
     <string name="h_listen">听：点按一次为正常速度，两次为四分之三，三次为半速。</string>
     <string name="h_say">说：手机会听，并显示听懂了多少。它检查别人能否听懂您，而不是您的口音。</string>
@@ -214,4 +214,5 @@
     <string name="support_large">大额</string>
     <string name="support_thanks">感谢您的支持。</string>
     <string name="version">版本 %1$s (%2$d)</string>
+    <string name="book_lang">zh-Hans</string>
 </resources>

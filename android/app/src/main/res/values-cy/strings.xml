@@ -11,7 +11,7 @@
     <string name="close">Cau</string>
     <string name="clear_search">Clirio’r chwiliad</string>
     <string name="home_title">Llyfr brawddegau Pwyleg</string>
-    <string name="search_hint">Saesneg neu Bwyleg</string>
+    <string name="search_hint">Cymraeg neu Bwyleg</string>
     <string name="call_112">Ffonio 112</string>
     <string name="call_112_note">Am ddim o unrhyw ffôn: yr heddlu, y frigâd dân ac ambiwlans. Gofynnwch am Saesneg.</string>
     <string name="recent">Edrychwyd arnynt ddiwethaf</string>
@@ -23,7 +23,7 @@
     <string name="show_all">Dangos y cyfan (%1$d)</string>
     <string name="translate_this">Cyfieithu “%1$s”</string>
     <string name="into_polish">I’r Bwyleg</string>
-    <string name="into_english">I’r Saesneg</string>
+    <string name="into_english">I’r Gymraeg</string>
     <string name="translating">Wrthi’n cyfieithu…</string>
     <string name="translated_by">Cyfieithwyd gan %1$s. Heb ei wirio gan berson.</string>
     <string name="open_google">Agor Google Translate</string>
@@ -128,9 +128,9 @@
     <string name="hear_it">Clywed a dewis yr ystyr</string>
     <string name="hear_it_note">Deg brawddeg, pedwar dewis yr un</string>
     <string name="recall">Dweud o’r cof</string>
-    <string name="recall_note">Gweld y Saesneg, dweud y Bwyleg, yna gwirio</string>
+    <string name="recall_note">Gweld yr ystyr, dweud y Bwyleg, yna gwirio</string>
     <string name="hands_free">Gwrando heb ddwylo</string>
-    <string name="hands_free_note">Saesneg, saib i chi, yna Pwyleg ddwywaith</string>
+    <string name="hands_free_note">Yr ystyr, saib i chi, yna Pwyleg ddwywaith</string>
     <string name="what_mean">Beth yw’r ystyr?</string>
     <string name="say_in_polish">Dywedwch hyn yn Bwyleg</string>
     <string name="phrase_of">Brawddeg %1$d o %2$d</string>
@@ -158,7 +158,7 @@
     <string name="light">Golau</string>
     <string name="dark">Tywyll</string>
     <string name="menu_language">Iaith y dewislenni</string>
-    <string name="menu_language_note">Mae’r dewislenni yn dilyn iaith eich ffôn. Esbonnir y brawddegau yn Saesneg.</string>
+    <string name="menu_language_note">Mae’r dewislenni a’r esboniadau yn dilyn iaith eich ffôn.</string>
     <string name="change_language">Newid yr iaith</string>
     <string name="polish_voice">Llais Pwyleg</string>
     <string name="voice_found">Mae gan y ffôn hwn lais Pwyleg.</string>
@@ -187,7 +187,7 @@
     <string name="wipe_no">Ei gadw</string>
     <string name="wiped">Dilëwyd popeth.</string>
     <string name="h_finding">Dod o hyd i frawddeg</string>
-    <string name="h_finding_text">Chwiliwch yn Saesneg neu Bwyleg. Cewch hepgor acenion: mae “dziekuje” yn dod o hyd i “dziękuję”. Neu agorwch arwydd ar y sgrin gyntaf.</string>
+    <string name="h_finding_text">Chwiliwch yn Gymraeg, Saesneg neu Bwyleg. Cewch hepgor acenion: mae “dziekuje” yn dod o hyd i “dziękuję”. Neu agorwch arwydd ar y sgrin gyntaf.</string>
     <string name="h_phrase">Ar frawddeg</string>
     <string name="h_listen">Gwrando: unwaith am gyflymder arferol, ddwywaith am dri chwarter, deirgwaith am hanner.</string>
     <string name="h_say">Dweud: mae’r ffôn yn gwrando ac yn dangos faint a ddeallodd. Mae’n profi a oes modd eich deall, nid eich acen.</string>
@@ -214,4 +214,5 @@
     <string name="support_large">Mawr</string>
     <string name="support_thanks">Diolch am eich cefnogaeth.</string>
     <string name="version">Fersiwn %1$s (%2$d)</string>
+    <string name="book_lang">cy</string>
 </resources>

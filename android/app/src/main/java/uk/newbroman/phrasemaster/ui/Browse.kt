@@ -154,7 +154,7 @@ private fun TranslatePart(model: AppModel, first: Boolean) {
                 is Translation.Google -> {
                     Text(listOfNotNull(t.why?.let { text(it) }, stringResource(R.string.google_note)).joinToString(" "))
                     Buttons { Button(stringResource(R.string.open_google), {
-                        val (from, to) = if (t.toPolish) "en" to "pl" else "pl" to "en"
+                        val (from, to) = if (t.toPolish) "auto" to "pl" else "pl" to model.tongue.google
                         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://translate.google.com/?sl=$from&tl=$to&op=translate&text=" + URLEncoder.encode(t.text, "UTF-8").replace("+", "%20")))) }
                     }, main = true) }
                 }

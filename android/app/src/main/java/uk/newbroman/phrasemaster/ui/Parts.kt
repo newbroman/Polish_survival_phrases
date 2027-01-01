@@ -21,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,9 +49,10 @@ import uk.newbroman.phrasemaster.R
 import uk.newbroman.phrasemaster.core.FormLabel
 import uk.newbroman.phrasemaster.core.Situation
 
-/** text marked as Polish or English, so that a screen reader says it with the right voice */
+/** text marked as Polish or as the language of the explanations, so that a screen reader says it with the right voice */
 fun pl(s: String) = AnnotatedString(s, SpanStyle(localeList = LocaleList("pl-PL")))
-fun en(s: String) = AnnotatedString(s, SpanStyle(localeList = LocaleList("en-GB")))
+val LocalVoice = staticCompositionLocalOf { "en-GB" }
+@Composable fun en(s: String) = AnnotatedString(s, SpanStyle(localeList = LocaleList(LocalVoice.current)))
 
 @Composable fun Ico(@DrawableRes id: Int, size: Dp = 24.dp) = Icon(painterResource(id), null, Modifier.size(size))
 

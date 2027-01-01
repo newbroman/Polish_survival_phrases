@@ -25,6 +25,7 @@ class MainActivity : ComponentActivity() {
         // Bars done properly (BASELINE item 4): transparent in the theme up to Android 14, edge to edge by itself from 15.
         // ui/App.kt pads every screen with WindowInsets.safeDrawing.
         if (Build.VERSION.SDK_INT < 35) WindowCompat.setDecorFitsSystemWindows(window, false)
+        model.explainIn(getString(R.string.book_lang))
         volumeControlStream = AudioManager.STREAM_MUSIC
         support = Support(this) { supportVersion++ }
         support.start()

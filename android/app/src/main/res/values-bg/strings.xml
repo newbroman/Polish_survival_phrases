@@ -11,7 +11,7 @@
     <string name="close">Затваряне</string>
     <string name="clear_search">Изчистване на търсенето</string>
     <string name="home_title">Полски разговорник</string>
-    <string name="search_hint">Английски или полски</string>
+    <string name="search_hint">Български или полски</string>
     <string name="call_112">Обаждане на 112</string>
     <string name="call_112_note">Безплатно от всеки телефон: полиция, пожарна и линейка. Помолете да говорите на английски.</string>
     <string name="recent">Последно гледани</string>
@@ -23,7 +23,7 @@
     <string name="show_all">Покажи всички (%1$d)</string>
     <string name="translate_this">Превод на „%1$s“</string>
     <string name="into_polish">На полски</string>
-    <string name="into_english">На английски</string>
+    <string name="into_english">На български</string>
     <string name="translating">Превежда се…</string>
     <string name="translated_by">Преведено от %1$s. Не е проверено от човек.</string>
     <string name="open_google">Отваряне на Google Преводач</string>
@@ -128,9 +128,9 @@
     <string name="hear_it">Чуйте и изберете значението</string>
     <string name="hear_it_note">Десет фрази, по четири отговора</string>
     <string name="recall">Кажете по памет</string>
-    <string name="recall_note">Вижте английския, кажете на полски, проверете</string>
+    <string name="recall_note">Вижте значението, кажете го на полски, проверете</string>
     <string name="hands_free">Слушане без ръце</string>
-    <string name="hands_free_note">Английски, пауза за вас, после полски два пъти</string>
+    <string name="hands_free_note">Значението, пауза за вас, после полски два пъти</string>
     <string name="what_mean">Какво означава?</string>
     <string name="say_in_polish">Кажете това на полски</string>
     <string name="phrase_of">Фраза %1$d от %2$d</string>
@@ -158,7 +158,7 @@
     <string name="light">Светло</string>
     <string name="dark">Тъмно</string>
     <string name="menu_language">Език на менютата</string>
-    <string name="menu_language_note">Менютата следват езика на телефона. Фразите са обяснени на английски.</string>
+    <string name="menu_language_note">Менютата и обясненията следват езика на телефона.</string>
     <string name="change_language">Смяна на езика</string>
     <string name="polish_voice">Полски глас</string>
     <string name="voice_found">Този телефон има полски глас.</string>
@@ -187,7 +187,7 @@
     <string name="wipe_no">Запази ги</string>
     <string name="wiped">Всичко е премахнато.</string>
     <string name="h_finding">Намиране на фраза</string>
-    <string name="h_finding_text">Търсете на английски или полски. Може без полските знаци: „dziekuje“ намира „dziękuję“. Или отворете табела на първия екран.</string>
+    <string name="h_finding_text">Търсете на български, английски или полски. Може без полските знаци: „dziekuje“ намира „dziękuję“. Или отворете табела на първия екран.</string>
     <string name="h_phrase">При фраза</string>
     <string name="h_listen">Слушай: веднъж за нормална скорост, два пъти за три четвърти, три пъти за половин.</string>
     <string name="h_say">Кажи: телефонът слуша и показва колко е разбрал. Проверява дали ви разбират, а не акцента ви.</string>
@@ -214,4 +214,5 @@
     <string name="support_large">Голяма</string>
     <string name="support_thanks">Благодаря за подкрепата.</string>
     <string name="version">Версия %1$s (%2$d)</string>
+    <string name="book_lang">bg</string>
 </resources>

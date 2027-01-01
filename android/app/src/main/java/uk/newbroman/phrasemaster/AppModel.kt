@@ -60,11 +60,18 @@ class AppModel(app: Application, private val handle: SavedStateHandle) : Android
     var st by mutableStateOf(Saved.parse(prefs.getString("state", null))); private set
     private fun keep(s: Saved) { st = s; prefs.edit().putString("state", s.json()).apply() }
 
-    init {
-        viewModelScope.launch {
-            val b = withContext(Dispatchers.Default) { Book.parse(app.assets.open("book.json").use { it.readBytes() }.toString(Charsets.UTF_8)) }
-            book = b
-            search = withContext(Dispatchers.Default) { Search(b) }
+    /** the language the phrases are explained in: that of the menus, or English under Polish menus */
+    private var code = ""
+    val tongue get() = Ai.tongue(code)
+    private var loading: Job? = null
+    fun explainIn(lang: String) {
+        if (lang == code) return
+        code = lang
+        loading?.cancel()
+        loading = viewModelScope.launch {
+            fun read(name: String) = getApplication<Application>().assets.open(name).use { it.readBytes() }.toString(Charsets.UTF_8)
+            val (b, s) = withContext(Dispatchers.Default) { Book.parse(read("book.json"), if (lang == "en") null else read("book-$lang.json")).let { it to Search(it) } }
+            book = b; search = s
         }
     }
 
@@ -133,7 +140,7 @@ class AppModel(app: Application, private val handle: SavedStateHandle) : Android
     fun hush() { voice?.cancel(); speaker.stop() }
     suspend fun hasPolishVoice() = speaker.hasPolish()
 
-    // ----- hands-free: English, a gap to answer in, then the Polish twice -----
+    // ----- hands-free: the meaning, a gap to answer in, then the Polish twice -----
 
     var player by mutableStateOf<Player?>(null); private set
     private var playing: Job? = null
@@ -153,7 +160,7 @@ class AppModel(app: Application, private val handle: SavedStateHandle) : Android
                 val p = player ?: return@launch
                 val now = phrase(p.ids[p.at])
                 if (now != null) {
-                    val first = speaker.speak(Words.speakable(now.en), 1f, polish = false)
+                    val first = speaker.speak(Words.speakable(now.en), 1f, tongue.voice)
                     delay(if (first == Speaker.End.DONE) 1800 else 600)
                     if (!polish(now.spoken(st.me), 0.9f)) { player = null; return@launch }
                     delay(900)
@@ -255,7 +262,7 @@ class AppModel(app: Application, private val handle: SavedStateHandle) : Android
         translation = Translation.Working
         translating = viewModelScope.launch {
             translation = try {
-                val got = OpenAi.translate(text, toPolish, st.me, key)
+                val got = OpenAi.translate(text, toPolish, st.me, key, tongue.name)
                 val pl = if (toPolish) got else text
                 val p = Phrase(Ai.ownId(pl), pl, if (toPolish) text else got, getApplication<Application>().getString(R.string.translated_by, "OpenAI"))
                 drafts[p.id] = p
