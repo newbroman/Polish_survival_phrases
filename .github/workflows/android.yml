@@ -82,7 +82,8 @@ jobs:
           cp app/build/outputs/apk/debug/app-debug.apk PolishPhraseMaster-debug.apk
           ls -l app/build/outputs/apk/*/*.apk | awk '{print $5, $9}' | tee -a "$GITHUB_STEP_SUMMARY"
       - if: failure()
-        run: grep -hA6 -E '^(Error|Warning)|: Error:' app/build/reports/lint-results-debug.txt 2>/dev/null | head -60 || true
+        run: |
+          grep -hA6 ': Error:' app/build/reports/lint-results-debug.txt 2>/dev/null | head -60 || true
       - if: always()
         run: rm -f "$RUNNER_TEMP/test.p12"
       - uses: actions/upload-artifact@v5
