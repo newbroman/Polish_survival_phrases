@@ -192,7 +192,7 @@
     <string name="h_listen">Écouter : une fois pour la vitesse normale, deux pour trois quarts, trois pour la moitié.</string>
     <string name="h_say">Dire : le téléphone écoute et montre ce qu’il a compris. Il vérifie qu’on peut vous suivre, pas votre accent.</string>
     <string name="h_show">Montrer : remplit l’écran avec le polonais, à présenter à quelqu’un.</string>
-    <string name="h_like">Prononciation : une orthographe anglaise approximative. La partie en majuscules est accentuée. « zh » se dit comme le s de l’anglais « measure », et « kh » comme le ch de « loch ». Le polonais a des paires douces et dures (ś et sz, ć et cz, ź et ż) écrites ici de la même façon : pour les douces, souriez et levez la langue.</string>
+    <string name="h_like">Prononciation : une orthographe française approximative. La partie en majuscules est accentuée. Toutes les consonnes se prononcent, même à la fin. « w » se dit comme dans « week-end », « kh » comme la jota espagnole, et « gn » comme dans « agneau ». Le r est roulé. Le polonais a des paires douces et dures (ś et sz, ć et cz, ź et ż) écrites ici de la même façon : pour les douces, souriez et levez la langue.</string>
     <string name="h_pan">Pan et Pani</string>
     <string name="h_pan_text">On s’adresse aux inconnus par Pan (à un homme) ou Pani (à une femme). Certains mots changent aussi selon qui parle. Choisissez votre forme dans Réglages.</string>
     <string name="h_offline">Sans Internet</string>

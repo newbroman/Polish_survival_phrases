@@ -192,7 +192,7 @@
     <string name="h_listen">Anhören: einmal für normales Tempo, zweimal für Dreiviertel-Tempo, dreimal für halbes.</string>
     <string name="h_say">Sprechen: Das Telefon hört zu und zeigt, wie viel es verstanden hat. Es prüft, ob man Sie versteht, nicht Ihren Akzent.</string>
     <string name="h_show">Zeigen: füllt den Bildschirm mit dem polnischen Satz, um ihn jemandem hinzuhalten.</string>
-    <string name="h_like">Aussprache: eine ungefähre englische Schreibweise. Der Teil in Großbuchstaben ist betont. „zh“ klingt wie das s im englischen „measure“, „kh“ wie das ch in „Loch“. Polnisch hat weiche und harte Paare (ś und sz, ć und cz, ź und ż), die hier gleich geschrieben sind: Für die weichen lächeln Sie und heben die Zunge.</string>
+    <string name="h_like">Aussprache: eine ungefähre deutsche Schreibweise. Der Teil in Großbuchstaben ist betont. „s“ vor einem Vokal ist stimmhaft wie in „Sonne“, „ß“ (groß „SS“) immer scharf. „sh“ klingt wie das zweite g in „Garage“, „dsh“ wie in „Dschungel“, „ch“ wie in „Bach“, und „z“ wie in „Zoo“. Ein „u“ vor einem Vokal ist kurz wie das w im englischen „water“. Polnisch hat weiche und harte Paare (ś und sz, ć und cz, ź und ż), die hier gleich geschrieben sind: Für die weichen lächeln Sie und heben die Zunge.</string>
     <string name="h_pan">Pan und Pani</string>
     <string name="h_pan_text">Fremde spricht man mit Pan (zu einem Mann) oder Pani (zu einer Frau) an. Manche Wörter ändern sich auch danach, wer spricht. Ihre eigene Form wählen Sie in den Einstellungen.</string>
     <string name="h_offline">Ohne Internet</string>

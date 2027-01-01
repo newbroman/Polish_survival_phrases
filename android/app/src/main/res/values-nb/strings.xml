@@ -192,7 +192,7 @@
     <string name="h_listen">Lytt: én gang for vanlig fart, to for tre fjerdedels, tre for halv.</string>
     <string name="h_say">Si det: telefonen lytter og viser hvor mye den forsto. Den sjekker om du blir forstått, ikke aksenten din.</string>
     <string name="h_show">Vis: fyller skjermen med det polske, så du kan holde det fram.</string>
-    <string name="h_like">Uttale: en omtrentlig engelsk skrivemåte. Delen med store bokstaver har trykket. «zh» låter som s i engelsk «measure», «kh» som ch i «loch». Polsk har myke og harde par (ś og sz, ć og cz, ź og ż) som skrives likt her: smil og løft tungen for de myke.</string>
+    <string name="h_like">Uttale: en omtrentlig norsk skrivemåte. Delen med store bokstaver har trykket. «o» leses alltid som i «bok», og «å» som i «gått». «z» er en stemt s, som i engelsk «zoo», «zj» som s i engelsk «measure», «kh» som ch i tysk «Bach» og «w» som i engelsk «water». «k» og «g» er alltid harde, også foran i. Polsk har myke og harde par (ś og sz, ć og cz, ź og ż) som skrives likt her: smil og løft tungen for de myke.</string>
     <string name="h_pan">Pan og Pani</string>
     <string name="h_pan_text">Fremmede tiltales med Pan (til en mann) eller Pani (til en kvinne). Noen ord endrer seg også etter hvem som snakker. Velg din form i Innstillinger.</string>
     <string name="h_offline">Uten internett</string>

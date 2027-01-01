@@ -16,7 +16,7 @@ class ParityTest {
 
     @Test fun soundSpellings() {
         val says = web.getJSONObject("says")
-        fun check(id: String, texts: List<String>) = assertEquals(id, says.getJSONArray(id).list(), texts.map { Respell.phrase(it) })
+        fun check(id: String, texts: List<String>) = assertEquals(id, says.getJSONArray(id).list(), texts.map { Respell.phrase(it).text })
         for (p in book.phrases.values) check(p.id, if (p.of == FormOf.NONE) listOf(p.pl) else listOf(p.man, p.woman))
         for (d in book.dialogues) d.lines.forEachIndexed { i, l -> check("${d.id}#$i", if (l.varies) listOf(l.man, l.woman) else listOf(l.man)) }
     }

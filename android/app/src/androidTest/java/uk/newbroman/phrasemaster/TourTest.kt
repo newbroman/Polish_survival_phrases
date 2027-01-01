@@ -27,6 +27,7 @@ class TourTest {
         picture("3-practise") { model.tab("practise") }
         picture("4-recall") { model.startQuiz(false); model.openAnswer() }
         picture("5-settings") { model.open("settings") }
+        picture("7-letters") { model.open("s/sounds") }
         picture("6-dialogue") { model.openScene(model.book!!.dialogues.first()); model.showLine() }
     }
 }

@@ -66,14 +66,15 @@ fun rememberSay(model: AppModel): (List<String>) -> Unit {
 fun meChoices() = listOf(Me.MAN to stringResource(R.string.a_man), Me.WOMAN to stringResource(R.string.a_woman), Me.ANY to stringResource(R.string.show_both))
 
 /** "Say it like: jen DOH-brih", the stressed part bold */
-fun sounds(text: String) = buildAnnotatedString {
-    val r = Respell.phrase(text)
-    append(r)
-    Regex("[A-Z]+").findAll(r).forEach { addStyle(SpanStyle(fontWeight = FontWeight.ExtraBold), it.range.first, it.range.last + 1) }
+fun sounds(text: String, lang: String) = buildAnnotatedString {
+    val r = Respell.phrase(text, lang)
+    append(r.text)
+    r.loud.forEach { addStyle(SpanStyle(fontWeight = FontWeight.ExtraBold), it.first, it.last + 1) }
 }
 @Composable
 fun SayLike(texts: List<String>, modifier: Modifier = Modifier, intro: Boolean = true) {
-    val all = texts.map { sounds(it) }.filter { it.isNotEmpty() }
+    val lang = stringResource(R.string.book_lang)
+    val all = texts.map { sounds(it, lang) }.filter { it.isNotEmpty() }
     if (all.isEmpty()) return
     val or = stringResource(R.string.or); val start = stringResource(R.string.say_like)
     Text(buildAnnotatedString {

@@ -192,7 +192,7 @@
     <string name="h_listen">Nghe: chạm một lần cho tốc độ thường, hai lần cho ba phần tư, ba lần cho một nửa.</string>
     <string name="h_say">Nói: điện thoại nghe và cho thấy nó hiểu bao nhiêu. Nó kiểm tra xem người ta có hiểu bạn không, không phải giọng của bạn.</string>
     <string name="h_show">Cho xem: phủ kín màn hình bằng tiếng Ba Lan để đưa cho người khác xem.</string>
-    <string name="h_like">Đọc như: cách viết gần đúng kiểu tiếng Anh. Phần chữ hoa là trọng âm. “zh” đọc như s trong từ tiếng Anh “measure”, “kh” như ch trong “loch”. Tiếng Ba Lan có các cặp mềm và cứng (ś và sz, ć và cz, ź và ż) được viết giống nhau ở đây: với âm mềm, hãy mỉm cười và nâng lưỡi.</string>
+    <string name="h_like">Đọc như: cách viết gần đúng theo chữ Việt. Phần chữ hoa là trọng âm; không có thanh điệu. “sh” đọc như trong từ tiếng Anh “shop”, “z” như trong “zoo”, “zh” như s trong “measure”, “j” như trong “job”, “w” như trong “web”, và “ts” là t và x đọc liền nhau. Nhiều phụ âm đứng liền nhau: đọc hết, đừng thêm nguyên âm. Tiếng Ba Lan có các cặp mềm và cứng (ś và sz, ć và cz, ź và ż) được viết giống nhau ở đây: với âm mềm, hãy mỉm cười và nâng lưỡi.</string>
     <string name="h_pan">Pan và Pani</string>
     <string name="h_pan_text">Người lạ được gọi là Pan (với nam) hoặc Pani (với nữ). Một số từ cũng đổi theo người nói. Chọn dạng của bạn trong Cài đặt.</string>
     <string name="h_offline">Khi không có internet</string>

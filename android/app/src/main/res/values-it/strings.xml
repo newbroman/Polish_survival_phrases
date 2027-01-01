@@ -192,7 +192,7 @@
     <string name="h_listen">Ascolta: una volta per la velocità normale, due per tre quarti, tre per la metà.</string>
     <string name="h_say">Parla: il telefono ascolta e mostra quanto ha capito. Controlla se la si capisce, non il suo accento.</string>
     <string name="h_show">Mostra: riempie lo schermo con il polacco, da far vedere a qualcuno.</string>
-    <string name="h_like">Si pronuncia: una grafia inglese approssimativa. La parte in maiuscolo è accentata. «zh» suona come la s dell’inglese «measure», «kh» come il ch di «loch». Il polacco ha coppie dolci e dure (ś e sz, ć e cz, ź e ż) che qui si scrivono uguali: per le dolci sorrida e alzi la lingua.</string>
+    <string name="h_like">Si pronuncia: una grafia italiana approssimativa. La parte in maiuscolo è accentata. «z» è la s dolce di «rosa», «j» la g di «garage», «kh» il ch tedesco di «Bach» e «w» quella di «web». Con l’apostrofo, «c’» e «g’» suonano come in «ciao» e «gioco», e «sc’» come in «sciarpa», ma senza vocale. Il polacco ha coppie dolci e dure (ś e sz, ć e cz, ź e ż) che qui si scrivono uguali: per le dolci sorrida e alzi la lingua.</string>
     <string name="h_pan">Pan e Pani</string>
     <string name="h_pan_text">Agli sconosciuti ci si rivolge con Pan (a un uomo) o Pani (a una donna). Alcune parole cambiano anche secondo chi parla. Scelga la sua forma nelle Impostazioni.</string>
     <string name="h_offline">Senza internet</string>

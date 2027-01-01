@@ -4348,12 +4348,12 @@ a/E	706a48	e
 a/Ę	094b0f	en
 a/F	4a0a19	f
 a/G	54fd17	g
-a/H	27d548	h
-a/I	1f4448	ii
+a/H	27d548	kh
+a/I	1f4448	i
 a/J	95cb0b	j
 a/K	13fbd7	k
 a/L	07c342	l
-a/Ł	aff024	eng. w
+a/Ł	aff024	w
 a/M	6b0d31	m
 a/N	d1854c	n
 a/Ń	5baeaa	nj
@@ -4362,7 +4362,7 @@ a/Ó	0343bb	o
 a/P	516b97	p
 a/R	4dc7c9	r
 a/S	a0f149	s
-a/Ś	167956	kj
+a/Ś	167956	sj
 a/T	8efd86	t
 a/U	0343bb	o
 a/W	7a38d8	v
@@ -4371,12 +4371,12 @@ a/Z	395df8	z
 a/Ź	68a5d7	zj
 a/Ż	68a5d7	zj
 a/CZ	482bd6	tsj
-a/CH	27d548	h
+a/CH	27d548	kh
 a/SZ	167956	sj
 a/RZ	68a5d7	zj
 a/DZ	57f378	dz
-a/DŹ	5c2dd9	dj
-a/DŻ	5c2dd9	dj
+a/DŹ	5c2dd9	dzj
+a/DŻ	5c2dd9	dzj
 t/2-lost-passport	443291	Mistet pass
 w/2-lost-passport	c6a35b	Du ber en forbipasserende, en mann, om hjelp
 l/2-lost-passport/0	27ec87	Unnskyld, kan du hjelpe meg?

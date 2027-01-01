@@ -6,7 +6,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import uk.newbroman.phrasemaster.core.Ai
 import uk.newbroman.phrasemaster.core.Book
+import uk.newbroman.phrasemaster.core.Me
 import uk.newbroman.phrasemaster.core.Practice
+import uk.newbroman.phrasemaster.core.Respell
 import uk.newbroman.phrasemaster.core.Search
 import uk.newbroman.phrasemaster.core.Words
 import java.io.File
@@ -38,6 +40,22 @@ class ExplainTest {
             val s = Search(books.getValue(lang))
             for (q in listOf(word, "where is the toilet", "gdzie jest toaleta")) s.find(q).let { assertTrue("$lang: $q gave ${it.ids.take(5)}", "2-74" in it.ids.take(20) && !it.close) }
         }
+    }
+
+    @Test fun pronunciationIsSpelledForEachLanguage() {
+        val says = mapOf("bg" to "джень  ДО-бри", "cy" to "jein  DO-bry", "de" to "dshenj  DO-bri", "es" to "dzheñ  DO-bri", "fr" to "djègn  DO-bré", "it" to "gegn  DO-bri", "ja" to "ヂェイン  ドーブルィ",
+            "nb" to "dzjenj  DÅ-bri", "nn" to "dzjenj  DÅ-bri", "pt-BR" to "djenh  DÓ-brê", "vi" to "jenh  ĐO-brư", "zh-Hans" to "jiên  DO-brrï")
+        val texts = english.phrases.values.flatMap { p -> p.forms(Me.ANY).map { it.text } } + english.dialogues.flatMap { d -> d.lines.flatMap { listOf(it.man, it.woman) } }
+        for (lang in books.keys) {
+            assertEquals(lang, says[lang], Respell.phrase("Dzień dobry", lang).text)
+            for (t in texts) {
+                val e = Respell.phrase(t); val r = Respell.phrase(t, lang)
+                assertEquals("$lang $t", e.text.split("  ").size, r.text.split("  ").size)
+                assertEquals("$lang $t", e.loud.size, r.loud.size)
+                assertTrue("$lang $t ${r.text}", r.loud.all { it.last < r.text.length } && Regex("[ąćęłńśźżʃʧʤ]").find(r.text) == null)
+            }
+        }
+        assertEquals(Respell.phrase("Dziękuję").text, Respell.phrase("Dziękuję", "pl").text)
     }
 
     @Test fun practiceOffersFourDifferentMeanings() {

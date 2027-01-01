@@ -192,7 +192,7 @@
     <string name="h_listen">听：点按一次为正常速度，两次为四分之三，三次为半速。</string>
     <string name="h_say">说：手机会听，并显示听懂了多少。它检查别人能否听懂您，而不是您的口音。</string>
     <string name="h_show">展示：让波兰语占满屏幕，举给别人看。</string>
-    <string name="h_like">读作：大致的英语式拼写。大写部分重读。“zh”像英语“measure”中的 s，“kh”像“loch”中的 ch。波兰语有成对的软音和硬音（ś 和 sz、ć 和 cz、ź 和 ż），这里拼写相同：发软音时请微笑并抬起舌头。</string>
+    <string name="h_like">读作：大致按汉语拼音拼写，没有声调。大写部分重读。“ê”像“夜”里的 e，“ï”像“是”里的 i，“rr”是弹舌音，单个“r”像“热”的声母。“z”像英语“zoo”中的 z，“v”像英语“very”中的 v。“b、d、g”要振动声带，“p、t、k”不送气。“x、q、j”是软音，“sh、ch、zh”是硬音。没有元音的辅音要读得短，不要加元音。</string>
     <string name="h_pan">Pan 和 Pani</string>
     <string name="h_pan_text">对陌生男士称 Pan，对陌生女士称 Pani。有些词还会随说话人而变化。请在设置中选择您的形式。</string>
     <string name="h_offline">没有互联网时</string>

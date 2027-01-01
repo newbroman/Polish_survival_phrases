@@ -192,7 +192,7 @@
     <string name="h_listen">Ouvir: uma vez para a velocidade normal, duas para três quartos, três para a metade.</string>
     <string name="h_say">Falar: o telefone ouve e mostra quanto entendeu. Ele confere se dá para entender você, não o seu sotaque.</string>
     <string name="h_show">Mostrar: enche a tela com o polonês, para mostrar a alguém.</string>
-    <string name="h_like">Pronuncia-se: uma grafia inglesa aproximada. A parte em maiúsculas é a tônica. “zh” soa como o s do inglês “measure”, e “kh” como o ch de “loch”. O polonês tem pares suaves e duros (ś e sz, ć e cz, ź e ż) que aqui se escrevem igual: para os suaves, sorria e levante a língua.</string>
+    <string name="h_like">Pronuncia-se: uma grafia aproximada em português. A parte em maiúsculas é a tônica; os acentos só mostram o som da vogal. “r” é sempre o de “caro”, mesmo no início, e “rr” é o de “carro”. “s” é sempre o de “sapo”, “w” é o de “web”, e “t” e “d” são secos, sem chiado. “ê” é mais fechado, quase um i. O polonês tem pares suaves e duros (ś e sz, ć e cz, ź e ż) que aqui se escrevem igual: para os suaves, sorria e levante a língua.</string>
     <string name="h_pan">Pan e Pani</string>
     <string name="h_pan_text">Estranhos são tratados por Pan (homem) ou Pani (mulher). Algumas palavras também mudam conforme quem fala. Escolha a sua forma em Configurações.</string>
     <string name="h_offline">Sem internet</string>

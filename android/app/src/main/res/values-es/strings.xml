@@ -192,7 +192,7 @@
     <string name="h_listen">Escuchar: una vez, velocidad normal; dos, tres cuartos; tres, la mitad.</string>
     <string name="h_say">Decir: el teléfono escucha y muestra cuánto entendió. Comprueba si se le entiende, no su acento.</string>
     <string name="h_show">Mostrar: llena la pantalla con el polaco para enseñárselo a alguien.</string>
-    <string name="h_like">Se dice así: una grafía inglesa aproximada. Las mayúsculas marcan la sílaba tónica. «zh» suena como la s del inglés «measure» y «kh» como la ch de «loch». El polaco tiene parejas suaves y duras (ś y sz, ć y cz, ź y ż) que aquí se escriben igual: para las suaves, sonría y levante la lengua.</string>
+    <string name="h_like">Se dice así: una grafía aproximada para hispanohablantes. Las mayúsculas marcan la sílaba tónica. «j» suena como en «jamón», «sh» como en «show» y «zh» como la y rioplatense de «yo», con voz. «z» es una s con zumbido, como en el inglés «zoo»; «v» se pronuncia con los dientes sobre el labio, y «w» como en «web». El polaco tiene parejas suaves y duras (ś y sz, ć y cz, ź y ż) que aquí se escriben igual: para las suaves, sonría y levante la lengua.</string>
     <string name="h_pan">Pan y Pani</string>
     <string name="h_pan_text">A los desconocidos se les llama Pan (a un hombre) o Pani (a una mujer). Algunas palabras también cambian según quién habla. Elija su forma en Ajustes.</string>
     <string name="h_offline">Sin internet</string>

@@ -192,7 +192,7 @@
     <string name="h_listen">Gwrando: unwaith am gyflymder arferol, ddwywaith am dri chwarter, deirgwaith am hanner.</string>
     <string name="h_say">Dweud: mae’r ffôn yn gwrando ac yn dangos faint a ddeallodd. Mae’n profi a oes modd eich deall, nid eich acen.</string>
     <string name="h_show">Dangos: mae’n llenwi’r sgrin â’r Bwyleg, i’w ddal o flaen rhywun.</string>
-    <string name="h_like">Ynganiad: sillafiad Saesneg bras. Mae’r pwyslais ar y rhan mewn priflythrennau. Mae “zh” yn swnio fel yr s yn y gair Saesneg “measure”, a “kh” fel ch yn “loch”. Mae gan Bwyleg barau meddal a chaled (ś ac sz, ć a cz, ź a ż) a sillafir yr un fath yma: ar gyfer y rhai meddal, gwenwch a chodwch y tafod.</string>
+    <string name="h_like">Ynganiad: sillafiad bras yn ôl sain y Gymraeg, felly “f” yw v ac “w” yw’r sain yn “cwm”. Mae’r pwyslais ar y rhan mewn priflythrennau. Mae “z” yn swnio fel yn y gair Saesneg “zoo”, “zh” fel yr s yn “measure” a “j” fel yn “jam”. Mae gan Bwyleg barau meddal a chaled (ś ac sz, ć a cz, ź a ż) a sillafir yr un fath yma: ar gyfer y rhai meddal, gwenwch a chodwch y tafod.</string>
     <string name="h_pan">Pan a Pani</string>
     <string name="h_pan_text">Cyferchir dieithriaid fel Pan (wrth ddyn) neu Pani (wrth fenyw). Mae rhai geiriau hefyd yn newid yn ôl pwy sy’n siarad. Dewiswch eich ffurf yn y Gosodiadau.</string>
     <string name="h_offline">Heb y rhyngrwyd</string>

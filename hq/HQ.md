@@ -6,7 +6,7 @@ Run by one app lead, a thread in Martin's app project.
 ## State, 1 January 2027
 - **Live web page** (`index.html`, v50.2): the old app. Merging anything that changes it to `main` changes the live page.
 - **New phrase book, web version** (`book/`, 51.0-preview.3): branch `claude/phrase-book-web`, pull request 1, not merged. Three outside reviews worked through.
-- **Android app** (`android/`, 0.2.0): native Kotlin, branch `claude/android-app`, pull request 3, on top of the web branch. Not on Google Play. Unit tests and emulator screen tests pass (5 languages, double text size, tablet, sideways). Impeccable native audit: 15/20, after fixes 18/20 (own scoring; no screen reader or real phone).
+- **Android app** (`android/`, 0.3.0): native Kotlin, branch `claude/android-app`, pull request 3, on top of the web branch. Not on Google Play. Unit tests and emulator screen tests pass (5 languages, double text size, tablet, sideways). Impeccable native audit: 15/20, after fixes 18/20 (own scoring; no screen reader or real phone).
 - **Google Play video**: `android/store/video/`, 45 seconds, captions and music without a voice. Not on YouTube.
 
 ## Decisions (Martin)
@@ -20,7 +20,7 @@ Run by one app lead, a thread in Martin's app project.
 | 1 Jan 2027 | The explanations are translated too: 12 languages, `android/tools/booktext.py`. |
 
 ## Defaults chosen by the lead, Martin to confirm
-- Under Polish menus the phrases are explained in English. The "Say it like" spelling stays English-style in every language.
+- Under Polish menus the phrases are explained in English. "Say it like" is spelled for the reader's own language (Martin, 1 Jan 2027: "make the phonetics for the other languages"): worked out by `core/Respell.kt` (sounds, stress) and `core/Spelling.kt` (one table per language; Japanese in kana, Chinese in pinyin style). Polish menus keep the English spelling.
 - Without an OpenAI key (or when it fails), translation opens Google Translate with the text filled in. No translation library inside the app.
 - Supporter tiers £1.99, £4.99, £9.99, unlocking nothing (`supporter_small`, `supporter_medium`, `supporter_large`).
 - Video: 45 seconds, captions and music, no spoken voice.

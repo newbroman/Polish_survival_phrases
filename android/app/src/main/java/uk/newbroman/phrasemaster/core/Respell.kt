@@ -2,26 +2,36 @@ package uk.newbroman.phrasemaster.core
 
 import java.util.Locale
 
+/** One line of "Say it like", and which parts of it are stressed. */
+class Sounded(val text: String, val loud: List<IntRange>)
+
 /**
- * "Say it like": an English-style spelling worked out from Polish spelling rules, with the stressed part in
- * capitals. A guide, not phonetics. The same rules as book/src/app.js; ParityTest compares every phrase.
+ * "Say it like": a spelling for the reader's own language, worked out from Polish spelling rules, with the stressed part
+ * in capitals. A guide, not phonetics. This file finds the sounds, the syllables and the stress; core/Spelling.kt
+ * writes them for each language. In English it answers as book/src/app.js does; ParityTest compares every phrase.
  */
 object Respell {
-    private val SOUND = listOf("szcz" to "sh+ch", "dzi" to "j~", "dź" to "j", "dż" to "j", "dz" to "dz", "ch" to "h", "cz" to "ch", "sz" to "sh", "rz" to "rz",
-        "ci" to "ch~", "si" to "sh~", "zi" to "zh~", "ni" to "n~", "ć" to "ch", "ś" to "sh", "ź" to "zh", "ż" to "zh", "ń" to "ny",
-        "c" to "ts", "j" to "y", "w" to "v", "ł" to "w", "h" to "h", "x" to "ks", "v" to "v", "q" to "k")
-    private val VOWEL = mapOf('a' to "ah", 'e' to "eh", 'i' to "ee", 'o' to "oh", 'ó' to "oo", 'u' to "oo", 'y' to "ih", 'ą' to "on", 'ę' to "en")
-    private val DULL = mapOf("b" to "p", "d" to "t", "g" to "k", "v" to "f", "z" to "s", "zh" to "sh", "j" to "ch", "dz" to "ts")
-    private val VOICELESS = setOf("p", "t", "k", "f", "s", "sh", "ch", "ts", "h", "ks")
-    private val ODD = mapOf("wifi" to "WEE-fee", "wi-fi" to "WEE-fee", "taxi" to "TAHK-see", "tak" to "tahk", "sim" to "seem", "jabłko" to "YAHP-koh", "rock" to "rohk",
-        "jazz" to "jehs", "reggae" to "REH-geh", "playlista" to "play-LEES-tah", "popcorn" to "POHP-korn", "weekend" to "WEE-kent", "router" to "ROO-tehr",
-        "powerbank" to "POW-ehr-bahnk", "e-mail" to "EE-mayl", "email" to "EE-mayl", "snowboard" to "SNOH-bort", "lunch" to "lahnch", "roaming" to "ROH-meeng",
-        "hotspot" to "HOHT-spoht", "podcast" to "POHT-kahst", "diesel" to "DEE-zehl", "disco" to "DEES-koh", "single" to "SEEN-gehl")
+    /** a consonant or a vowel, named by its usual Polish letters; "ni" is ń before an i that is the vowel, "j" also the i of "pies" */
+    class S(var c: String? = null, val v: String? = null)
+
+    private val SOUND = listOf("szcz" to "sz+cz", "dzi" to "dź~", "dź" to "dź", "dż" to "dż", "dz" to "dz", "ch" to "h", "cz" to "cz", "sz" to "sz", "rz" to "rz",
+        "ci" to "ć~", "si" to "ś~", "zi" to "ź~", "ni" to "ni~", "v" to "w", "q" to "k") + listOf("ć", "ś", "ź", "ż", "ń", "c", "j", "w", "ł", "h", "x").map { it to it }
+    private const val VOWELS = "aeiouyóąę"
+    private val DULL = mapOf("b" to "p", "d" to "t", "g" to "k", "w" to "f", "z" to "s", "ż" to "sz", "ź" to "ś", "dż" to "cz", "dź" to "ć", "dz" to "c")
+    private val VOICELESS = setOf("p", "t", "k", "f", "s", "sz", "ś", "cz", "ć", "c", "h", "x")
+    /** words not said as they are written: in English, and in Polish letters for the other languages (an apostrophe keeps s and i apart) */
+    private val ODD = mapOf("wifi" to ("WEE-fee" to "łifi"), "wi-fi" to ("WEE-fee" to "łifi"), "taxi" to ("TAHK-see" to "taks'i"), "tak" to ("tahk" to "tak"), "sim" to ("seem" to "s'im"),
+        "jabłko" to ("YAHP-koh" to "japko"), "rock" to ("rohk" to "rok"), "jazz" to ("jehs" to "dżez"), "reggae" to ("REH-geh" to "rege"), "playlista" to ("play-LEES-tah" to "plejlista"),
+        "popcorn" to ("POHP-korn" to "popkorn"), "weekend" to ("WEE-kent" to "łikend"), "router" to ("ROO-tehr" to "ruter"), "powerbank" to ("POW-ehr-bahnk" to "pałerbank"),
+        "e-mail" to ("EE-mayl" to "imejl"), "email" to ("EE-mayl" to "imejl"), "snowboard" to ("SNOH-bort" to "snołbord"), "lunch" to ("lahnch" to "lancz"), "roaming" to ("ROH-meeng" to "roming"),
+        "hotspot" to ("HOHT-spoht" to "hotspot"), "podcast" to ("POHT-kahst" to "podkast"), "diesel" to ("DEE-zehl" to "dizel"), "disco" to ("DEES-koh" to "disko"), "single" to ("SEEN-gehl" to "s'ingel"),
+        "singlem" to ("SEEN-glehm" to "s'inglem"), "singielką" to ("seen-GYEHL-kon" to "s'ingielką"))
     /** initials said letter by letter; others, such as PESEL and ZUS, are said as words */
     private val INITIALS = Regex("^(USB|QR|[BCDFGHJKLŁMNPRSTVWXZ]{2,5})$")
-    private val NAMES = mapOf('A' to "ah", 'B' to "beh", 'C' to "tseh", 'D' to "deh", 'E' to "eh", 'F' to "ehf", 'G' to "gyeh", 'H' to "hah", 'I' to "ee", 'J' to "yoht",
-        'K' to "kah", 'L' to "ehl", 'Ł' to "ehw", 'M' to "ehm", 'N' to "ehn", 'O' to "oh", 'P' to "peh", 'Q' to "koo", 'R' to "ehr", 'S' to "ehs", 'T' to "teh",
-        'U' to "oo", 'V' to "fow", 'W' to "voo", 'X' to "eeks", 'Y' to "EEG-rehk", 'Z' to "zeht")
+    private val NAMES = mapOf('A' to "a", 'B' to "be", 'C' to "ce", 'D' to "de", 'E' to "e", 'F' to "ef", 'G' to "gie", 'H' to "ha", 'I' to "i", 'J' to "jot",
+        'K' to "ka", 'L' to "el", 'Ł' to "eł", 'M' to "em", 'N' to "en", 'O' to "o", 'P' to "pe", 'Q' to "ku", 'R' to "er", 'S' to "es", 'T' to "te",
+        'U' to "u", 'V' to "fał", 'W' to "wu", 'X' to "iks", 'Y' to "igrek", 'Z' to "zet")
+    private val ENGLISH_NAMES = mapOf('J' to "yoht", 'V' to "fow", 'W' to "voo", 'Y' to "EEG-rehk")
     private val NOT_AU = Regex("^(nauk|nauc|zauf|zauw)")
     private val THIRD = Regex("(yka|ika|yki|iki|ykę|ikę|yką|iką|yko|iko|liśmy|łyśmy|liście|łyście)$")
     private val WOULD = Regex("(?:ł[aoy]?|li)by(m|ś|śmy|ście)?$")
@@ -29,25 +39,23 @@ object Respell {
     private val EMERGENCY = Regex("(?<![A-Za-z0-9_])112(?![A-Za-z0-9_])")
     private val FIGURE = Regex("[0-9]")
 
-    /** a consonant sound or a vowel sound */
-    private class S(var c: String? = null, val v: String? = null)
+    private class Word(val syllables: List<List<S>>, val loud: Int)
 
-    fun word(word: String): String? {
-        val w = word.lowercase(Locale.ROOT)
-        ODD[w]?.let { return it }
+    private fun sounds(w: String): List<S>? {
         val s = ArrayList<S>()
         var i = 0
         while (i < w.length) {
             val ch = w[i]
-            val vowel = VOWEL[ch]
-            if (vowel != null) {
-                if (w.startsWith("au", i) && !NOT_AU.containsMatchIn(w)) { s += S(v = "ow"); i += 2; continue }
+            if (ch == '\'') { i++; continue }
+            if (ch in VOWELS) {
+                if (w.startsWith("au", i) && !NOT_AU.containsMatchIn(w)) { s += S(v = "au"); i += 2; continue }
                 val next = w.getOrNull(i + 1)
-                if (ch == 'i' && next != null && next in VOWEL && s.isNotEmpty() && s.last().v == null) { s += S("y"); i++; continue }
+                if (ch == 'i' && next != null && next in VOWELS && s.isNotEmpty() && s.last().v == null) { s += S("j"); i++; continue }
                 s += S(v = when (ch) {
-                    'ą' -> if (next == 'p' || next == 'b') "om" else if (next == 'l' || next == 'ł') "oh" else "on"
-                    'ę' -> if (next == 'p' || next == 'b') "em" else if (next == null || next == 'l' || next == 'ł') "eh" else "en"
-                    else -> vowel
+                    'ą' -> if (next == 'p' || next == 'b') "ąm" else if (next == 'l' || next == 'ł') "o" else "ą"
+                    'ę' -> if (next == 'p' || next == 'b') "ęm" else if (next == null || next == 'l' || next == 'ł') "e" else "ę"
+                    'ó' -> "u"
+                    else -> ch.toString()
                 })
                 i++; continue
             }
@@ -57,12 +65,12 @@ object Respell {
             i += hit.first.length
             if (out.endsWith("~")) { // a soft sound written with i: the i is a vowel only when none follows
                 out = out.dropLast(1)
-                if (w.getOrNull(i) !in VOWEL) { s += S(out); s += S(v = "ee"); continue }
-                if (out == "n") out = "ny"
+                if (i >= w.length || w[i] !in VOWELS) { s += S(out); s += S(v = "i"); continue }
+                if (out == "ni") out = "ń"
             }
             val before = s.lastOrNull()?.c
-            if (out == "rz") out = if (before in VOICELESS) "sh" else "zh"
-            if (out == "v" && before in VOICELESS) out = "f"
+            if (out == "rz") out = if (before in VOICELESS) "sz" else "ż"
+            if (out == "w" && before in VOICELESS) out = "f"
             out.split('+').forEach { s += S(it) }
         }
         for (k in s.indices.reversed()) { // voiced sounds go dull at the end and before dull ones
@@ -70,56 +78,77 @@ object Respell {
             val dull = DULL[s[k].c] ?: continue
             if (n == null || n.c in VOICELESS) s[k].c = dull
         }
-        // so that s + h isn't read as "sh", and ah + h is heard at all
-        s.forEachIndexed { k, x ->
-            val prev = s.getOrNull(k - 1)
-            if (x.c == "h" && (prev?.c in setOf("s", "z", "t", "c", "k", "p") || (prev?.v != null && s.getOrNull(k + 1)?.v == null))) x.c = "kh"
-        }
+        return s
+    }
+
+    private fun cut(s: List<S>, w: String, first: Boolean): Word {
         val at = s.indices.filter { s[it].v != null }
-        if (at.isEmpty()) return s.joinToString("") { it.c!! }
+        if (at.isEmpty()) return Word(listOf(s), -1)
         val cuts = arrayListOf(0)
         for (k in 1 until at.size) {
             val from = at[k - 1] + 1; val to = at[k]; val n = to - from
             var cut = if (n <= 1) from else to - 1
             if (n >= 2) {
                 val a = s[to - 2].c!!; val b = s[to - 1].c!!
-                val glide = setOf("r", "l", "w", "y")
-                if ((b in glide && a !in glide && a !in setOf("n", "m", "ny")) || (a in setOf("s", "sh") && b in setOf("t", "p", "k", "ch")) ||
-                    (b == "sh" && a in setOf("p", "t", "k")) || (b == "y" && a != "y")) cut = to - 2
+                val glide = setOf("r", "l", "ł", "j")
+                if ((b in glide && a !in glide && a !in setOf("n", "m", "ń")) || (a in setOf("s", "sz", "ś") && b in setOf("t", "p", "k", "cz", "ć")) ||
+                    (b in setOf("sz", "ś") && a in setOf("p", "t", "k")) || (b == "j" && a != "j")) cut = to - 2
             }
             cuts += cut
         }
-        val syl = cuts.mapIndexed { k, c -> s.subList(c, cuts.getOrElse(k + 1) { s.size }).joinToString("") { it.v ?: it.c!! } }
-        var hitAt = syl.size - 2
-        if (syl.size > 2 && THIRD.containsMatchIn(w)) hitAt--
+        val syl = cuts.mapIndexed { k, c -> s.subList(c, cuts.getOrElse(k + 1) { s.size }) }
+        var loud = if (first) 0 else syl.size - 2
+        if (syl.size > 2 && THIRD.containsMatchIn(w)) loud--
         // "would" endings don't count for stress: CHCIAłabym, ZROBiłbym, CHCIElibyśmy
         val would = WOULD.find(w)
-        if (would != null && syl.size > 2) hitAt = maxOf(0, syl.size - if (would.groupValues[1] in setOf("śmy", "ście")) 4 else 3)
-        return syl.mapIndexed { k, x -> if (k == hitAt) x.uppercase(Locale.ROOT) else x }.joinToString("-")
+        if (would != null && syl.size > 2) loud = maxOf(0, syl.size - if (would.groupValues[1] in setOf("śmy", "ście")) 4 else 3)
+        return Word(syl, loud)
     }
 
     /** the whole phrase, with two spaces between words; empty when it holds figures or a letter that isn't Polish */
-    fun phrase(phrase: String): String {
+    fun phrase(phrase: String, lang: String = "en"): Sounded {
+        val none = Sounded("", emptyList())
         val text = phrase.replace(EMERGENCY, "sto dwanaście")
-        if (FIGURE.containsMatchIn(text)) return ""
-        val out = ArrayList<String>()
+        if (FIGURE.containsMatchIn(text)) return none
+        val spell = Spelling.of(lang)
+        val out = StringBuilder(); val loud = ArrayList<IntRange>()
+        fun add(t: String, stressed: Boolean) {
+            val x = if (stressed) t.uppercase(Locale.ROOT) else t
+            if (stressed) loud += out.length until out.length + x.length
+            out.append(x)
+        }
+        fun gap() { if (out.isNotEmpty() && out.last() != ' ') out.append("  ") }
+        fun add(w: Word) = w.syllables.forEachIndexed { k, x ->
+            if (k > 0) out.append(spell.join)
+            add(spell.syllable(x, w.syllables.getOrNull(k - 1)?.last(), k == w.loud), k == w.loud)
+        }
         var lead = ""
         for (m in LETTERS.findAll(Words.speakable(text))) {
-            val raw = m.value
+            val raw = m.value; val low = raw.lowercase(Locale.ROOT)
             if (INITIALS.matches(raw)) {
-                out += raw.mapIndexed { i, l -> NAMES.getValue(l).let { if (i == raw.length - 1) it.uppercase(Locale.ROOT) else it } }.joinToString("-")
+                gap()
+                raw.forEachIndexed { i, l ->
+                    val last = i == raw.length - 1
+                    if (i > 0) out.append(spell.join)
+                    val own = if (lang == "en") ENGLISH_NAMES[l] else null
+                    if (own != null) add(own, last) else cut(sounds(NAMES.getValue(l))!!, "", false).let { w ->
+                        add(w.syllables.withIndex().joinToString("") { (k, x) -> spell.syllable(x, w.syllables.getOrNull(k - 1)?.last(), last) }, last)
+                    }
+                }
                 continue
             }
-            val bits = if (raw.lowercase(Locale.ROOT) in ODD) listOf(word(raw)) else raw.split('-').filter { it.isNotEmpty() }.map { word(it) }
-            if (null in bits) return ""
-            val r = bits.joinToString(" ")
-            if (raw.length == 1 && raw[0] in "wzWZ") { lead = if (raw[0] in "wW") "v" else "z"; continue }
+            if (low == "w" || low == "z") { lead = low; continue }
+            val odd = ODD[low]
+            val bits = (if (odd != null) listOf(odd.second) else low.split('-').filter { it.isNotEmpty() }).map { cut(sounds(it) ?: return none, it, low == "powerbank") }
+            gap()
             if (lead.isNotEmpty()) {
-                val dull = r.take(2).lowercase(Locale.ROOT) in VOICELESS || r.take(1).lowercase(Locale.ROOT) in VOICELESS
-                out += (if (dull) DULL.getValue(lead) else lead) + " " + r
+                val dull = bits.first().syllables.first().first().c in VOICELESS
+                out.append(spell.syllable(listOf(S(if (dull) DULL.getValue(lead) else lead)), null, false)).append(' ')
                 lead = ""
-            } else out += r
+            }
+            if (odd != null && lang == "en") odd.first.split('-').forEachIndexed { k, x -> if (k > 0) out.append('-'); add(x.lowercase(Locale.ROOT), x[0].isUpperCase()) }
+            else bits.forEachIndexed { k, w -> if (k > 0) out.append(' '); add(w) }
         }
-        return out.joinToString("  ")
+        return Sounded(out.toString(), loud)
     }
 }
