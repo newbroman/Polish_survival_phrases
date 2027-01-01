@@ -22,7 +22,7 @@ defaults:
     working-directory: android
 jobs:
   pictures:
-    if: ${{ inputs.pictures || contains(github.event.head_commit.message, '[pictures]') }}
+    if: ${{ inputs.pictures || contains(github.event.head_commit.message, '[pictures]') || contains(github.event.head_commit.message, '[film]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
