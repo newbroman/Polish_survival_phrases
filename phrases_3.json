@@ -610,12 +610,17 @@
     {
       "id": "3-61",
       "category": "Taxi & Ride Apps",
-      "pl": "Otworzyć bagażnik?",
-      "en": "Open the trunk?",
+      "pl": "Czy może Pan/Pani otworzyć bagażnik?",
+      "en": "Can you open the boot / trunk?",
       "level": 3,
-      "gender": null,
+      "gender": "both",
+      "genderOf": "listener",
+      "variants": {
+        "m": "Czy może Pan otworzyć bagażnik?",
+        "f": "Czy może Pani otworzyć bagażnik?"
+      },
       "emoji": "🧳",
-      "note": "Ask this if you have luggage and need the taxi driver to pop the trunk."
+      "note": "Ask a taxi driver this if you have luggage. Pan to a man, Pani to a woman."
     },
     {
       "id": "3-62",

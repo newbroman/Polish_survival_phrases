@@ -56,12 +56,12 @@
     {
       "id": "11-06",
       "category": "Greetings",
-      "pl": "Cześć (goodbye)",
+      "pl": "Cześć, na razie",
       "en": "Bye (informal)",
       "level": 11,
       "gender": null,
       "emoji": "✌️",
-      "note": "Same word as the hello: cześć works both ways, but only with friends."
+      "note": "Cześć works for both hello and goodbye, but only with friends. 'Na razie' means 'for now'."
     },
     {
       "id": "11-07",

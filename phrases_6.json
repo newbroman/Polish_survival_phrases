@@ -106,7 +106,7 @@
     {
       "id": "6-11",
       "category": "Check-in",
-      "pl": "Proszę dowód tożsamości",
+      "pl": "Poproszę dowód tożsamości",
       "en": "ID, please",
       "level": 6,
       "gender": null,
@@ -137,7 +137,7 @@
       "id": "6-14",
       "category": "Check-in",
       "pl": "Doba hotelowa",
-      "en": "Check-in/out times",
+      "en": "Hotel day (check-in to check-out)",
       "level": 6,
       "gender": null,
       "emoji": "🕰️",

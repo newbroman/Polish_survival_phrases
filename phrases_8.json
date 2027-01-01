@@ -325,7 +325,7 @@
       "level": 8,
       "gender": null,
       "emoji": "💶",
-      "note": "Many sections of the A1, A2, and A4 highways are toll roads."
+      "note": "Cars pay on the privately run parts of the A1, A2 and A4. State motorways are free for cars."
     },
     {
       "id": "8-33",
@@ -345,7 +345,7 @@
       "level": 8,
       "gender": null,
       "emoji": "📱",
-      "note": "Poland's digital toll collection system. You often need the app for state-owned roads."
+      "note": "Poland's electronic toll system, for vehicles over 3.5 tonnes. An ordinary car does not need it."
     },
     {
       "id": "8-35",
