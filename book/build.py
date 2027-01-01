@@ -17,7 +17,7 @@ import unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SRC = os.path.join(HERE, "src")
-VERSION = "50.0-preview.1"
+VERSION = "51.0-preview.1"
 
 ALL = "*"  # every category of a level, in file order, each as its own section
 
