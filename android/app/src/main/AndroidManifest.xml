@@ -27,6 +27,7 @@
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/Phrases"
+        android:enableOnBackInvokedCallback="true"
         android:supportsRtl="true"
         tools:targetApi="36">
         <activity

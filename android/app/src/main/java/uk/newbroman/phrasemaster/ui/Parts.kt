@@ -8,6 +8,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -80,14 +82,14 @@ fun titleOf(id: String): Int = when (id) {
 
 /** A screen: the title bar, then a scrolling list in a column no wider than is easy to read. */
 @Composable
-fun Screen(title: String, back: (() -> Unit)? = null, big: Boolean = back == null, settings: (() -> Unit)? = null, content: LazyListScope.() -> Unit) {
+fun Screen(title: String, back: (() -> Unit)? = null, big: Boolean = back == null, settings: (() -> Unit)? = null, state: LazyListState = rememberLazyListState(), content: LazyListScope.() -> Unit) {
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
             if (back != null) IconButton(back, Modifier.offset(x = (-12).dp)) { Icon(painterResource(R.drawable.ic_arrow_left), stringResource(R.string.back)) }
             Text(title, Modifier.weight(1f).offset(x = if (back != null) (-8).dp else 0.dp).padding(vertical = 6.dp).semantics { heading() }, style = if (big) Type.h1 else Type.title)
             if (settings != null) IconButton(settings, Modifier.offset(x = 12.dp)) { Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.settings)) }
         }
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 4.dp, bottom = 32.dp), content = content)
+        LazyColumn(Modifier.fillMaxSize(), state, contentPadding = PaddingValues(top = 4.dp, bottom = 32.dp), content = content)
     }
 }
 

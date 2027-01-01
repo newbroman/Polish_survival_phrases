@@ -5,10 +5,15 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -51,7 +56,16 @@ fun TalkScreen(model: AppModel, book: Book, id: String) {
     val s = LocalSigns.current
     val me = model.st.me
     val say = rememberSay(model)
-    Screen(d.title, model::back) {
+    // the next turn comes into view, with the answer just given above it
+    val place = rememberLazyListState()
+    var shownAt by rememberSaveable(id) { mutableIntStateOf(scene.at) }
+    LaunchedEffect(scene.at) {
+        if (shownAt == scene.at) return@LaunchedEffect
+        val before = if (scene.at < shownAt) 0 else (if (scene.at < d.lines.size && d.lines.any { it.varies }) 2 else 1) + scene.at - 1
+        shownAt = scene.at
+        place.animateScrollToItem(before.coerceAtLeast(0))
+    }
+    Screen(d.title, model::back, state = place) {
         item { Lead(d.setting) }
         if (scene.at < d.lines.size && d.lines.any { it.varies }) item {
             Column(Modifier.padding(bottom = 20.dp)) {
@@ -144,7 +158,9 @@ fun QuizScreen(model: AppModel, book: Book) {
     val n = q.ids.size
     val say = rememberSay(model)
     LaunchedEffect(q.ids, q.at) { if (q.hear) { delay(700); model.hearQuiz() } } // lets a screen reader say the heading first
-    Screen(stringResource(R.string.tab_practise), model::back) {
+    val place = rememberLazyListState()
+    LaunchedEffect(q.at) { place.scrollToItem(0) }
+    Screen(stringResource(R.string.tab_practise), model::back, state = place) {
         val p = q.ids.getOrNull(q.at)?.let { model.phrase(it) }
         if (p == null) {
             item {

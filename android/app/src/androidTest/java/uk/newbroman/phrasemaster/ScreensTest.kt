@@ -80,7 +80,7 @@ class ScreensTest {
         var turns = 0
         while (model.scene!!.at < d.lines.size) { ui { model.nextLine(d) }; turns++ }
         assertEquals(d.lines.count { it.mine }, turns)
-        compose.onNode(hasScrollAction()).performScrollToNode(hasText("That's the whole scene."))
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("That's the whole scene.")); picture("08b-dialogue-end")
     }
 
     @Test fun quizKeepsScore() {

@@ -16,10 +16,10 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -52,7 +52,7 @@ fun dial112(): () -> Unit {
 }
 /** how many boards fit side by side: fewer on a narrow phone with large letters */
 @Composable private fun boardsAcross(): Int {
-    val w = LocalConfiguration.current.screenWidthDp; val scale = LocalDensity.current.fontScale
+    val w = pageWidth(); val scale = LocalDensity.current.fontScale
     return if (w / scale < 230) 1 else if (w / scale < 560) 2 else 3
 }
 
@@ -62,7 +62,7 @@ fun HomeScreen(model: AppModel, book: Book) {
     val search = model.search
     val titles = book.situations.flatMap { listOf(it.id to stringResource(titleOf(it.id)), it.id to it.title) }
     var found by remember { mutableStateOf<Pair<Search.Found, List<String>>?>(null) }
-    var all by remember(model.query) { mutableStateOf(false) }
+    var all by rememberSaveable(model.query) { mutableStateOf(false) }
     val typed = model.query.isNotBlank()
     LaunchedEffect(model.query, search) {
         val q = model.query
@@ -72,7 +72,7 @@ fun HomeScreen(model: AppModel, book: Book) {
     // one size for all the boards, so that the longest word in any language fits without being broken
     val density = LocalDensity.current
     val measure = rememberMeasurer()
-    val wide = with(density) { ((minOf(LocalConfiguration.current.screenWidthDp, 736) - 32 - 10 * (across - 1)) / across - 38).dp.roundToPx() }
+    val wide = with(density) { ((minOf(pageWidth(), 736) - 32 - 10 * (across - 1)) / across - 38).dp.roundToPx() }
     val names = book.situations.filter { it.group == "travel" }.map { title(it) }
     val sign = remember(names, wide, density.fontScale) {
         names.map { fitted(measure, AnnotatedString(it), Type.sign, wide, Int.MAX_VALUE, 11, (18 * density.fontScale).toInt(), density.fontScale) }.minBy { it.fontSize.value }
@@ -165,7 +165,7 @@ fun SituationScreen(model: AppModel, book: Book, id: String) {
     val single = { p: String -> book.phrases.getValue(p).single }
     val words = x.ids.count(single)
     val split = id !in setOf("signs", "time", "sounds", "emergency") && words > 7 && x.ids.size - words > 7
-    var onlyWords by remember { mutableStateOf(false) }
+    var onlyWords by rememberSaveable { mutableStateOf(false) }
     val sections = x.sections.map { s -> s.copy(ids = s.ids.filter { !split || single(it) == onlyWords }) }.filter { it.ids.isNotEmpty() }
     val list = sections.flatMap { it.ids }.distinct()
     val talks = book.dialogues.filter { it.situation == id }

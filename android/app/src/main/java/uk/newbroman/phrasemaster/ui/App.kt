@@ -3,6 +3,8 @@ package uk.newbroman.phrasemaster.ui
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -53,7 +56,10 @@ fun App(model: AppModel, support: Support, supportVersion: Int) {
         Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             val kept = rememberSaveableStateHolder()
             val place = "${model.nav.size}|$route"
-            Column(Modifier.fillMaxSize()) {
+            val side = LocalConfiguration.current.screenWidthDp >= WIDE
+            Row(Modifier.fillMaxSize()) {
+            if (side && !show) Tabs(model, route, true)
+            Column(Modifier.weight(1f).fillMaxHeight()) {
                 Box(Modifier.weight(1f).fillMaxWidth(), Alignment.TopCenter) {
                     Box(Modifier.widthIn(max = 736.dp).fillMaxSize()) {
                         kept.SaveableStateProvider(place) {
@@ -81,8 +87,9 @@ fun App(model: AppModel, support: Support, supportVersion: Int) {
                 }
                 if (!show) {
                     PlayerBar(model)
-                    if (!WindowInsets.isImeVisible) Tabs(model, route)
+                    if (!side && !WindowInsets.isImeVisible) Tabs(model, route, false)
                 }
+            }
             }
             // a screen left behind forgets its place; the ones underneath keep theirs
             val places = model.nav.mapIndexed { i, r -> "${i + 1}|$r" }
@@ -113,26 +120,33 @@ private fun PlayerBar(model: AppModel) {
     }
 }
 
+/** from this width on, the tabs stand at the side */
+private const val WIDE = 600
+private const val RAIL = 104
+@Composable fun pageWidth(): Int { val w = LocalConfiguration.current.screenWidthDp; return if (w >= WIDE) w - RAIL else w }
+
 @Composable
-private fun Tabs(model: AppModel, route: String) {
+private fun Tabs(model: AppModel, route: String, side: Boolean) {
     val s = LocalSigns.current
-    val flat = LocalConfiguration.current.screenHeightDp < 480
     val here = model.nav.drop(1).firstOrNull()?.takeIf { it in setOf("talks", "practise", "saved") } ?: when (route.substringBefore('/')) { "t" -> "talks"; "settings", "help" -> ""; else -> "home" }
-    Column {
-        Divider()
-        Row(Modifier.fillMaxWidth().selectableGroup(), Arrangement.Center) {
-            for ((to, icon, name) in listOf(Triple("home", R.drawable.ic_search, R.string.tab_phrases), Triple("talks", R.drawable.ic_messages_square, R.string.tab_dialogues),
-                Triple("practise", R.drawable.ic_dumbbell, R.string.tab_practise), Triple("saved", R.drawable.ic_bookmark, R.string.tab_saved))) {
-                val on = to == here
-                val ink = if (on) s.link else s.soft
-                val m = Modifier.weight(1f).widthIn(max = 176.dp).selectable(on, role = Role.Tab) { model.tab(to) }
-                    .drawBehind { if (on) drawRect(s.link, size = size.copy(height = 4.dp.toPx())) }
-                val word = @Composable { BasicText(stringResource(name), style = Type.label.copy(color = ink, textAlign = TextAlign.Center), maxLines = 1, autoSize = TextAutoSize.StepBased(9.sp, 15.sp, 0.5.sp)) }
-                CompositionLocalProvider(LocalContentColor provides ink) {
-                    if (flat) Row(m.heightIn(min = 48.dp).padding(4.dp), Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) { Ico(icon); word() }
-                    else Column(m.heightIn(min = 64.dp).padding(horizontal = 2.dp).padding(top = 10.dp, bottom = 8.dp), Arrangement.spacedBy(2.dp), Alignment.CenterHorizontally) { Ico(icon); word() }
-                }
+    val tab = @Composable { m: Modifier, to: String, icon: Int, name: Int ->
+        val on = to == here
+        val ink = if (on) s.link else s.soft
+        CompositionLocalProvider(LocalContentColor provides ink) {
+            Column(m.selectable(on, role = Role.Tab) { model.tab(to) }
+                .drawBehind { if (on) drawRect(s.link, size = if (side) size.copy(width = 4.dp.toPx()) else size.copy(height = 4.dp.toPx())) }
+                .heightIn(min = 64.dp).padding(horizontal = if (side) 6.dp else 2.dp).padding(top = 10.dp, bottom = 8.dp), Arrangement.spacedBy(2.dp), Alignment.CenterHorizontally) {
+                Ico(icon)
+                BasicText(stringResource(name), style = Type.label.copy(color = ink, textAlign = TextAlign.Center), maxLines = 1, autoSize = TextAutoSize.StepBased(9.sp, 15.sp, 0.5.sp))
             }
         }
+    }
+    val all = listOf(Triple("home", R.drawable.ic_search, R.string.tab_phrases), Triple("talks", R.drawable.ic_messages_square, R.string.tab_dialogues),
+        Triple("practise", R.drawable.ic_dumbbell, R.string.tab_practise), Triple("saved", R.drawable.ic_bookmark, R.string.tab_saved))
+    if (side) Column(Modifier.width(RAIL.dp).fillMaxHeight().drawBehind { drawRect(s.line, Offset(size.width - 1.dp.toPx(), 0f), size.copy(width = 1.dp.toPx())) }
+        .verticalScroll(rememberScrollState()).selectableGroup().padding(top = 8.dp), Arrangement.spacedBy(8.dp)) { for ((to, icon, name) in all) tab(Modifier.fillMaxWidth(), to, icon, name) }
+    else Column {
+        Divider()
+        Row(Modifier.fillMaxWidth().selectableGroup(), Arrangement.Center) { for ((to, icon, name) in all) tab(Modifier.weight(1f), to, icon, name) }
     }
 }

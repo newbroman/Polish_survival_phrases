@@ -42,6 +42,10 @@ APP=uk.newbroman.phrasemaster.debug
 tour() { adb shell am instrument -w -e class uk.newbroman.phrasemaster.TourTest -e tag "$1" $APP.test/androidx.test.runner.AndroidJUnitRunner | tail -3; }
 for l in de bg ja vi; do adb shell cmd locale set-app-locales $APP --user current --locales $l; tour $l; done
 adb shell cmd locale set-app-locales $APP --user current --locales en-GB; adb shell settings put system font_scale 2.0; tour large
+adb shell settings put system font_scale 1.15
+adb shell wm size 1600x2560; adb shell wm density 320; tour tablet
+adb shell wm size 1800x900; adb shell wm density 320; tour landscape
+adb shell wm size reset; adb shell wm density reset
 adb pull /data/local/tmp/pictures . || true
 for f in pictures/*.png; do
   [ -e "$f" ] || continue
