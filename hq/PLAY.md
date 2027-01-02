@@ -4,7 +4,7 @@ Martin, 1 January 2027, after trying 0.3.0 on a phone: "it works please publish"
 App ID `uk.newbroman.phrasemaster`, free, default language en-GB, app (not game), category Education, contact hollingham.apps@gmail.com, all countries.
 
 ## Order
-Done on 2 January 2027: steps 1 to 5. Left: 6 and 7.
+All done on 2 January 2027. The next versions: Release on internal, then promote to production with status completed.
 
 1. Repository secrets: `UPLOAD_KEYSTORE_B64`, `UPLOAD_KEYSTORE_PASS`, `PLAY_SERVICE_ACCOUNT_JSON`. Keys: L14 `~/keys/phrasemaster/`. Martin.
 2. Merge pull requests 1 and 3: GitHub only offers the release workflows, and Pages only shows `privacy.html`, from `main`.
