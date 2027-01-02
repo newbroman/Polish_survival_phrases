@@ -2,8 +2,6 @@
 # which R8 does not touch. Nothing is sent to Google Play.
 name: Open the release build
 on:
-  push:
-    branches: [claude/open-release]
   workflow_dispatch:
 permissions:
   contents: read
