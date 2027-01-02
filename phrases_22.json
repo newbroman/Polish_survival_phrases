@@ -61,7 +61,7 @@
     {
       "id": "22-06",
       "category": "Guidance & Direction",
-      "pl": "Nie wiem jak to zrobić",
+      "pl": "Nie wiem, jak to zrobić",
       "en": "I don't know how to do this",
       "level": 22,
       "gender": null,
@@ -132,7 +132,7 @@
       "id": "22-13",
       "category": "Advice & Feedback",
       "pl": "Co polecasz?",
-      "en": "What do you recommend?",
+      "en": "What do you recommend? (informal)",
       "level": 22,
       "gender": null,
       "emoji": "⭐",
@@ -453,7 +453,7 @@
       "level": 22,
       "gender": null,
       "emoji": "💡",
-      "note": "Universal sound of realization."
+      "note": "Universal sound of realisation."
     },
     {
       "id": "22-44",

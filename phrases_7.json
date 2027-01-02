@@ -67,7 +67,7 @@
       "id": "7-07",
       "category": "Prices & Payment",
       "pl": "Bankomat",
-      "en": "ATM",
+      "en": "Cash machine",
       "level": 7,
       "gender": null,
       "emoji": "🏧",
@@ -77,7 +77,7 @@
       "id": "7-08",
       "category": "Prices & Payment",
       "pl": "Gdzie jest bankomat?",
-      "en": "Where is the ATM?",
+      "en": "Where is the cash machine?",
       "level": 7,
       "gender": null,
       "emoji": "📍",
@@ -96,7 +96,7 @@
     {
       "id": "7-10",
       "category": "Prices & Payment",
-      "pl": "Proszę resztę",
+      "pl": "Poproszę resztę",
       "en": "Change, please",
       "level": 7,
       "gender": null,
@@ -121,7 +121,7 @@
       "level": 7,
       "gender": null,
       "emoji": "🧾",
-      "note": "Stress on 'ra': pa-RA-gon. Keep it for returns (zwrot). Ask for a 'faktura' if you need a VAT invoice."
+      "note": "Stress on 'ra': pah-RAH-gohn. Keep it for returns (zwrot). Ask for a 'faktura' if you need a VAT invoice."
     },
     {
       "id": "7-13",
@@ -271,7 +271,7 @@
       "level": 7,
       "gender": null,
       "emoji": "🧥",
-      "note": "Masculine form. Feminine 'duża', neuter 'duże'. Stress on the first syllable: DOO-zhee."
+      "note": "Masculine form. Feminine 'duża', neuter 'duże'. Stress on the first syllable: DOO-zhih."
     },
     {
       "id": "7-28",
@@ -311,7 +311,7 @@
       "level": 7,
       "gender": null,
       "emoji": "🚪",
-      "note": "'Przymierzalnia' is the fitting room. Some stores post a limit of items per visit."
+      "note": "'Przymierzalnia' is the fitting room. Some shops post a limit of items per visit."
     },
     {
       "id": "7-32",
@@ -366,18 +366,18 @@
     {
       "id": "7-37",
       "category": "Shopping",
-      "pl": "Torba, proszę",
-      "en": "Bag, please",
+      "pl": "Poproszę torbę",
+      "en": "A bag, please",
       "level": 7,
       "gender": null,
       "emoji": "🛍️",
-      "note": "Shops charge a small fee for plastic bags. 'Reklamówka' is a carrier bag; 'Torbę poproszę' is more natural."
+      "note": "Shops charge a small fee for plastic bags. 'Reklamówka' is a carrier bag."
     },
     {
       "id": "7-38",
       "category": "Shopping",
       "pl": "Sklep",
-      "en": "Shop / Store",
+      "en": "Shop",
       "level": 7,
       "gender": null,
       "emoji": "🏪",
@@ -391,7 +391,7 @@
       "level": 7,
       "gender": null,
       "emoji": "🛒",
-      "note": "Stress is on the second-to-last syllable: su-per-MAR-ket. Chains include Biedronka and Lidl."
+      "note": "Stress is on the second-to-last syllable: soo-pehr-MAHR-keht. Chains include Biedronka and Lidl."
     },
     {
       "id": "7-40",
@@ -451,7 +451,7 @@
       "level": 7,
       "gender": null,
       "emoji": "💵",
-      "note": "Hard to say: dvah-JEHSH-chah. Pattern: 'dwadzieścia jeden' (21) puts the units second."
+      "note": "Hard to say: dvah-JEH-shchah. Pattern: 'dwadzieścia jeden' (21) puts the units second."
     },
     {
       "id": "7-46",
@@ -501,7 +501,7 @@
       "level": 7,
       "gender": null,
       "emoji": "3️⃣",
-      "note": "'Trzy' starts with 'trz', said roughly 'tshy'. 'Trzy kawy', 'trzy piwa'."
+      "note": "'Trzy' starts with 'trz', said roughly 'tshih'. 'Trzy kawy', 'trzy piwa'."
     },
     {
       "id": "7-51",
@@ -531,7 +531,7 @@
       "level": 7,
       "gender": null,
       "emoji": "🔟",
-      "note": "Sounds like JEH-shench. Takes the genitive plural: 'dziesięć złotych'."
+      "note": "Pronounced 'JEH-shench'. Takes the genitive plural: 'dziesięć złotych'."
     },
     {
       "id": "7-54",
@@ -571,7 +571,7 @@
       "level": 7,
       "gender": null,
       "emoji": "⚪",
-      "note": "Masculine form. Feminine 'biała', neuter 'białe'. Say BYAH-wy."
+      "note": "Masculine form. Feminine 'biała', neuter 'białe'. Pronounced 'BYAH-wih'."
     },
     {
       "id": "7-58",
@@ -646,12 +646,17 @@
     {
       "id": "7-65",
       "category": "Colors & Descriptions",
-      "pl": "Stary",
+      "pl": "Stary / Stara",
       "en": "Old",
       "level": 7,
-      "gender": null,
+      "gender": "both",
       "emoji": "🕰️",
-      "note": "Masculine form. Feminine 'stara', neuter 'stare'. Opposite of 'nowy'."
+      "note": "Masculine form. Feminine 'stara', neuter 'stare'. Opposite of 'nowy'.",
+      "variants": {
+        "m": "Stary",
+        "f": "Stara"
+      },
+      "genderOf": "word"
     },
     {
       "id": "7-66",
@@ -661,7 +666,7 @@
       "level": 7,
       "gender": null,
       "emoji": "👍",
-      "note": "Masculine form. Feminine 'dobra', neuter 'dobre'. 'Dobre' also works as 'OK'."
+      "note": "Masculine form. Feminine 'dobra', neuter 'dobre'. For 'OK', say 'Dobrze', or 'Dobra' to a friend."
     },
     {
       "id": "7-67",
@@ -702,6 +707,26 @@
       "gender": null,
       "emoji": "🌸",
       "note": "Masculine form. Feminine 'ładna', neuter 'ładne'. Common all-purpose compliment."
+    },
+    {
+      "id": "7-71",
+      "category": "Prices & Payment",
+      "pl": "Czy mogę zapłacić BLIKIEM?",
+      "en": "Can I pay with BLIK?",
+      "level": 7,
+      "gender": null,
+      "emoji": "📱",
+      "note": "BLIK is a phone payment with a six-digit code. You need an account with a Polish bank."
+    },
+    {
+      "id": "7-72",
+      "category": "Shopping",
+      "pl": "Gdzie jest najbliższy Paczkomat?",
+      "en": "Where is the nearest parcel locker?",
+      "level": 7,
+      "gender": null,
+      "emoji": "📦",
+      "note": "Paczkomat is the name of InPost's lockers, found all over Poland."
     }
   ]
 }

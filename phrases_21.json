@@ -125,7 +125,7 @@
       "level": 21,
       "gender": null,
       "emoji": "👀",
-      "note": "Takes the accusative case for the object."
+      "note": "After 'nie mogę' the thing you can't find goes in the genitive: 'Nie mogę znaleźć paszportu', 'Nie mogę znaleźć kluczy'."
     },
     {
       "id": "21-13",
@@ -183,7 +183,7 @@
       "level": 21,
       "gender": null,
       "emoji": "✍️",
-      "note": "Stores in Poland have specific forms for this."
+      "note": "Shops in Poland have specific forms for this."
     },
     {
       "id": "21-18",
@@ -346,7 +346,7 @@
     {
       "id": "21-33",
       "category": "Emotions & Reactions",
-      "pl": "To jest nieakceptowalne",
+      "pl": "To jest niedopuszczalne",
       "en": "This is unacceptable",
       "level": 21,
       "gender": null,
@@ -425,7 +425,7 @@
       "level": 21,
       "gender": null,
       "emoji": "🤔",
-      "note": "Informal 'you'. Use 'Co Pan proponuje?' for formal situations."
+      "note": "Informal 'you'. To a stranger: 'Co Pan proponuje?' to a man, 'Co Pani proponuje?' to a woman."
     },
     {
       "id": "21-41",
@@ -475,7 +475,7 @@
       "level": 21,
       "gender": null,
       "emoji": "🤝",
-      "note": "Feminine noun. Used to finalize a compromise."
+      "note": "Feminine noun. Used to finalise a compromise."
     },
     {
       "id": "21-46",
@@ -575,7 +575,7 @@
       "level": 21,
       "gender": null,
       "emoji": "🪫",
-      "note": "Literally 'The battery holds shortly'."
+      "note": "Literally 'The battery holds briefly'."
     },
     {
       "id": "21-56",
@@ -645,7 +645,7 @@
       "id": "21-62",
       "category": "Banking & Billing",
       "pl": "Bankomat zjadł moją kartę",
-      "en": "The ATM ate my card",
+      "en": "The cash machine ate my card",
       "level": 21,
       "gender": null,
       "emoji": "🏧",
@@ -748,12 +748,12 @@
     {
       "id": "21-72",
       "category": "Noise & Nuisance",
-      "pl": "Zadzwoń na straż miejską",
-      "en": "Call the city guard",
+      "pl": "Proszę zadzwonić po straż miejską",
+      "en": "Please call the city guard",
       "level": 21,
       "gender": null,
       "emoji": "🚓",
-      "note": "The 'Straż Miejska' handles noise complaints and parking issues, not the regular police."
+      "note": "The 'straż miejska' deals with noise and parking, not the regular police. To a friend: 'Zadzwoń po straż miejską'."
     },
     {
       "id": "21-73",

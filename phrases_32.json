@@ -480,7 +480,7 @@
             "level": 32,
             "gender": null,
             "emoji": "🥂",
-            "note": "Polish 'wesela' are legendary, often lasting until 6 AM and involving a lot of vodka."
+            "note": "Polish 'wesela' are legendary, often lasting until 6:00 and involving a lot of vodka."
         },
         {
             "id": "32-48",
@@ -546,7 +546,7 @@
             "id": "32-54",
             "category": "Marriage",
             "pl": "Świadkowa",
-            "en": "Maid of honor",
+            "en": "Maid of honour",
             "level": 32,
             "gender": null,
             "emoji": "💐",

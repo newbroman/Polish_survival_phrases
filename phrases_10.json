@@ -16,22 +16,22 @@
     {
       "id": "10-02",
       "category": "WiFi & Network",
-      "pl": "Czy macie darmowe WiFi?",
-      "en": "Do you have free WiFi?",
+      "pl": "Czy macie darmowe Wi-Fi?",
+      "en": "Do you have free Wi-Fi?",
       "level": 10,
       "gender": null,
       "emoji": "📶",
-      "note": "Darmowe (free) is a neuter adjective matching WiFi. 'Macie' is the plural 'you have' for the café staff."
+      "note": "Darmowe (free) is a neuter adjective matching Wi-Fi. 'Macie' is the plural 'you have' for the café staff."
     },
     {
       "id": "10-03",
       "category": "WiFi & Network",
-      "pl": "Hasło do WiFi",
-      "en": "WiFi password",
+      "pl": "Hasło do Wi-Fi",
+      "en": "Wi-Fi password",
       "level": 10,
       "gender": null,
       "emoji": "🔐",
-      "note": "Literally 'Password to WiFi'. Very common question in cafes."
+      "note": "Literally 'Password to Wi-Fi'. Very common question in cafes."
     },
     {
       "id": "10-04",
@@ -47,11 +47,11 @@
       "id": "10-05",
       "category": "WiFi & Network",
       "pl": "Dane komórkowe",
-      "en": "Cellular data / Mobile data",
+      "en": "Mobile data",
       "level": 10,
       "gender": null,
       "emoji": "🛜",
-      "note": "'Komórka' means cell (both biological and mobile phone)."
+      "note": "'Komórka' is a mobile phone. It also means a cell in biology."
     },
     {
       "id": "10-06",
@@ -61,17 +61,17 @@
       "level": 10,
       "gender": null,
       "emoji": "🌍",
-      "note": "Pronounced the English way. If you have an EU SIM, roaming is free in Poland!"
+      "note": "Said the English way. With an EU SIM, roaming is free in Poland within limits. With a UK SIM, ask your network."
     },
     {
       "id": "10-07",
       "category": "WiFi & Network",
       "pl": "Tryb samolotowy",
-      "en": "Airplane mode",
+      "en": "Aeroplane mode",
       "level": 10,
       "gender": null,
       "emoji": "✈️",
-      "note": "From 'samolot' (airplane)."
+      "note": "From 'samolot' (aeroplane)."
     },
     {
       "id": "10-08",
@@ -91,13 +91,13 @@
       "level": 10,
       "gender": null,
       "emoji": "📡",
-      "note": "Pronounced 'Roo-ter'. Usually requires a restart if the internet is slow!"
+      "note": "Pronounced 'ROO-tehr'. Usually requires a restart if the internet is slow!"
     },
     {
       "id": "10-10",
       "category": "WiFi & Network",
       "pl": "Światłowód",
-      "en": "Fiber optic internet",
+      "en": "Fibre optic internet",
       "level": 10,
       "gender": null,
       "emoji": "⚡",
@@ -131,7 +131,7 @@
       "level": 10,
       "gender": null,
       "emoji": "🪢",
-      "note": "Pronounced 'Ka-bel Oo-es-be'."
+      "note": "Pronounced 'KAH-behl oo-ehs-BEH'."
     },
     {
       "id": "10-14",
@@ -211,7 +211,7 @@
       "level": 10,
       "gender": null,
       "emoji": "🛡️",
-      "note": "'Etui' is a French loanword. Pronounced 'E-twee'."
+      "note": "'Etui' is a French loanword. Pronounced 'eh-TOO-ee nah teh-LEH-fohn'."
     },
     {
       "id": "10-22",
@@ -261,7 +261,7 @@
       "level": 10,
       "gender": null,
       "emoji": "📦",
-      "note": "Crucial vocab! If you want a prepaid SIM at a kiosk, ask for a 'Starter'. You must show your passport to register it by Polish law."
+      "note": "For a prepaid SIM, ask for a 'starter' in a convenience shop (such as Żabka), supermarket or phone shop. By law you must register it with your passport."
     },
     {
       "id": "10-27",
@@ -331,7 +331,7 @@
       "level": 10,
       "gender": null,
       "emoji": "🔲",
-      "note": "Pronounced 'Koo-er'. Very common in Polish restaurants for menus."
+      "note": "Pronounced 'koht koo-EHR'. Very common in Polish restaurants for menus."
     },
     {
       "id": "10-34",
@@ -435,7 +435,7 @@
       "level": 10,
       "gender": null,
       "emoji": "📧",
-      "note": "Email is pronounced exactly as in English."
+      "note": "Email is pronounced almost as in English."
     },
     {
       "id": "10-44",
@@ -555,7 +555,7 @@
       "level": 10,
       "gender": null,
       "emoji": "💬",
-      "note": "'Wysłać' means to send. SMS is pronounced 'Es-em-es'."
+      "note": "'Wysłać' means to send. SMS is pronounced 'ehs-ehm-EHS'."
     },
     {
       "id": "10-56",

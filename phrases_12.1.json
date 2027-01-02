@@ -27,7 +27,7 @@
       "id": "12.1-03",
       "category": "Kitchen",
       "pl": "Deska do krojenia",
-      "en": "Cutting board",
+      "en": "Chopping board",
       "level": 12.1,
       "gender": null,
       "emoji": "🔪",
@@ -41,7 +41,7 @@
       "level": 12.1,
       "gender": null,
       "emoji": "🍞",
-      "note": "Said TOS-ter; a slice of toast is a 'tost'."
+      "note": "Said TOHS-tehr; a slice of toast is a 'tost'."
     },
     {
       "id": "12.1-05",
@@ -107,7 +107,7 @@
       "id": "12.1-11",
       "category": "Kitchen",
       "pl": "Kuchenka",
-      "en": "Cooker / Stove",
+      "en": "Cooker",
       "level": 12.1,
       "gender": null,
       "emoji": "🔥",
@@ -151,7 +151,7 @@
       "level": 12.1,
       "gender": null,
       "emoji": "🍴",
-      "note": "Stress falls on 'de' (wi-DE-lec); plural 'widelce'."
+      "note": "Stress falls on 'de' (vee-DEH-lehts); plural 'widelce'."
     },
     {
       "id": "12.1-16",
@@ -217,7 +217,7 @@
       "id": "12.1-22",
       "category": "Kitchen",
       "pl": "Otwieracz do puszek",
-      "en": "Can opener",
+      "en": "Tin opener",
       "level": 12.1,
       "gender": null,
       "emoji": "🥫",
@@ -241,7 +241,7 @@
       "level": 12.1,
       "gender": null,
       "emoji": "🌀",
-      "note": "Borrowed from English and said much the same: BLEN-der, with a tapped Polish 'r'."
+      "note": "Borrowed from English and said much the same: BLEHN-dehr, with a tapped Polish 'r'."
     },
     {
       "id": "12.1-25",
@@ -431,7 +431,7 @@
       "level": 12.1,
       "gender": null,
       "emoji": "🧣",
-      "note": "'Ł' sounds like English 'w': roughly 'KOW-dra'."
+      "note": "'Ł' sounds like English 'w': roughly 'KOHW-drah'."
     },
     {
       "id": "12.1-44",
@@ -441,7 +441,7 @@
       "level": 12.1,
       "gender": null,
       "emoji": "💺",
-      "note": "Stress falls on the first syllable: FO-tel."
+      "note": "Stress falls on the first syllable: FOH-tehl."
     },
     {
       "id": "12.1-45",
@@ -521,7 +521,7 @@
       "level": 12.1,
       "gender": null,
       "emoji": "⛏️",
-      "note": "'Ł' sounds like 'w'; stress falls on 'pa' (wo-PA-ta)."
+      "note": "'Ł' sounds like 'w'."
     },
     {
       "id": "12.1-53",
@@ -627,7 +627,7 @@
       "id": "12.1-63",
       "category": "Fixing Things at Home",
       "pl": "Kran cieknie",
-      "en": "The tap is leaking",
+      "en": "The tap is dripping",
       "level": 12.1,
       "gender": null,
       "emoji": "💦",
@@ -671,7 +671,7 @@
       "level": 12.1,
       "gender": null,
       "emoji": "🔨",
-      "note": "The 'mł' cluster is tricky: say it roughly 'mwo-tek'."
+      "note": "The 'mł' cluster is tricky: say it roughly 'MWOH-tehk'."
     },
     {
       "id": "12.1-68",

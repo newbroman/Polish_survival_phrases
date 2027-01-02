@@ -67,7 +67,7 @@
       "id": "9-07",
       "category": "Symptoms & Pain",
       "pl": "Jestem chory / chora",
-      "en": "I'm sick",
+      "en": "I'm ill",
       "level": 9,
       "gender": "both",
       "variants": {
@@ -121,7 +121,7 @@
       "id": "9-12",
       "category": "Symptoms & Pain",
       "pl": "Mam biegunkę",
-      "en": "I have diarrhea",
+      "en": "I have diarrhoea",
       "level": 9,
       "gender": null,
       "emoji": "🚽",
@@ -185,7 +185,7 @@
       "id": "9-18",
       "category": "Symptoms & Pain",
       "pl": "Jestem chory / chora od wczoraj",
-      "en": "I've been sick since yesterday",
+      "en": "I've been ill since yesterday",
       "level": 9,
       "gender": "both",
       "variants": {
@@ -303,7 +303,7 @@
       "level": 9,
       "gender": null,
       "emoji": "📲",
-      "note": "Accusative case 'receptę'. Hand the pharmacist your 4-digit code and PESEL number."
+      "note": "Poles give a 4-digit code and their PESEL number. Without a PESEL, bring the printed prescription and your passport."
     },
     {
       "id": "9-30",
@@ -359,7 +359,7 @@
       "id": "9-35",
       "category": "Doctor & Pharmacy",
       "pl": "Plaster",
-      "en": "Band-aid / Plaster",
+      "en": "Plaster",
       "level": 9,
       "gender": null,
       "emoji": "🩹",
@@ -419,11 +419,11 @@
       "id": "9-41",
       "category": "Doctor & Pharmacy",
       "pl": "Karta EKUZ",
-      "en": "EHIC Card",
+      "en": "EHIC card",
       "level": 9,
       "gender": null,
       "emoji": "🇪🇺",
-      "note": "European Health Insurance Card. Valid in Polish public hospitals."
+      "note": "The European Health Insurance Card, for state health care in Poland. The UK GHIC is accepted in the same way."
     },
     {
       "id": "9-42",
@@ -771,11 +771,46 @@
       "id": "9-75",
       "category": "Doctor & Pharmacy",
       "pl": "Gabinet lekarski",
-      "en": "Doctor's office",
+      "en": "Doctor's surgery",
       "level": 9,
       "gender": null,
       "emoji": "🚪",
       "note": "Masculine noun phrase."
+    },
+    {
+      "id": "9-76",
+      "category": "Medical Situations",
+      "pl": "To chyba zawał serca",
+      "en": "I think it's a heart attack",
+      "level": 9,
+      "gender": null,
+      "emoji": "❤️",
+      "note": "Literally 'This is probably a heart attack'. Call 112."
+    },
+    {
+      "id": "9-77",
+      "category": "Medical Situations",
+      "pl": "To chyba udar",
+      "en": "I think it's a stroke",
+      "level": 9,
+      "gender": null,
+      "emoji": "🧠",
+      "note": "'Udar' is a stroke. Call 112."
+    },
+    {
+      "id": "9-78",
+      "category": "Medical Situations",
+      "pl": "On się dusi! / Ona się dusi!",
+      "en": "He is choking! / She is choking!",
+      "level": 9,
+      "gender": "both",
+      "variants": {
+        "m": "On się dusi!",
+        "f": "Ona się dusi!"
+      },
+      "genderOf": "word",
+      "emoji": "😮",
+      "note": "Call 112."
     }
   ]
 }

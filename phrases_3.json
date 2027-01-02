@@ -36,22 +36,22 @@
     {
       "id": "3-04",
       "category": "Directions",
-      "pl": "Zawróć",
-      "en": "Turn around",
+      "pl": "Proszę zawrócić",
+      "en": "Please turn around",
       "level": 3,
       "gender": null,
       "emoji": "↩️",
-      "note": "Imperative command. Useful if your taxi driver missed a turn!"
+      "note": "Useful if your taxi driver has missed a turn. To a friend: 'Zawróć'."
     },
     {
       "id": "3-05",
       "category": "Directions",
       "pl": "Na skrzyżowaniu",
-      "en": "At the intersection",
+      "en": "At the junction",
       "level": 3,
       "gender": null,
       "emoji": "🔀",
-      "note": "A mouthful! Pronounced 'Sk-shi-zho-va-nyu'. Uses the locative case."
+      "note": "A mouthful! Pronounced 'nah skshih-zhoh-VAH-nyoo'. Uses the locative case."
     },
     {
       "id": "3-06",
@@ -231,7 +231,7 @@
       "level": 3,
       "gender": null,
       "emoji": "ℹ️",
-      "note": "Look for the large blue 'I' signs in Polish city centers."
+      "note": "Look for the large blue 'I' signs in Polish city centres."
     },
     {
       "id": "3-24",
@@ -341,7 +341,7 @@
       "id": "3-34",
       "category": "Transit Hubs",
       "pl": "Stacja metra",
-      "en": "Subway station",
+      "en": "Metro station",
       "level": 3,
       "gender": null,
       "emoji": "🚇",
@@ -365,7 +365,7 @@
       "level": 3,
       "gender": null,
       "emoji": "🚊",
-      "note": "Pronounced 'Tram-vai'."
+      "note": "Pronounced 'TRAHM-vahy'."
     },
     {
       "id": "3-37",
@@ -375,7 +375,7 @@
       "level": 3,
       "gender": null,
       "emoji": "🚍",
-      "note": "Similar to English, but pronounced 'Ow-to-boos'."
+      "note": "Similar to English, but pronounced 'ow-TOH-boos'."
     },
     {
       "id": "3-38",
@@ -455,7 +455,7 @@
       "level": 3,
       "gender": null,
       "emoji": "🏪",
-      "note": "You can often buy tickets at 'kiosks' (small newsstands) or ticket machines."
+      "note": "From ticket machines, newsagents, and in many cities convenience shops such as Żabka. Many trams and buses sell tickets on board by card."
     },
     {
       "id": "3-46",
@@ -465,7 +465,7 @@
       "level": 3,
       "gender": null,
       "emoji": "📇",
-      "note": "WARNING: In Poland, you must insert your paper ticket into a yellow box on the bus to stamp it! Buying it is not enough."
+      "note": "A paper ticket must be stamped in the validator ('kasownik') as soon as you board. Buying it is not enough. Many cities also have readers where you pay by bank card."
     },
     {
       "id": "3-47",
@@ -495,7 +495,7 @@
       "level": 3,
       "gender": null,
       "emoji": "🛬",
-      "note": "The prefix 'przy-' indicates coming toward a destination."
+      "note": "The prefix 'przy-' indicates coming towards a destination."
     },
     {
       "id": "3-50",
@@ -541,7 +541,7 @@
       "id": "3-54",
       "category": "Tickets & Riding",
       "pl": "Rozkład jazdy",
-      "en": "Timetable / Schedule",
+      "en": "Timetable",
       "level": 3,
       "gender": null,
       "emoji": "📅",
@@ -595,7 +595,7 @@
       "level": 3,
       "gender": null,
       "emoji": "🚙",
-      "note": "Useful if your Uber driver stops across the street or down the block."
+      "note": "Useful if your Uber driver stops across the street or further down the street."
     },
     {
       "id": "3-60",
@@ -610,12 +610,17 @@
     {
       "id": "3-61",
       "category": "Taxi & Ride Apps",
-      "pl": "Otworzyć bagażnik?",
-      "en": "Open the trunk?",
+      "pl": "Czy może Pan/Pani otworzyć bagażnik?",
+      "en": "Can you open the boot?",
       "level": 3,
-      "gender": null,
+      "gender": "both",
+      "genderOf": "listener",
+      "variants": {
+        "m": "Czy może Pan otworzyć bagażnik?",
+        "f": "Czy może Pani otworzyć bagażnik?"
+      },
       "emoji": "🧳",
-      "note": "Ask this if you have luggage and need the taxi driver to pop the trunk."
+      "note": "Ask a taxi driver this if you have luggage. Pan to a man, Pani to a woman."
     },
     {
       "id": "3-62",
@@ -691,7 +696,7 @@
       "id": "3-69",
       "category": "Airport & Travel",
       "pl": "Gdzie jest odbiór bagażu?",
-      "en": "Where is baggage claim?",
+      "en": "Where is baggage reclaim?",
       "level": 3,
       "gender": null,
       "emoji": "🛄",
@@ -706,6 +711,26 @@
       "gender": null,
       "emoji": "⏳",
       "note": "The phrase you never want to see on the monitor!"
+    },
+    {
+      "id": "3-71",
+      "category": "Tickets & Riding",
+      "pl": "Poproszę bilet w jedną stronę",
+      "en": "A single (one-way) ticket, please",
+      "level": 3,
+      "gender": null,
+      "emoji": "🎫",
+      "note": "Literally 'a ticket in one direction'. Add 'do' and the town: 'do Krakowa'."
+    },
+    {
+      "id": "3-72",
+      "category": "Tickets & Riding",
+      "pl": "Poproszę bilet powrotny",
+      "en": "A return ticket, please",
+      "level": 3,
+      "gender": null,
+      "emoji": "🎟️",
+      "note": "Add 'do' and the town: 'do Krakowa'."
     }
   ]
 }

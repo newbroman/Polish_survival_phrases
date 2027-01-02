@@ -87,7 +87,7 @@
       "id": "23-09",
       "category": "Documents",
       "pl": "Prawo jazdy",
-      "en": "Driver's license",
+      "en": "Driving licence",
       "level": 23,
       "gender": null,
       "emoji": "🚗",
@@ -337,7 +337,7 @@
       "id": "23-34",
       "category": "Offices",
       "pl": "Wypełnić formularz",
-      "en": "To fill out a form",
+      "en": "To fill in a form",
       "level": 23,
       "gender": null,
       "emoji": "✍️",
@@ -351,7 +351,7 @@
       "level": 23,
       "gender": null,
       "emoji": "📥",
-      "note": "Literally 'To fold an application'."
+      "note": "'Złożyć' here means to hand in. It also means to fold."
     },
     {
       "id": "23-36",
@@ -437,7 +437,7 @@
       "id": "23-44",
       "category": "Offices",
       "pl": "Kolejka",
-      "en": "Queue / Line",
+      "en": "Queue",
       "level": 23,
       "gender": null,
       "emoji": "🧍‍♂️🧍‍♀️",
@@ -477,7 +477,7 @@
       "id": "23-48",
       "category": "Legal",
       "pl": "Adwokat",
-      "en": "Attorney",
+      "en": "Lawyer (for court cases)",
       "level": 23,
       "gender": null,
       "emoji": "💼",
@@ -491,7 +491,7 @@
       "level": 23,
       "gender": null,
       "emoji": "🖋️",
-      "note": "Requires a special license in Poland; heavily involved in property purchases."
+      "note": "Requires a special licence in Poland; heavily involved in property purchases."
     },
     {
       "id": "23-50",

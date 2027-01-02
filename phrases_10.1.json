@@ -27,7 +27,7 @@
       "id": "10.1-03",
       "category": "Walking & Parks",
       "pl": "Chodnik",
-      "en": "Sidewalk / Pavement",
+      "en": "Pavement",
       "level": 10.1,
       "gender": null,
       "emoji": "🛣️",
@@ -51,7 +51,7 @@
       "level": 10.1,
       "gender": null,
       "emoji": "🌲",
-      "note": "Pronounced exactly as in English, but with a rolled 'r'."
+      "note": "Almost as in English, but with a rolled 'r'."
     },
     {
       "id": "10.1-06",
@@ -227,11 +227,11 @@
       "id": "10.1-23",
       "category": "Cycling & Scooters",
       "pl": "Przebita opona",
-      "en": "Flat tire",
+      "en": "Flat tyre",
       "level": 10.1,
       "gender": null,
       "emoji": "🛞",
-      "note": "Literally 'pierced tire'."
+      "note": "Literally 'pierced tyre'."
     },
     {
       "id": "10.1-24",
@@ -271,7 +271,7 @@
       "level": 10.1,
       "gender": null,
       "emoji": "🪧",
-      "note": "Polish trails are beautifully marked with colored stripes on trees (red, blue, green, yellow, black)."
+      "note": "Polish trails are beautifully marked with coloured stripes on trees (red, blue, green, yellow, black)."
     },
     {
       "id": "10.1-28",
@@ -281,7 +281,7 @@
       "level": 10.1,
       "gender": null,
       "emoji": "🚩",
-      "note": "Pronounced 'Sh-chit'."
+      "note": "Pronounced 'shchiht'."
     },
     {
       "id": "10.1-29",
@@ -317,7 +317,7 @@
       "id": "10.1-32",
       "category": "Hiking & Mountains",
       "pl": "Schronisko",
-      "en": "Mountain shelter / Refuge",
+      "en": "Mountain hut",
       "level": 10.1,
       "gender": null,
       "emoji": "🏡",
@@ -347,7 +347,7 @@
       "id": "10.1-35",
       "category": "Hiking & Mountains",
       "pl": "Plecak",
-      "en": "Backpack",
+      "en": "Rucksack / Backpack",
       "level": 10.1,
       "gender": null,
       "emoji": "🎒",
@@ -361,7 +361,7 @@
       "level": 10.1,
       "gender": null,
       "emoji": "🥾",
-      "note": "If you try to hike the Tatras in sneakers, the mountain rescue team might yell at you!"
+      "note": "If you try to hike the Tatras in trainers, the mountain rescue team might yell at you!"
     },
     {
       "id": "10.1-37",
@@ -521,7 +521,7 @@
       "level": 10.1,
       "gender": null,
       "emoji": "🏂",
-      "note": "Pronounced just like in English."
+      "note": "Pronounced almost as in English."
     },
     {
       "id": "10.1-53",
@@ -657,7 +657,7 @@
       "id": "10.1-66",
       "category": "Weather",
       "pl": "Jest zimno",
-      "en": "It's cold",
+      "en": "It's cold (weather)",
       "level": 10.1,
       "gender": null,
       "emoji": "🥶",

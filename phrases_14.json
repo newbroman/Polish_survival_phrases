@@ -141,7 +141,7 @@
       "level": 14,
       "gender": null,
       "emoji": "📀",
-      "note": "Feminine noun. Also used for a stovetop!"
+      "note": "Feminine noun. Also used for a hob!"
     },
     {
       "id": "14-15",
@@ -171,7 +171,7 @@
       "level": 14,
       "gender": null,
       "emoji": "🎙️",
-      "note": "Pronounced exactly as in English."
+      "note": "Pronounced almost as in English."
     },
     {
       "id": "14-18",
@@ -231,7 +231,7 @@
       "level": 14,
       "gender": null,
       "emoji": "🎷",
-      "note": "Pronounced 'Dżez'."
+      "note": "Pronounced 'jehs'."
     },
     {
       "id": "14-24",
@@ -281,7 +281,7 @@
       "level": 14,
       "gender": null,
       "emoji": "🎸",
-      "note": "Pronounced 'Me-tal'."
+      "note": "Pronounced 'MEH-tahl'."
     },
     {
       "id": "14-29",
@@ -536,12 +536,12 @@
     {
       "id": "14-54",
       "category": "Polish Music Culture",
-      "pl": "Hit / Przebój",
-      "en": "Hit song",
+      "pl": "Przebój",
+      "en": "Hit song (the native word)",
       "level": 14,
       "gender": null,
       "emoji": "🔥",
-      "note": "Both words mean a widely popular song."
+      "note": "The native Polish word; 'hit' is used just as often."
     },
     {
       "id": "14-55",
@@ -551,7 +551,7 @@
       "level": 14,
       "gender": null,
       "emoji": "🎟️",
-      "note": "Literally 'concert on alive'."
+      "note": "'Na żywo' means live."
     },
     {
       "id": "14-56",
@@ -597,10 +597,16 @@
       "id": "14-60",
       "category": "Music",
       "pl": "Piosenkarz / Piosenkarka",
-      "en": "Singer (male/female)",
+      "en": "Singer",
       "level": 14,
       "emoji": "🎤",
-      "note": "Male form first, then the female form ending in -ka."
+      "note": "Male form first, then the female form ending in -ka.",
+      "gender": "both",
+      "variants": {
+        "m": "Piosenkarz",
+        "f": "Piosenkarka"
+      },
+      "genderOf": "word"
     },
     {
       "id": "14-61",
@@ -726,7 +732,7 @@
       "en": "Moon",
       "level": 14,
       "emoji": "🌕",
-      "note": "Masculine noun, said roughly 'KSHEN-zhits'."
+      "note": "Masculine noun, said roughly 'KSHEN-zhihts'."
     },
     {
       "id": "14-75",
@@ -819,7 +825,7 @@
       "id": "14-84",
       "category": "Polish Music Culture",
       "pl": "Hit",
-      "en": "Hit song",
+      "en": "Hit song (from English)",
       "level": 14,
       "emoji": "🔥",
       "note": "Loanword; masculine noun. 'Przebój' is the native alternative."

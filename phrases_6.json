@@ -51,7 +51,7 @@
       "level": 6,
       "gender": null,
       "emoji": "🛏️🛏️",
-      "note": "'Osobne' means separate. Crucial if you are traveling with a friend!"
+      "note": "'Osobne' means separate. Crucial if you are travelling with a friend!"
     },
     {
       "id": "6-06",
@@ -106,7 +106,7 @@
     {
       "id": "6-11",
       "category": "Check-in",
-      "pl": "Proszę dowód tożsamości",
+      "pl": "Poproszę dowód tożsamości",
       "en": "ID, please",
       "level": 6,
       "gender": null,
@@ -137,17 +137,17 @@
       "id": "6-14",
       "category": "Check-in",
       "pl": "Doba hotelowa",
-      "en": "Check-in/out times",
+      "en": "Hotel day (check-in to check-out)",
       "level": 6,
       "gender": null,
       "emoji": "🕰️",
-      "note": "Literally 'The hotel day'. It defines the official hours you can occupy the room (e.g., 3 PM to 11 AM)."
+      "note": "Literally 'The hotel day'. It defines the official hours you can occupy the room (e.g., 15:00 to 11:00)."
     },
     {
       "id": "6-15",
       "category": "Check-in",
       "pl": "Gdzie jest winda?",
-      "en": "Where is the elevator?",
+      "en": "Where is the lift?",
       "level": 6,
       "gender": null,
       "emoji": "🛗",
@@ -217,7 +217,7 @@
       "id": "6-22",
       "category": "Amenities & Requests",
       "pl": "Łóżeczko dla dziecka",
-      "en": "Baby cot / crib",
+      "en": "Baby cot",
       "level": 6,
       "gender": null,
       "emoji": "🍼",
@@ -271,7 +271,7 @@
       "level": 6,
       "gender": null,
       "emoji": "👔",
-      "note": "Pronounced 'Zhe-laz-ko'."
+      "note": "Pronounced 'zheh-LAH-skoh'."
     },
     {
       "id": "6-28",
@@ -306,8 +306,8 @@
     {
       "id": "6-31",
       "category": "Hotel Services",
-      "pl": "Hasło do WiFi",
-      "en": "WiFi password",
+      "pl": "Hasło do Wi-Fi",
+      "en": "Wi-Fi password",
       "level": 6,
       "gender": null,
       "emoji": "📶",
@@ -554,12 +554,12 @@
     {
       "id": "6-55",
       "category": "Issues & Complaints",
-      "pl": "Sąsiedzi są głośno",
-      "en": "The neighbours are loud",
+      "pl": "Sąsiedzi są za głośni",
+      "en": "The neighbours are too loud",
       "level": 6,
       "gender": null,
       "emoji": "🗣️",
-      "note": "'Sąsiedzi' is the plural for neighbours."
+      "note": "'Sąsiedzi' is the plural for neighbours; 'głośni' matches it."
     },
     {
       "id": "6-56",
@@ -663,7 +663,7 @@
       "level": 6,
       "gender": null,
       "emoji": "📄",
-      "note": "Vital for business travelers in Poland! You must ask for a 'faktura' before they print the standard receipt."
+      "note": "Vital for business travellers in Poland! You must ask for a 'faktura' before they print the standard receipt."
     },
     {
       "id": "6-66",

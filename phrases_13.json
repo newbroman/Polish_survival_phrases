@@ -141,7 +141,7 @@
       "level": 13,
       "gender": null,
       "emoji": "🧥",
-      "note": "Culturally mandatory in Polish museums and theaters. You must leave your coat here."
+      "note": "Culturally mandatory in Polish museums and theatres. You must leave your coat here."
     },
     {
       "id": "13-15",
@@ -307,7 +307,7 @@
       "id": "13-31",
       "category": "Cinema & Film",
       "pl": "Kino",
-      "en": "Cinema / Movie theatre",
+      "en": "Cinema",
       "level": 13,
       "gender": null,
       "emoji": "🍿",
@@ -317,7 +317,7 @@
       "id": "13-32",
       "category": "Cinema & Film",
       "pl": "Film",
-      "en": "Movie / Film",
+      "en": "Film",
       "level": 13,
       "gender": null,
       "emoji": "🎞️",
@@ -331,7 +331,7 @@
       "level": 13,
       "gender": null,
       "emoji": "📽️",
-      "note": "Refers to a specific movie time slot."
+      "note": "Refers to a specific film time slot."
     },
     {
       "id": "13-34",
@@ -341,7 +341,7 @@
       "level": 13,
       "gender": null,
       "emoji": "💬",
-      "note": "In Poland, non-animated adult films in theaters are usually shown with subtitles."
+      "note": "In Poland, non-animated adult films in cinemas are usually shown with subtitles."
     },
     {
       "id": "13-35",
@@ -351,7 +351,7 @@
       "level": 13,
       "gender": null,
       "emoji": "🗣️",
-      "note": "Standard for children's movies and big Hollywood blockbusters."
+      "note": "Standard for children's films and big Hollywood blockbusters."
     },
     {
       "id": "13-36",
@@ -381,7 +381,7 @@
       "level": 13,
       "gender": null,
       "emoji": "🍿",
-      "note": "Pronounced exactly like in English."
+      "note": "Pronounced almost as in English."
     },
     {
       "id": "13-39",
@@ -427,7 +427,7 @@
       "id": "13-43",
       "category": "Cinema & Film",
       "pl": "Horror",
-      "en": "Horror movie",
+      "en": "Horror film",
       "level": 13,
       "gender": null,
       "emoji": "🧟",
@@ -501,7 +501,7 @@
       "level": 13,
       "gender": null,
       "emoji": "🎤",
-      "note": "Literally 'music on live'."
+      "note": "'Na żywo' means live."
     },
     {
       "id": "13-51",
@@ -627,7 +627,7 @@
       "id": "13-63",
       "category": "Reading & Hobbies",
       "pl": "Księgarnia",
-      "en": "Bookstore",
+      "en": "Bookshop",
       "level": 13,
       "gender": null,
       "emoji": "🏬",

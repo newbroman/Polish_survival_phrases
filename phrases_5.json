@@ -51,7 +51,7 @@
       "level": 5,
       "gender": null,
       "emoji": "🧾",
-      "note": "A crucial word! To ask for the check at the end of the meal."
+      "note": "The phrase for asking to pay at the end of the meal."
     },
     {
       "id": "5-06",
@@ -77,7 +77,7 @@
       "id": "5-08",
       "category": "Ordering Basics",
       "pl": "Co Pan/Pani poleca?",
-      "en": "What do you recommend?",
+      "en": "What do you recommend? (formal)",
       "level": 5,
       "gender": "both",
       "genderOf": "listener",
@@ -116,7 +116,7 @@
       "level": 5,
       "gender": null,
       "emoji": "🍽️",
-      "note": "Always say this to your table before anyone starts eating! It's considered rude not to."
+      "note": "Said to everyone at the table before you start eating. The reply is 'Dziękuję, nawzajem'."
     },
     {
       "id": "5-12",
@@ -176,7 +176,7 @@
       "level": 5,
       "gender": null,
       "emoji": "🍲",
-      "note": "In Poland, the main meal of the day ('Obiad') is usually eaten in the mid-afternoon, around 2-4 PM."
+      "note": "In Poland, the main meal of the day ('obiad') is usually eaten in the mid-afternoon, around 14:00 to 16:00."
     },
     {
       "id": "5-18",
@@ -206,7 +206,7 @@
       "level": 5,
       "gender": null,
       "emoji": "🥣",
-      "note": "Soup is a mandatory first course for a proper Polish 'Obiad'."
+      "note": "Soup is the traditional first course of a Polish 'obiad'."
     },
     {
       "id": "5-21",
@@ -272,7 +272,7 @@
       "id": "5-27",
       "category": "Food Items",
       "pl": "Frytki",
-      "en": "French fries",
+      "en": "Chips",
       "level": 5,
       "gender": null,
       "emoji": "🍟",
@@ -412,7 +412,7 @@
       "id": "5-41",
       "category": "Drinks",
       "pl": "Piwo z nalewaka",
-      "en": "Draft beer",
+      "en": "Draught beer",
       "level": 5,
       "gender": null,
       "emoji": "🍺",
@@ -452,11 +452,11 @@
       "id": "5-45",
       "category": "Drinks",
       "pl": "Kufel",
-      "en": "Beer mug / Pint",
+      "en": "Beer mug",
       "level": 5,
       "gender": null,
       "emoji": "🍺",
-      "note": "Used specifically for a large beer glass/mug."
+      "note": "The large glass mug for a half-litre beer. 'Duże piwo' is 0.5 l, 'małe piwo' is usually 0.3 l."
     },
     {
       "id": "5-46",
@@ -506,7 +506,7 @@
       "level": 5,
       "gender": null,
       "emoji": "🍋",
-      "note": "Neuter adjective. Sour flavors (like fermented cabbage or rye) are huge in Poland!"
+      "note": "Neuter adjective. Sour flavours (like fermented cabbage or rye) are huge in Poland!"
     },
     {
       "id": "5-51",
@@ -600,7 +600,7 @@
       "id": "5-59",
       "category": "Issues & Requests",
       "pl": "Jest zimne",
-      "en": "It's cold",
+      "en": "It's cold (food)",
       "level": 5,
       "gender": null,
       "emoji": "🧊",
@@ -690,11 +690,11 @@
       "id": "5-68",
       "category": "Polish Dishes",
       "pl": "Naleśniki",
-      "en": "Pancakes / Crepes",
+      "en": "Pancakes / Crêpes",
       "level": 5,
       "gender": null,
       "emoji": "🥞",
-      "note": "Thin Polish crepes, often served sweet with sweet cheese or fruit preserves."
+      "note": "Thin Polish crêpes, often served sweet with sweet cheese or fruit preserves."
     },
     {
       "id": "5-69",
@@ -715,6 +715,96 @@
       "gender": null,
       "emoji": "🍰",
       "note": "Polish cheesecake, traditionally made with a specific sweet curd cheese called 'twaróg'."
+    },
+    {
+      "id": "5-71",
+      "category": "Dietary Requirements",
+      "pl": "Mam alergię na orzechy",
+      "en": "I'm allergic to nuts",
+      "level": 5,
+      "gender": null,
+      "emoji": "🥜",
+      "note": "'Orzechy' covers nuts in general. Peanuts are 'orzeszki ziemne', so name both if you need to."
+    },
+    {
+      "id": "5-72",
+      "category": "Dietary Requirements",
+      "pl": "Mam alergię na orzeszki ziemne",
+      "en": "I'm allergic to peanuts",
+      "level": 5,
+      "gender": null,
+      "emoji": "🥜",
+      "note": "Literally 'little ground nuts'. Also called 'fistaszki'."
+    },
+    {
+      "id": "5-73",
+      "category": "Dietary Requirements",
+      "pl": "Czy w tym są orzechy?",
+      "en": "Are there nuts in this?",
+      "level": 5,
+      "gender": null,
+      "emoji": "❓",
+      "note": "Swap in another food: 'Czy w tym jest mleko?' (is there milk in this?)."
+    },
+    {
+      "id": "5-74",
+      "category": "Dietary Requirements",
+      "pl": "Bez laktozy",
+      "en": "Lactose-free",
+      "level": 5,
+      "gender": null,
+      "emoji": "🥛",
+      "note": "Also a label on packets. 'Mleko bez laktozy' is lactose-free milk."
+    },
+    {
+      "id": "5-75",
+      "category": "Dietary Requirements",
+      "pl": "Bez nabiału",
+      "en": "Dairy-free",
+      "level": 5,
+      "gender": null,
+      "emoji": "🧀",
+      "note": "'Nabiał' means milk products. Some people count eggs as well, so mention eggs separately."
+    },
+    {
+      "id": "5-76",
+      "category": "Food Items",
+      "pl": "Mleko",
+      "en": "Milk",
+      "level": 5,
+      "gender": null,
+      "emoji": "🥛",
+      "note": "'Kawa z mlekiem' is coffee with milk."
+    },
+    {
+      "id": "5-77",
+      "category": "Food Items",
+      "pl": "Cukier",
+      "en": "Sugar",
+      "level": 5,
+      "gender": null,
+      "emoji": "🍬",
+      "note": "'Bez cukru' means without sugar."
+    },
+    {
+      "id": "5-78",
+      "category": "Ordering Basics",
+      "pl": "Na wynos, proszę",
+      "en": "Takeaway, please / To take away",
+      "level": 5,
+      "gender": null,
+      "emoji": "🥡",
+      "note": "The opposite is 'na miejscu' (to eat here). You will be asked: 'Na miejscu czy na wynos?'."
+    },
+    {
+      "id": "5-79",
+      "category": "Drinks",
+      "pl": "Poproszę jedno piwo",
+      "en": "One beer, please",
+      "level": 5,
+      "gender": null,
+      "emoji": "🍺",
+      "note": "Two beers: 'dwa piwa'. Large: 'duże'. Small: 'małe'."
     }
   ]
 }

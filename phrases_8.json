@@ -7,17 +7,17 @@
       "id": "8-01",
       "category": "Car Rental",
       "pl": "Wypożyczalnia samochodów",
-      "en": "Car rental",
+      "en": "Car hire",
       "level": 8,
       "gender": null,
       "emoji": "🏢",
-      "note": "A long word! Pronounced 'Vi-po-zhi-chal-nya sa-mo-ho-doof'. Means 'place of renting cars'."
+      "note": "A long word! Pronounced 'vih-poh-zhih-CHAHL-nyah sah-moh-HOH-doof'. Means 'place of renting cars'."
     },
     {
       "id": "8-02",
       "category": "Car Rental",
       "pl": "Chciałbym/Chciałabym wynająć samochód",
-      "en": "I'd like to rent a car",
+      "en": "I'd like to hire a car",
       "level": 8,
       "gender": "both",
       "variants": {
@@ -91,7 +91,7 @@
       "id": "8-09",
       "category": "Car Rental",
       "pl": "Prawo jazdy",
-      "en": "Driver's license",
+      "en": "Driving licence",
       "level": 8,
       "gender": null,
       "emoji": "🪪",
@@ -101,11 +101,11 @@
       "id": "8-10",
       "category": "Car Rental",
       "pl": "Mam międzynarodowe prawo jazdy",
-      "en": "I have an international driver's license",
+      "en": "I have an international driving permit",
       "level": 8,
       "gender": null,
       "emoji": "🌍",
-      "note": "Required in Poland if your license is from outside the EU/EEA."
+      "note": "Required in Poland if your licence is from outside the EU/EEA."
     },
     {
       "id": "8-11",
@@ -191,7 +191,7 @@
       "id": "8-19",
       "category": "Driving Terms",
       "pl": "Bagażnik",
-      "en": "Trunk / Boot",
+      "en": "Boot",
       "level": 8,
       "gender": null,
       "emoji": "🧳",
@@ -201,7 +201,7 @@
       "id": "8-20",
       "category": "Driving Terms",
       "pl": "Wycieraczki",
-      "en": "Windshield wipers",
+      "en": "Windscreen wipers",
       "level": 8,
       "gender": null,
       "emoji": "🌧️",
@@ -225,7 +225,7 @@
       "level": 8,
       "gender": null,
       "emoji": "🏢",
-      "note": "Common under malls and modern office buildings."
+      "note": "Common under shopping centres and modern office buildings."
     },
     {
       "id": "8-23",
@@ -245,7 +245,7 @@
       "level": 8,
       "gender": null,
       "emoji": "🪙",
-      "note": "Street parking in Polish city centers is almost always paid from 8 AM to 8 PM."
+      "note": "Street parking in Polish city centres is almost always paid from 8:00 to 20:00."
     },
     {
       "id": "8-25",
@@ -255,7 +255,7 @@
       "level": 8,
       "gender": null,
       "emoji": "🎰",
-      "note": "You usually have to enter your license plate number into the machine before paying."
+      "note": "You usually have to enter your number plate into the machine before paying."
     },
     {
       "id": "8-26",
@@ -265,7 +265,7 @@
       "level": 8,
       "gender": null,
       "emoji": "🎫",
-      "note": "Place this behind your windshield so the wardens can see it."
+      "note": "Place this behind your windscreen so the wardens can see it."
     },
     {
       "id": "8-27",
@@ -295,13 +295,13 @@
       "level": 8,
       "gender": null,
       "emoji": "👮",
-      "note": "The terrifying piece of paper left under your wiper if you didn't pay for the parkomat."
+      "note": "A fine from the police or the city guard. Not paying at a parking meter brings a separate charge, an 'opłata dodatkowa', left under your wiper."
     },
     {
       "id": "8-30",
       "category": "Roads & Tolls",
       "pl": "Autostrada",
-      "en": "Highway / Motorway",
+      "en": "Motorway",
       "level": 8,
       "gender": null,
       "emoji": "🛣️",
@@ -321,11 +321,11 @@
       "id": "8-32",
       "category": "Roads & Tolls",
       "pl": "Opłata za autostradę",
-      "en": "Highway toll",
+      "en": "Motorway toll",
       "level": 8,
       "gender": null,
       "emoji": "💶",
-      "note": "Many sections of the A1, A2, and A4 highways are toll roads."
+      "note": "Cars pay on the privately run parts of the A1 and A2, and on the A4 between Katowice and Kraków until 15 March 2027. State motorways are free for cars."
     },
     {
       "id": "8-33",
@@ -335,7 +335,7 @@
       "level": 8,
       "gender": null,
       "emoji": "🚧",
-      "note": "Literally 'gate on the highway'."
+      "note": "Literally 'gate on the motorway'."
     },
     {
       "id": "8-34",
@@ -345,7 +345,7 @@
       "level": 8,
       "gender": null,
       "emoji": "📱",
-      "note": "Poland's digital toll collection system. You often need the app for state-owned roads."
+      "note": "Poland's electronic toll system, for vehicles over 3.5 tonnes. An ordinary car does not need it."
     },
     {
       "id": "8-35",
@@ -371,11 +371,11 @@
       "id": "8-37",
       "category": "Road Rules",
       "pl": "Skrzyżowanie",
-      "en": "Intersection",
+      "en": "Junction",
       "level": 8,
       "gender": null,
       "emoji": "🔀",
-      "note": "Pronounced 'Sk-shi-zho-va-nyeh'."
+      "note": "Pronounced 'skshih-zhoh-VAH-nyeh'."
     },
     {
       "id": "8-38",
@@ -391,7 +391,7 @@
       "id": "8-39",
       "category": "Road Rules",
       "pl": "Przejście dla pieszych",
-      "en": "Pedestrian crossing / Crosswalk",
+      "en": "Pedestrian crossing",
       "level": 8,
       "gender": null,
       "emoji": "🚶",
@@ -401,7 +401,7 @@
       "id": "8-40",
       "category": "Road Rules",
       "pl": "Zakaz wjazdu",
-      "en": "No entry",
+      "en": "No entry (vehicles)",
       "level": 8,
       "gender": null,
       "emoji": "⛔",
@@ -411,7 +411,7 @@
       "id": "8-41",
       "category": "Road Rules",
       "pl": "Droga jednokierunkowa",
-      "en": "One way street",
+      "en": "One-way street",
       "level": 8,
       "gender": null,
       "emoji": "⬆️",
@@ -431,7 +431,7 @@
       "id": "8-43",
       "category": "Gas Station",
       "pl": "Stacja benzynowa",
-      "en": "Gas station",
+      "en": "Petrol station",
       "level": 8,
       "gender": null,
       "emoji": "⛽",
@@ -441,7 +441,7 @@
       "id": "8-44",
       "category": "Gas Station",
       "pl": "Benzyna bezołowiowa",
-      "en": "Unleaded gasoline",
+      "en": "Unleaded petrol",
       "level": 8,
       "gender": null,
       "emoji": "🟢",
@@ -455,13 +455,13 @@
       "level": 8,
       "gender": null,
       "emoji": "⚫",
-      "note": "Often labeled 'ON' (Olej napędowy) at Polish pumps."
+      "note": "Often labelled 'ON' (Olej napędowy) at Polish pumps."
     },
     {
       "id": "8-46",
       "category": "Gas Station",
       "pl": "LPG / Gaz",
-      "en": "LPG Gas",
+      "en": "LPG",
       "level": 8,
       "gender": null,
       "emoji": "🔵",
@@ -475,7 +475,7 @@
       "level": 8,
       "gender": null,
       "emoji": "💯",
-      "note": "Say this to the attendant if they offer to pump your gas."
+      "note": "Say this to the attendant if they offer to fill your tank."
     },
     {
       "id": "8-48",
@@ -501,7 +501,7 @@
       "id": "8-50",
       "category": "Gas Station",
       "pl": "Płyn do spryskiwaczy",
-      "en": "Windshield washer fluid",
+      "en": "Screenwash",
       "level": 8,
       "gender": null,
       "emoji": "💦",
@@ -581,27 +581,27 @@
       "id": "8-58",
       "category": "Car Problems",
       "pl": "Potrzebuję lawety",
-      "en": "I need a tow truck",
+      "en": "I need a breakdown truck",
       "level": 8,
       "gender": null,
       "emoji": "🛻",
-      "note": "'Laweta' (tow truck) takes the genitive case 'lawety'."
+      "note": "'Laweta' (recovery truck) takes the genitive case 'lawety'."
     },
     {
       "id": "8-59",
       "category": "Car Problems",
       "pl": "Przebita opona",
-      "en": "Flat tire",
+      "en": "Flat tyre",
       "level": 8,
       "gender": null,
       "emoji": "🛞",
-      "note": "Literally 'pierced tire'."
+      "note": "Literally 'pierced tyre'."
     },
     {
       "id": "8-60",
       "category": "Car Problems",
       "pl": "Złapałem/Złapałam gumę",
-      "en": "I got a flat tire (slang)",
+      "en": "I got a flat tyre (slang)",
       "level": 8,
       "gender": "both",
       "variants": {
@@ -615,7 +615,7 @@
       "id": "8-61",
       "category": "Car Problems",
       "pl": "Koło zapasowe",
-      "en": "Spare tire / wheel",
+      "en": "Spare tyre / wheel",
       "level": 8,
       "gender": null,
       "emoji": "⚙️",
@@ -635,11 +635,11 @@
       "id": "8-63",
       "category": "Car Problems",
       "pl": "Kable rozruchowe",
-      "en": "Jumper cables",
+      "en": "Jump leads",
       "level": 8,
       "gender": null,
       "emoji": "⚡",
-      "note": "If your battery is dead, ask another driver: 'Czy ma Pan kable rozruchowe?'."
+      "note": "If your battery is dead, ask another driver: 'Czy ma Pan kable rozruchowe?' (to a man) or 'Czy ma Pani kable rozruchowe?' (to a woman)."
     },
     {
       "id": "8-64",
@@ -655,7 +655,7 @@
       "id": "8-65",
       "category": "Car Problems",
       "pl": "Brak paliwa",
-      "en": "Out of gas/fuel",
+      "en": "Out of fuel",
       "level": 8,
       "gender": null,
       "emoji": "🪫",
@@ -705,7 +705,7 @@
       "id": "8-70",
       "category": "Navigation",
       "pl": "Zjazd",
-      "en": "Exit (from a highway)",
+      "en": "Exit (from a motorway)",
       "level": 8,
       "gender": null,
       "emoji": "↪️",
@@ -715,7 +715,7 @@
       "id": "8-71",
       "category": "Navigation",
       "pl": "Objazd",
-      "en": "Detour",
+      "en": "Diversion",
       "level": 8,
       "gender": null,
       "emoji": "🚧",
@@ -735,7 +735,7 @@
       "id": "8-73",
       "category": "Navigation",
       "pl": "Ile kilometrów do...?",
-      "en": "How many kilometers to...?",
+      "en": "How many kilometres to...?",
       "level": 8,
       "gender": null,
       "emoji": "📏",

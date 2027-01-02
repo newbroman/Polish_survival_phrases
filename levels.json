@@ -26,28 +26,28 @@
       "file": "phrases_2.json",
       "title": "Day 1 Survival Kit - Absolute Essentials & Emergencies",
       "tier": "SURVIVAL",
-      "count": 70
+      "count": 74
     },
     {
       "id": "3",
       "file": "phrases_3.json",
       "title": "Getting Around - Public Transport & Directions",
       "tier": "SURVIVAL",
-      "count": 70
+      "count": 72
     },
     {
       "id": "4",
       "file": "phrases_4.json",
       "title": "Numbers, Time, Dates & Frequencies",
       "tier": "FOUNDATION",
-      "count": 75
+      "count": 85
     },
     {
       "id": "5",
       "file": "phrases_5.json",
       "title": "Food & Dining - Restaurants, Ordering & Cuisine",
       "tier": "SURVIVAL",
-      "count": 70
+      "count": 79
     },
     {
       "id": "5.1",
@@ -68,7 +68,7 @@
       "file": "phrases_7.json",
       "title": "Shopping & Money - Purchases & Payment",
       "tier": "SURVIVAL",
-      "count": 70
+      "count": 72
     },
     {
       "id": "8",
@@ -82,7 +82,7 @@
       "file": "phrases_9.json",
       "title": "Health & Medical - Pharmacy & Doctor Visits",
       "tier": "PRACTICAL",
-      "count": 75
+      "count": 78
     },
     {
       "id": "10",
@@ -145,7 +145,7 @@
       "file": "phrases_16.json",
       "title": "Family & Relationships - Social Connections & Status",
       "tier": "PRACTICAL",
-      "count": 70
+      "count": 69
     },
     {
       "id": "17",

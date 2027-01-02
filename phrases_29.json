@@ -7,7 +7,7 @@
       "id": "29-01",
       "category": "Exact Times",
       "pl": "O piętnastej trzydzieści",
-      "en": "At 3:30 PM",
+      "en": "At half past three (15:30)",
       "level": 29,
       "gender": null,
       "emoji": "🕒",
@@ -91,7 +91,7 @@
       "level": 29,
       "gender": null,
       "emoji": "🕛",
-      "note": "Locative case 'w południe'."
+      "note": "'W' with the accusative. 'Południe' also means south."
     },
     {
       "id": "29-10",
@@ -131,7 +131,7 @@
       "level": 29,
       "gender": null,
       "emoji": "🌄",
-      "note": "Usually refers to the hours between 3 AM and 6 AM."
+      "note": "Usually refers to the hours between 3:00 and 6:00."
     },
     {
       "id": "29-14",
@@ -236,8 +236,8 @@
     {
       "id": "29-24",
       "category": "Years & Decades",
-      "pl": "W dwa tysiące dwudziestym szóstym",
-      "en": "In two thousand twenty-six",
+      "pl": "W dwa tysiące dwudziestym siódmym",
+      "en": "In 2027",
       "level": 29,
       "gender": null,
       "emoji": "🗓️",
@@ -607,7 +607,7 @@
       "id": "29-61",
       "category": "Scheduling",
       "pl": "Mam napięty grafik",
-      "en": "I have a tight schedule",
+      "en": "I have a busy schedule",
       "level": 29,
       "gender": null,
       "emoji": "📚",

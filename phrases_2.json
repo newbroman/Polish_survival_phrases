@@ -6,12 +6,12 @@
     {
       "id": "2-01",
       "category": "Emergencies",
-      "pl": "Pomoc!",
+      "pl": "Pomocy!",
       "en": "Help!",
       "level": 2,
       "gender": null,
       "emoji": "🆘",
-      "note": "A noun meaning 'help' or 'assistance'. Yell this if you are in danger."
+      "note": "The word you shout when you are in danger. 'Pomoc' on its own means help or assistance."
     },
     {
       "id": "2-02",
@@ -31,7 +31,7 @@
       "level": 2,
       "gender": null,
       "emoji": "🦹",
-      "note": "Yell this if someone pickpockets you. Pronounced 'Zwo-jay'."
+      "note": "Yell this if someone pickpockets you. Pronounced 'ZWOH-jehy'."
     },
     {
       "id": "2-04",
@@ -56,22 +56,22 @@
     {
       "id": "2-06",
       "category": "Emergencies",
-      "pl": "Zadzwoń po policję",
-      "en": "Call the police",
+      "pl": "Proszę zadzwonić po policję",
+      "en": "Please call the police",
       "level": 2,
       "gender": null,
       "emoji": "🚓",
-      "note": "In Polish, you 'call for' (zadzwoń po) emergency services."
+      "note": "Said to a stranger. To a friend: 'Zadzwoń po policję!'. You 'call for' (zadzwonić po) an emergency service."
     },
     {
       "id": "2-07",
       "category": "Emergencies",
-      "pl": "Zadzwoń po karetkę",
-      "en": "Call an ambulance",
+      "pl": "Proszę zadzwonić po karetkę",
+      "en": "Please call an ambulance",
       "level": 2,
       "gender": null,
       "emoji": "🚑",
-      "note": "An ambulance is called a 'karetka'. The preposition 'po' changes it to 'karetkę'."
+      "note": "Said to a stranger. To a friend: 'Zadzwoń po karetkę!'. An ambulance is a 'karetka'; 'po' changes it to 'karetkę'."
     },
     {
       "id": "2-08",
@@ -265,7 +265,7 @@
       "id": "2-26",
       "category": "Basic Needs",
       "pl": "Gdzie jest toaleta publiczna?",
-      "en": "Where is a public restroom?",
+      "en": "Where is a public toilet?",
       "level": 2,
       "gender": null,
       "emoji": "🚻",
@@ -275,7 +275,7 @@
       "id": "2-27",
       "category": "Basic Needs",
       "pl": "Toaleta płatna",
-      "en": "Paid restroom",
+      "en": "Paid toilet",
       "level": 2,
       "gender": null,
       "emoji": "🪙",
@@ -284,8 +284,8 @@
     {
       "id": "2-28",
       "category": "Basic Needs",
-      "pl": "Szukam darmowego WiFi",
-      "en": "I'm looking for free WiFi",
+      "pl": "Szukam darmowego Wi-Fi",
+      "en": "I'm looking for free Wi-Fi",
       "level": 2,
       "gender": null,
       "emoji": "📶",
@@ -369,7 +369,7 @@
       "level": 2,
       "gender": null,
       "emoji": "☀️",
-      "note": "The most common formal greeting. Used from morning until about 5:00 PM."
+      "note": "The most common formal greeting. Used from morning until about 18:00."
     },
     {
       "id": "2-37",
@@ -635,7 +635,7 @@
       "id": "2-63",
       "category": "Reading Signs",
       "pl": "Zakaz wstępu",
-      "en": "No entry",
+      "en": "No entry (on foot)",
       "level": 2,
       "gender": null,
       "emoji": "⛔",
@@ -669,7 +669,7 @@
       "level": 2,
       "gender": null,
       "emoji": "🛠️",
-      "note": "Seen on broken elevators, ATMs, or ticket machines."
+      "note": "Seen on broken lifts, cash machines, or ticket machines."
     },
     {
       "id": "2-67",
@@ -710,6 +710,51 @@
       "gender": null,
       "emoji": "🗣️",
       "note": "Takes the Genitive case ('tłumacz' -> 'tłumacza')."
+    },
+    {
+      "id": "2-71",
+      "category": "Emergencies",
+      "pl": "Proszę zadzwonić pod numer 112",
+      "en": "Please call 112",
+      "level": 2,
+      "gender": null,
+      "emoji": "📞",
+      "note": "112 is the number for police, fire and ambulance. Free from any phone."
+    },
+    {
+      "id": "2-72",
+      "category": "Emergencies",
+      "pl": "Potrzebujemy ratowników górskich",
+      "en": "We need mountain rescue",
+      "level": 2,
+      "gender": null,
+      "emoji": "⛰️",
+      "note": "Mountain rescue (GOPR, or TOPR in the Tatras): 601 100 300, or 985 from a Polish network. 112 works too."
+    },
+    {
+      "id": "2-73",
+      "category": "Core Communication",
+      "pl": "Czy mówi Pan / Pani po angielsku?",
+      "en": "Do you speak English? (formal)",
+      "level": 2,
+      "gender": "both",
+      "variants": {
+        "m": "Czy mówi Pan po angielsku?",
+        "f": "Czy mówi Pani po angielsku?"
+      },
+      "genderOf": "listener",
+      "emoji": "🇬🇧",
+      "note": "Pan to a man, Pani to a woman. To a friend or a child: 'Czy mówisz po angielsku?'."
+    },
+    {
+      "id": "2-74",
+      "category": "Basic Needs",
+      "pl": "Gdzie jest toaleta?",
+      "en": "Where is the toilet?",
+      "level": 2,
+      "gender": null,
+      "emoji": "🚻",
+      "note": "On the door, a circle means women and a triangle means men."
     }
   ]
 }
