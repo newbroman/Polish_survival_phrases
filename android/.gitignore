@@ -1,0 +1,14 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.keystore
+*.jks
+*.p12
+*.p12.base64
+signing.properties
+__pycache__/
+*.apk
+*.aab
+pictures/
+*.log

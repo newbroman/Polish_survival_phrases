@@ -1,0 +1,178 @@
+# Builds, signs and publishes Polish Phrase Master to Google Play. Copied from Polski's release.yml; the tools are the shared ones.
+# It runs only from Actions > Release > Run workflow, never on a push.
+#
+#   - kind "test": the next version code Play has not used, Internal testing only.
+#   - once tested, the same build is promoted (promote_from internal); nothing is rebuilt.
+#   - kind "release": the code and name in android/app/build.gradle.kts.
+#   - publish unticked: a dry run that keeps the signed bundle with the run.
+#   - status "draft": needed until Play has accepted the app's first release.
+#
+# Secrets (Settings > Secrets and variables > Actions):
+#   UPLOAD_KEYSTORE_B64        the upload keystore, base64
+#   UPLOAD_KEYSTORE_PASS       its password (alias "upload")
+#   PLAY_SERVICE_ACCOUNT_JSON  key of the Google service account allowed to release this app
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: Play track (internal; alpha is Closed testing; beta is Open testing; production)
+        type: choice
+        default: internal
+        options: [internal, alpha, beta, production]
+      promote_from:
+        description: Promote the build already on this track instead of uploading a new one (none uploads)
+        type: choice
+        default: none
+        options: [none, internal, alpha, beta, production]
+      kind:
+        description: test (next free version code, name as written, Internal only) or release (code and name as written)
+        type: choice
+        default: test
+        options: [test, release]
+      build_ref:
+        description: Branch, tag, commit or pull/<number> to build (empty builds the branch chosen above)
+        type: string
+        default: ''
+      status:
+        description: completed, or draft while Play still calls the app a draft
+        type: choice
+        default: completed
+        options: [completed, draft]
+      publish:
+        description: Publish to Play (untick for a dry run that stops at a signed bundle)
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  # A build already on Play (say Internal testing) goes to another track with promote_from set to the track it is on:
+  # nothing is built or uploaded (android/tools/play/play_promote.py; Play refuses a version code twice). As Pocket Life's release.yml.
+  promote:
+    if: inputs.promote_from != 'none' && inputs.publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Promote on Google Play
+        env:
+          PLAY_KEY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          [ -n "$PLAY_KEY" ] || { echo "::error::PLAY_SERVICE_ACCOUNT_JSON is not set"; exit 1; }
+          [ "${{ inputs.promote_from }}" != "${{ inputs.track }}" ] || { echo "::error::promote_from and track are the same"; exit 1; }
+          pip install --quiet google-auth requests
+          python3 android/tools/play/play_promote.py uk.newbroman.phrasemaster "${{ inputs.promote_from }}" "${{ inputs.track }}" "${{ inputs.status }}"
+
+  release:
+    if: inputs.promote_from == 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TRACK: ${{ inputs.track }}
+      KIND: ${{ inputs.kind }}
+      PUBLISH: ${{ inputs.publish }}
+    steps:
+      - name: Choose what to build
+        id: ref
+        env:
+          BUILD_REF: ${{ inputs.build_ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$BUILD_REF" ]; then
+            echo "ref=$GITHUB_SHA" >> "$GITHUB_OUTPUT"; echo "label=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [[ "$BUILD_REF" =~ ^(pull/|pr/|#)([0-9]+)$ ]]; then
+            n=${BASH_REMATCH[2]}
+            read -r head sha repo < <(gh api "repos/$GITHUB_REPOSITORY/pulls/$n" --jq '"\(.head.ref) \(.head.sha) \(.head.repo.full_name)"')
+            [ "$repo" = "$GITHUB_REPOSITORY" ] || { echo "::error::pull request $n comes from $repo: only this repository's branches are built"; exit 1; }
+            echo "ref=$sha" >> "$GITHUB_OUTPUT"; echo "label=PR #$n ($head)" >> "$GITHUB_OUTPUT"
+          elif [[ "$BUILD_REF" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+            echo "ref=$BUILD_REF" >> "$GITHUB_OUTPUT"; echo "label=$BUILD_REF" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::build_ref '$BUILD_REF' is not a branch, tag, commit or pull/<number>"; exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with: { ref: '${{ steps.ref.outputs.ref }}' }
+      # the release tools come from this workflow's own commit, so a branch made before they existed can still be built
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.sha }}', path: .release-tools, sparse-checkout: android/tools/play }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Version and release notes
+        id: v
+        env:
+          PLAY_KEY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PKG: uk.newbroman.phrasemaster
+          GRADLE_FILE: android/app/build.gradle.kts
+          WHATSNEW_DIR: android/store/whatsnew
+          LABEL: ${{ steps.ref.outputs.label }}
+          TOOLS: .release-tools/android/tools/play
+        run: |
+          SHA=$(git rev-parse HEAD) bash "$TOOLS/release_plan.sh"
+
+      - name: Android SDK
+        run: |
+          SDK="${ANDROID_HOME:-$HOME/android-sdk}"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+          echo "sdk.dir=$SDK" > android/local.properties
+      - name: Unit tests
+        run: android/gradlew -p android --no-daemon :app:testDebugUnitTest
+
+      - name: Build
+        env:
+          ORG_GRADLE_PROJECT_playVersionCode: ${{ steps.v.outputs.override_code }}
+          ORG_GRADLE_PROJECT_playVersionNameSuffix: ${{ steps.v.outputs.suffix }}
+        run: |
+          android/gradlew -p android --no-daemon --init-script "$PWD/.release-tools/android/tools/play/play-version.init.gradle" bundleRelease
+          bc=$(find android/app/build/generated/source/buildConfig/release -name BuildConfig.java)
+          grep -q "VERSION_CODE = ${{ steps.v.outputs.code }};" "$bc" && grep -qF 'VERSION_NAME = "${{ steps.v.outputs.name }}";' "$bc" \
+            || { echo "::error::the bundle's version is not ${{ steps.v.outputs.release_name }}"; grep VERSION "$bc"; exit 1; }
+
+      - name: Sign with the upload key
+        id: sign
+        env:
+          KS_B64: ${{ secrets.UPLOAD_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.UPLOAD_KEYSTORE_PASS }}
+        run: |
+          [ -n "$KS_B64" ] && [ -n "$KS_PASS" ] || { echo "::error::UPLOAD_KEYSTORE_B64 or UPLOAD_KEYSTORE_PASS is not set"; exit 1; }
+          umask 077
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          out="$RUNNER_TEMP/phrasemaster-${{ steps.v.outputs.name }}-signed.aab"
+          cp android/app/build/outputs/bundle/release/app-release.aab "$out"
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore "$RUNNER_TEMP/upload.keystore" -storepass:env KS_PASS "$out" upload >/dev/null
+          rm -f "$RUNNER_TEMP/upload.keystore"
+          jarsigner -verify "$out" | tail -1
+          echo "aab=$out" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the signed bundle with the run
+        uses: actions/upload-artifact@v4
+        with:
+          name: phrasemaster-${{ steps.v.outputs.name }}-signed
+          path: ${{ steps.sign.outputs.aab }}
+          retention-days: 90
+
+      - name: Publish to Google Play
+        if: env.PUBLISH == 'true'
+        # r0adkll/upload-google-play v1.1.5, pinned to its commit because it is handed the Play key
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: uk.newbroman.phrasemaster
+          releaseFiles: ${{ steps.sign.outputs.aab }}
+          track: ${{ env.TRACK }}
+          status: ${{ inputs.status }}
+          releaseName: ${{ steps.v.outputs.release_name }}
+          whatsNewDirectory: ${{ steps.v.outputs.notes_dir }}

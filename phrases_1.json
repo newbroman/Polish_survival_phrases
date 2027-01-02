@@ -161,7 +161,7 @@
       "level": 1,
       "gender": null,
       "emoji": "🦋",
-      "note": "A very soft 'ch' sound, made by pressing the tongue to the back of the front teeth."
+      "note": "A very soft 'ch' sound: raise the middle of the tongue towards the roof of the mouth."
     },
     {
       "id": "1-17",
@@ -171,7 +171,7 @@
       "level": 1,
       "gender": null,
       "emoji": "🐻",
-      "note": "The 'dź' is a very soft 'j' sound (like in 'jeep'). This word ends with it!"
+      "note": "Both 'dź' are very soft; the last one, at the end of the word, is said like 'ć'."
     },
     {
       "id": "1-18",
@@ -667,7 +667,7 @@
       "id": "1-67",
       "category": "Polish Nuances",
       "pl": "Gżegżółka",
-      "en": "Cuckoo bird (rare spelling)",
+      "en": "Cuckoo (rare word)",
       "level": 1,
       "gender": null,
       "emoji": "🕊️",

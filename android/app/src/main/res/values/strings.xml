@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English (en-GB) is the master. Other languages: tools/i18n.py (edit tools/i18n/strings.json, never values-<lang>). -->
+<resources>
+    <string name="app_name" translatable="false">Polish Phrase Master</string>
+
+    <!-- tabs and general -->
+    <string name="tab_phrases">Phrases</string>
+    <string name="tab_dialogues">Dialogues</string>
+    <string name="tab_practise">Practise</string>
+    <string name="tab_saved">Saved</string>
+    <string name="settings">Settings</string>
+    <string name="help">Help and privacy</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="clear_search">Clear search</string>
+
+    <!-- first screen and search -->
+    <string name="home_title">Polish phrase book</string>
+    <string name="search_hint">English or Polish</string>
+    <string name="call_112">Call 112</string>
+    <string name="call_112_note">Free from any phone, for police, fire and ambulance. Ask for English.</string>
+    <string name="recent">Last looked at</string>
+    <string name="group_living">Living in Poland</string>
+    <string name="group_more">More Polish</string>
+    <string name="found">Phrases found: %1$d</string>
+    <string name="found_close">Not in the book as you typed it. The closest:</string>
+    <string name="found_none">Not in the book. Try one word, or translate it.</string>
+    <string name="show_all">Show all %1$d</string>
+    <string name="translate_this">Translate “%1$s”</string>
+    <string name="into_polish">Into Polish</string>
+    <string name="into_english">Into English</string>
+    <string name="translating">Translating…</string>
+    <string name="translated_by">Translated by %1$s. Not checked by a person.</string>
+    <string name="open_google">Open Google Translate</string>
+    <string name="google_note">Google Translate opens with your text filled in.</string>
+
+    <!-- situations -->
+    <string name="sit_emergency">Emergency</string>
+    <string name="sit_basics">Basics</string>
+    <string name="sit_food">Eating out</string>
+    <string name="sit_transport">Getting around</string>
+    <string name="sit_hotel">Hotel</string>
+    <string name="sit_shopping">Shopping</string>
+    <string name="sit_health">Doctor and pharmacy</string>
+    <string name="sit_driving">Driving</string>
+    <string name="sit_signs">Reading signs</string>
+    <string name="sit_time">Numbers and time</string>
+    <string name="sit_phone">Phone and Wi-Fi</string>
+    <string name="sit_people">Meeting people</string>
+    <string name="sit_outdoors">Outdoors and weather</string>
+    <string name="sit_problems">Complaints and problems</string>
+    <string name="sit_home">Home</string>
+    <string name="sit_work">Work</string>
+    <string name="sit_official">Offices and papers</string>
+    <string name="sit_family">Family</string>
+    <string name="sit_school">School and university</string>
+    <string name="sit_culture">Museums, theatre, cinema</string>
+    <string name="sit_music">Music</string>
+    <string name="sit_describe">Describing people</string>
+    <string name="sit_opinions">Opinions and feelings</string>
+    <string name="sit_idioms">Idioms and fillers</string>
+    <string name="sit_dating">Dating and love</string>
+    <string name="sit_debate">Persuading and bargaining</string>
+    <string name="sit_sounds">Polish sounds</string>
+    <string name="debate_note">These use the informal “you”, for friends and colleagues you know well.</string>
+    <string name="letters">Letters</string>
+    <string name="letters_note">Tap a letter to hear it in a word.</string>
+    <string name="sounds_like">like “%1$s”</string>
+    <string name="phrases">Phrases</string>
+    <string name="single_words">Single words</string>
+    <string name="play_all">Play all, hands-free</string>
+    <string name="try_dialogue">Try a dialogue</string>
+
+    <!-- a phrase -->
+    <string name="your_phrase">Your phrase</string>
+    <string name="listen">Listen</string>
+    <string name="listen_to">Listen: %1$s</string>
+    <string name="say_it">Say it</string>
+    <string name="stop">Stop</string>
+    <string name="show">Show</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="listen_hint">Tap Listen twice for slower, three times for slowest.</string>
+    <string name="speed_75">Three-quarter speed</string>
+    <string name="speed_50">Half speed</string>
+    <string name="say_like">Say it like:</string>
+    <string name="or">or</string>
+    <string name="which_form">Which form is yours?</string>
+    <string name="a_man">A man</string>
+    <string name="a_woman">A woman</string>
+    <string name="show_both">Show both</string>
+    <string name="to_a_man">To a man</string>
+    <string name="to_a_woman">To a woman</string>
+    <string name="group_mixed">Men, or a mixed group</string>
+    <string name="group_women">Women only</string>
+    <string name="for_a_man">For a man</string>
+    <string name="for_a_woman">For a woman</string>
+    <string name="as_a_man">If you are a man</string>
+    <string name="as_a_woman">If you are a woman</string>
+    <string name="previous">Previous</string>
+    <string name="next_phrase">Next phrase</string>
+
+    <!-- saying it -->
+    <string name="listening">Listening. Say the phrase, then wait or tap Stop.</string>
+    <string name="checking">Checking with OpenAI…</string>
+    <string name="understood">Understood</string>
+    <string name="nearly">Nearly all understood</string>
+    <string name="some">Some of it came through</string>
+    <string name="words_right">Words understood: %1$d of %2$d</string>
+    <string name="heard">Heard:</string>
+    <string name="would_follow">A Polish speaker would probably follow you.</string>
+    <string name="try_slowly">Listen again slowly (tap Listen three times), then have another go.</string>
+    <string name="word_missed">%1$s, not understood</string>
+    <string name="nothing_heard">Nothing was heard. Hold the phone a little closer and try again.</string>
+    <string name="mic_off">The microphone is switched off for this app.</string>
+    <string name="allow_mic">Allow the microphone</string>
+    <string name="listen_offline">The phone\'s speech service couldn\'t reach the internet.</string>
+    <string name="no_listener">This phone has no speech service that understands Polish. Install or update Speech Services by Google from Google Play, or add an OpenAI key in Settings.</string>
+    <string name="google_listens">The phone\'s own speech service will listen instead. Tap Say it again.</string>
+    <string name="no_voice">This phone has no Polish voice yet. Add Polish in the phone\'s text-to-speech settings.</string>
+    <string name="voice_failed">The voice didn\'t start. Try again.</string>
+
+    <!-- dialogues -->
+    <string name="dialogues_note">Short scenes. The other person speaks, then it is your turn.</string>
+    <string name="you_are">You are</string>
+    <string name="you_are_note">Used in the whole book. Change it here or in Settings.</string>
+    <string name="you_are_choose">Choose one, and the whole book uses it. Until then, lines are shown as a man says them.</string>
+    <string name="your_turn">Your turn</string>
+    <string name="say_this">Say “%1$s”</string>
+    <string name="show_polish">Show the Polish</string>
+    <string name="next_line">Next line</string>
+    <string name="finish">Finish</string>
+    <string name="scene_done">That\'s the whole scene.</string>
+    <string name="start_again">Start again</string>
+    <string name="all_dialogues">All dialogues</string>
+
+    <!-- practice -->
+    <string name="phrases_from">Phrases from</string>
+    <string name="ready_to_review">Ready to review (%1$d)</string>
+    <string name="saved_count">Saved (%1$d)</string>
+    <string name="none_due">Nothing is ready to review. Practise a situation first, and its phrases come back here after a day or more.</string>
+    <string name="few_saved">Save at least four phrases to practise them here. Until then, pick a situation.</string>
+    <string name="hear_it">Hear it, pick the meaning</string>
+    <string name="hear_it_note">Ten phrases, four choices each</string>
+    <string name="recall">Say it from memory</string>
+    <string name="recall_note">See the meaning, say the Polish, then check</string>
+    <string name="hands_free">Listen, hands-free</string>
+    <string name="hands_free_note">The meaning, a pause for you, then the Polish twice</string>
+    <string name="what_mean">What does it mean?</string>
+    <string name="say_in_polish">Say this in Polish</string>
+    <string name="phrase_of">Phrase %1$d of %2$d</string>
+    <string name="correct">Correct</string>
+    <string name="your_answer">Your answer</string>
+    <string name="right">Right</string>
+    <string name="not_this_time">Not this time</string>
+    <string name="next">Next</string>
+    <string name="see_score">See your score</string>
+    <string name="knew_it">I knew it</string>
+    <string name="not_yet">Not yet</string>
+    <string name="score">%1$d of %2$d</string>
+    <string name="score_all">All of them. They come back for review from tomorrow.</string>
+    <string name="score_some">The ones you missed come back for review first.</string>
+    <string name="another_ten">Another ten</string>
+    <string name="done">Done</string>
+
+    <!-- hands-free player -->
+    <string name="pause">Pause</string>
+    <string name="play">Play</string>
+    <string name="list_end">That\'s the end of the list.</string>
+
+    <!-- saved -->
+    <string name="saved_empty">Phrases you save show up here, ready for when you need them. Open any phrase and tap Save.</string>
+    <string name="find_phrase">Find a phrase</string>
+
+    <!-- settings -->
+    <string name="i_speak_as">I speak as</string>
+    <string name="colours">Colours</string>
+    <string name="same_as_phone">Same as phone</string>
+    <string name="light">Light</string>
+    <string name="dark">Dark</string>
+    <string name="menu_language">Menu language</string>
+    <string name="menu_language_note">The menus and the explanations follow your phone\'s language.</string>
+    <string name="change_language">Change the language</string>
+    <string name="polish_voice">Polish voice</string>
+    <string name="voice_found">This phone has a Polish voice.</string>
+    <string name="try_voice">Try the voice</string>
+    <string name="voice_settings">Voice settings</string>
+    <string name="openai_title">OpenAI (optional)</string>
+    <string name="openai_what">With your own OpenAI key, OpenAI translates sentences that aren\'t in the book and checks what you say. Without a key, or if OpenAI fails, Google Translate and the phone\'s own speech service do it.</string>
+    <string name="openai_cost">OpenAI charges your account for each use, so set a spending limit there. Testing the key makes one small charged request too. The key is kept encrypted on this phone and sent only to OpenAI.</string>
+    <string name="key_saved">A key is saved, ending in %1$s.</string>
+    <string name="test_key">Test the key</string>
+    <string name="remove_key">Remove the key</string>
+    <string name="your_key">Your OpenAI key</string>
+    <string name="save_key">Save the key</string>
+    <string name="get_key">Get a key</string>
+    <string name="not_a_key">That doesn\'t look like an OpenAI key. It starts with sk-.</string>
+    <string name="testing">Testing…</string>
+    <string name="key_works">The key works.</string>
+    <string name="ai_unreachable">OpenAI couldn\'t be reached.</string>
+    <string name="ai_bad_key">OpenAI didn\'t accept your key.</string>
+    <string name="ai_no_credit">Your OpenAI account is out of credit or over its limit.</string>
+    <string name="ai_error">OpenAI answered with an error.</string>
+    <string name="start_afresh">Start afresh</string>
+    <string name="wipe_note">Removes saved phrases, progress, settings and the OpenAI key from this phone.</string>
+    <string name="wipe">Remove everything</string>
+    <string name="wipe_yes">Yes, remove everything</string>
+    <string name="wipe_no">Keep it</string>
+    <string name="wiped">Everything was removed.</string>
+
+    <!-- help -->
+    <string name="h_finding">Finding a phrase</string>
+    <string name="h_finding_text">Search in English or Polish. You can leave out accents, so “dziekuje” finds “dziękuję”. Or open a sign on the first screen.</string>
+    <string name="h_phrase">On a phrase</string>
+    <string name="h_listen">Listen: once for normal speed, twice for three-quarter speed, three times for half.</string>
+    <string name="h_say">Say it: the phone listens and shows how much it understood. It tests whether you can be followed, not your accent.</string>
+    <string name="h_show">Show: fills the screen with the Polish, to hold up to someone.</string>
+    <string name="h_like">Say it like: a rough English spelling. The part in capitals is the stressed one. A “zh” sounds like the s in “measure”, and “kh” like the ch in “loch”. Polish has soft and hard pairs (ś and sz, ć and cz, ź and ż) that English spells alike: for the soft ones, smile and raise the tongue.</string>
+    <string name="h_pan">Pan and Pani</string>
+    <string name="h_pan_text">Strangers are spoken to as Pan (to a man) or Pani (to a woman). Some words also change with who is speaking. Choose your own form in Settings.</string>
+    <string name="h_offline">Without the internet</string>
+    <string name="h_offline_text">Phrases, search and practice work offline. Listening works offline if the Polish voice is on your phone. Say it and translation usually need the internet.</string>
+    <string name="h_privacy">Privacy</string>
+    <string name="h_privacy_1">There are no accounts, adverts or tracking. Saved phrases, progress, settings and your OpenAI key stay on this phone.</string>
+    <string name="h_privacy_2">When you tap Say it, the phone\'s own speech service listens (on most phones, Google\'s), and it may send the sound to its maker. If you added an OpenAI key, the sound goes to OpenAI instead. If OpenAI fails, the phone\'s service takes over. Nothing listens until you tap.</string>
+    <string name="h_privacy_3">When you ask for a translation, that text goes to OpenAI if you added a key. Otherwise a button opens Google Translate with your text in it.</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="h_about">About</string>
+    <string name="h_about_text">The phrases are shared under the Creative Commons Attribution 4.0 licence. They haven\'t all been checked by a native speaker yet. Lettering: Overpass (Open Font License). Icons: Lucide (ISC).</string>
+    <string name="feedback">Feedback</string>
+    <string name="feedback_text">Tell me what is missing or wrong. This opens the app\'s page on Google Play, where you can write a review.</string>
+    <string name="feedback_button">Write on Google Play</string>
+    <string name="support">Support the app</string>
+    <string name="support_text">If you find the book useful, you can support its development. It is optional and unlocks nothing: everything is already yours.</string>
+    <string name="support_small">Small</string>
+    <string name="support_medium">Medium</string>
+    <string name="support_large">Large</string>
+    <string name="support_thanks">Thank you for your support.</string>
+    <string name="version">Version %1$s (%2$d)</string>
+    <!-- the language of the explanations: assets/book-<this>.json (English under Polish menus) -->
+    <string name="book_lang">en</string>
+</resources>

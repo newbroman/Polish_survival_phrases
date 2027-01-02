@@ -1,0 +1,23 @@
+// Sets the version of every variant of an Android app from outside its build script, so that any branch can be
+// built as a test build without editing app/build.gradle.kts. Used by .github/workflows/release.yml:
+//   gradle --init-script tools/play-version.init.gradle -PplayVersionCode=61 -PplayVersionNameSuffix=-test.61 ...
+// playVersionCode replaces versionCode; playVersionNameSuffix is added after versionName. Either may be left out
+// (or empty), and without both the build is exactly as written. Works through AGP's variant API (onVariants), which
+// runs after the build script has set its own values, so they cannot overwrite these.
+def prop = { String name -> def v = gradle.startParameter.projectProperties[name] ?: System.getenv("ORG_GRADLE_PROJECT_" + name); v?.trim() ? v.trim() : null }
+def code = prop("playVersionCode")
+def suffix = prop("playVersionNameSuffix")
+if (code != null && !(code ==~ /[1-9][0-9]{0,9}/)) throw new GradleException("playVersionCode must be a positive whole number, not '$code'")
+if (code != null || suffix != null) {
+    allprojects {
+        plugins.withId("com.android.application") {
+            androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+                variant.outputs.each { out ->
+                    if (code != null) out.versionCode.set(code as Integer)
+                    if (suffix != null) out.versionName.set((out.versionName.getOrElse("")) + suffix)
+                }
+            }
+            println "play-version: versionCode ${code ?: 'as written'}, versionName suffix ${suffix ?: 'none'}"
+        }
+    }
+}
