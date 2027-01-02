@@ -112,7 +112,8 @@ jobs:
       - name: Version and release notes
         id: v
         env:
-          PLAY_KEY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          # a dry run of a "release" build doesn't ask Play, so it works before the app exists there
+          PLAY_KEY: ${{ (inputs.publish || inputs.kind == 'test') && secrets.PLAY_SERVICE_ACCOUNT_JSON || '' }}
           PKG: uk.newbroman.phrasemaster
           GRADLE_FILE: android/app/build.gradle.kts
           WHATSNEW_DIR: android/store/whatsnew
