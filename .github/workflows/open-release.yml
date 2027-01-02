@@ -1,0 +1,20 @@
+# Opens the shrunk release build on an emulator (android/tools/open_release.sh): the other tests use the debug build,
+# which R8 does not touch. Nothing is sent to Google Play.
+name: Open the release build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  open:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: { api: [33, 36] }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17, cache: gradle }
+      - run: tools/open_release.sh ${{ matrix.api }}
+        working-directory: android
